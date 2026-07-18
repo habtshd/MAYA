@@ -126,15 +126,10 @@ class AppShell extends ConsumerWidget {
               type: BottomNavigationBarType.fixed,
               backgroundColor: theme.cardColor,
             ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _showMayaAiGlobalPopup(context),
-        backgroundColor: const Color(0xFF803B83), // Maya Purple
-        foregroundColor: Colors.white,
-        elevation: 6,
-        icon: const Icon(Icons.auto_awesome,
-            size: 20, color: Color(0xFFE58D52)), // Maya Orange sparkles
-        label: const Text('MayaAI',
-            style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 0.5)),
+      floatingActionButton: InkWell(
+        onTap: () => _showMayaAiGlobalPopup(context),
+        borderRadius: BorderRadius.circular(100),
+        child: Image.asset('assets/images/mayaai_logo.png', width: 96, height: 96, filterQuality: FilterQuality.high, isAntiAlias: true),
       ),
       body: isDesktop
           ? Row(
