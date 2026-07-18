@@ -318,7 +318,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                         color: AppTheme.primaryColor.withValues(alpha: 0.15),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.auto_awesome, color: Color(0xFF3B82F6), size: 24),
+                      child: Icon(Icons.auto_awesome, color: AppTheme.primaryColor, size: 24),
                     ),
                     const SizedBox(width: 16),
                     const Expanded(
@@ -327,7 +327,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                         children: [
                           Text(
                             'MayaAI Assistant — Real-Time School Intelligence',
-                            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Color(0xFF3B82F6)),
+                            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: AppTheme.primaryColor),
                           ),
                           SizedBox(height: 4),
                           Text(
