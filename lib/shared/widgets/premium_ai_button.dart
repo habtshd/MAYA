@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 class PremiumAiFloatingButton extends StatefulWidget {
@@ -18,7 +19,7 @@ class _PremiumAiFloatingButtonState extends State<PremiumAiFloatingButton> with 
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 3),
-    )..repeat(reverse: true);
+    )..repeat(); // Continuous forward rotation
   }
 
   @override
@@ -34,39 +35,63 @@ class _PremiumAiFloatingButtonState extends State<PremiumAiFloatingButton> with 
       builder: (context, child) {
         return GestureDetector(
           onTap: widget.onTap,
-          child: Transform.translate(
-            offset: Offset(0, -8 * _controller.value), // Float higher
-            child: Container(
-              // Premium breathing aura/glow effect
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFFE58D52).withValues(alpha: 0.15 + (0.15 * _controller.value)),
-                    blurRadius: 20 + (10 * _controller.value),
-                    spreadRadius: 2 + (4 * _controller.value),
+          child: SizedBox(
+            width: 140,
+            height: 140,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                // The circulating line effect
+                SizedBox(
+                  width: 110, // Slightly smaller than the image constraints so it circles the figures
+                  height: 110,
+                  child: CustomPaint(
+                    painter: _CirculatingLinePainter(_controller.value),
                   ),
-                  BoxShadow(
-                    color: const Color(0xFF803B83).withValues(alpha: 0.1 + (0.1 * _controller.value)),
-                    blurRadius: 30 + (20 * _controller.value),
-                    spreadRadius: 4 + (8 * _controller.value),
-                  ),
-                ],
-              ),
-              child: Transform.scale(
-                scale: 1.0 + (0.05 * _controller.value), // Gentle pulse
-                child: Image.asset(
+                ),
+                // The Logo
+                Image.asset(
                   'assets/images/mayaai_logo.png',
-                  width: 140, // EXTREMELY LARGE
+                  width: 140,
                   height: 140,
                   filterQuality: FilterQuality.high,
                   isAntiAlias: true,
                 ),
-              ),
+              ],
             ),
           ),
         );
       },
     );
   }
+}
+
+class _CirculatingLinePainter extends CustomPainter {
+  final double progress;
+  _CirculatingLinePainter(this.progress);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Rect.fromLTWH(0, 0, size.width, size.height);
+    
+    final paint = Paint()
+      ..shader = SweepGradient(
+        colors: [
+          Colors.transparent,
+          const Color(0xFFE58D52).withValues(alpha: 0.5), 
+          const Color(0xFF803B83),
+        ],
+        stops: const [0.2, 0.6, 1.0],
+        transform: GradientRotation(progress * 2 * math.pi),
+      ).createShader(rect)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 4.0
+      ..strokeCap = StrokeCap.round;
+
+    // Draw the circulating gradient circle
+    canvas.drawCircle(Offset(size.width / 2, size.height / 2), size.width / 2, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _CirculatingLinePainter oldDelegate) => oldDelegate.progress != progress;
 }
