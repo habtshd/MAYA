@@ -6,7 +6,6 @@ import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/dashboard/presentation/screens/admin_dashboard.dart';
 import '../../features/messaging/presentation/screens/messaging_screen.dart';
 import '../../features/messaging/presentation/screens/chat_room_screen.dart';
-import '../../features/notifications/presentation/widgets/notification_bell.dart';
 import '../../features/students/presentation/screens/students_directory.dart';
 import '../../features/students/presentation/screens/student_profile.dart';
 import '../../features/settings/presentation/settings_page.dart';
@@ -65,43 +64,53 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: '/',
-            pageBuilder: (context, state) => _buildPageTransition(const AdminDashboardScreen()),
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const AdminDashboardScreen()),
           ),
           GoRoute(
             path: '/maya-ai',
-            pageBuilder: (context, state) => _buildPageTransition(const AdminDashboardScreen(initialTab: 3)),
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const AdminDashboardScreen(initialTab: 3)),
           ),
           GoRoute(
             path: '/students',
-            pageBuilder: (context, state) => _buildPageTransition(const StudentsDirectoryScreen()),
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const StudentsDirectoryScreen()),
             routes: [
               GoRoute(
                 path: ':id',
-                pageBuilder: (context, state) => _buildPageTransition(StudentProfileScreen(studentId: state.pathParameters['id']!)),
+                pageBuilder: (context, state) => _buildPageTransition(
+                    StudentProfileScreen(
+                        studentId: state.pathParameters['id']!)),
               ),
             ],
           ),
           GoRoute(
             path: '/announcements',
-            pageBuilder: (context, state) => _buildPageTransition(const AnnouncementsScreen()),
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const AnnouncementsScreen()),
           ),
           GoRoute(
             path: '/settings',
-            pageBuilder: (context, state) => _buildPageTransition(const SettingsScreen()),
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const SettingsScreen()),
           ),
           GoRoute(
             path: '/messages',
-            pageBuilder: (context, state) => _buildPageTransition(const MessagingScreen()),
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const MessagingScreen()),
             routes: [
               GoRoute(
                 path: ':roomId',
-                pageBuilder: (context, state) => _buildPageTransition(ChatRoomScreen(roomId: state.pathParameters['roomId']!)),
+                pageBuilder: (context, state) => _buildPageTransition(
+                    ChatRoomScreen(roomId: state.pathParameters['roomId']!)),
               ),
             ],
           ),
           GoRoute(
             path: '/more',
-            pageBuilder: (context, state) => _buildPageTransition(const MobileMoreMenuScreen()),
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const MobileMoreMenuScreen()),
           ),
         ],
       ),

@@ -14,13 +14,15 @@ class AttendanceAreaChart extends StatelessWidget {
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final primaryColor = Theme.of(context).primaryColor;
-    final displayColor = isDark ? Color.lerp(primaryColor, Colors.white, 0.4)! : primaryColor;
+    final displayColor =
+        isDark ? Color.lerp(primaryColor, Colors.white, 0.4)! : primaryColor;
 
     return LineChart(
       LineChartData(
-        gridData: FlGridData(show: true, drawVerticalLine: false),
+        gridData: const FlGridData(show: true, drawVerticalLine: false),
         titlesData: FlTitlesData(
-          leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 40)),
+          leftTitles: const AxisTitles(
+              sideTitles: SideTitles(showTitles: true, reservedSize: 40)),
           bottomTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
@@ -28,22 +30,29 @@ class AttendanceAreaChart extends StatelessWidget {
                 if (value.toInt() >= 0 && value.toInt() < data.length) {
                   return Padding(
                     padding: const EdgeInsets.only(top: 8.0),
-                    child: Text(data[value.toInt()].label, style: const TextStyle(fontSize: 10)),
+                    child: Text(data[value.toInt()].label,
+                        style: const TextStyle(fontSize: 10)),
                   );
                 }
                 return const SizedBox();
               },
             ),
           ),
-          rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-          topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          rightTitles:
+              const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          topTitles:
+              const AxisTitles(sideTitles: SideTitles(showTitles: false)),
         ),
         borderData: FlBorderData(show: false),
         minY: 90,
         maxY: 100,
         lineBarsData: [
           LineChartBarData(
-            spots: data.asMap().entries.map((e) => FlSpot(e.key.toDouble(), e.value.value)).toList(),
+            spots: data
+                .asMap()
+                .entries
+                .map((e) => FlSpot(e.key.toDouble(), e.value.value))
+                .toList(),
             isCurved: true,
             color: displayColor,
             barWidth: 2,
@@ -71,13 +80,15 @@ class EnrollmentBarChart extends StatelessWidget {
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final primaryColor = Theme.of(context).primaryColor;
-    final displayColor = isDark ? Color.lerp(primaryColor, Colors.white, 0.4)! : primaryColor;
+    final displayColor =
+        isDark ? Color.lerp(primaryColor, Colors.white, 0.4)! : primaryColor;
 
     return BarChart(
       BarChartData(
-        gridData: FlGridData(show: true, drawVerticalLine: false),
+        gridData: const FlGridData(show: true, drawVerticalLine: false),
         titlesData: FlTitlesData(
-          leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 40)),
+          leftTitles: const AxisTitles(
+              sideTitles: SideTitles(showTitles: true, reservedSize: 40)),
           bottomTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
@@ -85,15 +96,18 @@ class EnrollmentBarChart extends StatelessWidget {
                 if (value.toInt() >= 0 && value.toInt() < data.length) {
                   return Padding(
                     padding: const EdgeInsets.only(top: 8.0),
-                    child: Text(data[value.toInt()].label, style: const TextStyle(fontSize: 10)),
+                    child: Text(data[value.toInt()].label,
+                        style: const TextStyle(fontSize: 10)),
                   );
                 }
                 return const SizedBox();
               },
             ),
           ),
-          rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-          topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          rightTitles:
+              const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          topTitles:
+              const AxisTitles(sideTitles: SideTitles(showTitles: false)),
         ),
         borderData: FlBorderData(show: false),
         barGroups: data.asMap().entries.map((e) {
@@ -104,7 +118,8 @@ class EnrollmentBarChart extends StatelessWidget {
                 toY: e.value.value,
                 color: displayColor,
                 width: 16,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(4)),
               ),
             ],
           );

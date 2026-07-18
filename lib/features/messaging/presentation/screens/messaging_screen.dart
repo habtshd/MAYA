@@ -21,36 +21,60 @@ class MessagingScreen extends ConsumerWidget {
       body: state.isLoading
           ? const Center(child: CircularProgressIndicator())
           : state.error != null
-              ? Center(child: Text(state.error!, style: const TextStyle(color: Colors.red)))
+              ? Center(
+                  child: Text(state.error!,
+                      style: const TextStyle(color: Colors.red)))
               : ListView.separated(
                   itemCount: state.rooms.length,
-                  separatorBuilder: (context, index) => const Divider(height: 1),
+                  separatorBuilder: (context, index) =>
+                      const Divider(height: 1),
                   itemBuilder: (context, index) {
                     final room = state.rooms[index];
                     return ListTile(
                       leading: CircleAvatar(
-                        backgroundColor: Theme.of(context).primaryColor.withOpacity(0.1),
-                        child: Icon(room.isGroup ? Icons.group : Icons.person, color: Theme.of(context).primaryColor),
+                        backgroundColor: Theme.of(context)
+                            .primaryColor
+                            .withValues(alpha: 0.1),
+                        child: Icon(room.isGroup ? Icons.group : Icons.person,
+                            color: Theme.of(context).primaryColor),
                       ),
-                      title: Text(room.name, style: TextStyle(fontWeight: room.unreadCount > 0 ? FontWeight.bold : FontWeight.normal)),
+                      title: Text(room.name,
+                          style: TextStyle(
+                              fontWeight: room.unreadCount > 0
+                                  ? FontWeight.bold
+                                  : FontWeight.normal)),
                       subtitle: Text(
                         room.lastMessage ?? 'No messages yet',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontWeight: room.unreadCount > 0 ? FontWeight.bold : FontWeight.normal),
+                        style: TextStyle(
+                            fontWeight: room.unreadCount > 0
+                                ? FontWeight.bold
+                                : FontWeight.normal),
                       ),
                       trailing: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           if (room.lastMessageTime != null)
-                            Text(room.lastMessageTime!, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                            Text(room.lastMessageTime!,
+                                style: const TextStyle(
+                                    fontSize: 12, color: Colors.grey)),
                           const SizedBox(height: 4),
                           if (room.unreadCount > 0)
                             Container(
                               padding: const EdgeInsets.all(6),
-                              decoration: BoxDecoration(color: Theme.of(context).extension<MayaColors>()?.info ?? Colors.blue, shape: BoxShape.circle),
-                              child: Text('${room.unreadCount}', style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
+                              decoration: BoxDecoration(
+                                  color: Theme.of(context)
+                                          .extension<MayaColors>()
+                                          ?.info ??
+                                      Colors.blue,
+                                  shape: BoxShape.circle),
+                              child: Text('${room.unreadCount}',
+                                  style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold)),
                             ),
                         ],
                       ),

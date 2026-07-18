@@ -29,7 +29,7 @@ class StudentRepository {
       return StudentDetails.fromJson(response.data);
     } on DioException catch (e) {
       if (e.response?.statusCode == 404) {
-        throw Failure(message: 'Student not found');
+        throw const Failure(message: 'Student not found');
       }
       throw Failure(message: e.message ?? 'Network error');
     } catch (e) {

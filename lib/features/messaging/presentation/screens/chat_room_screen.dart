@@ -27,19 +27,26 @@ class _ChatRoomScreenState extends ConsumerState<ChatRoomScreen> {
             child: state.isLoading
                 ? const Center(child: CircularProgressIndicator())
                 : state.error != null
-                    ? Center(child: Text(state.error!, style: const TextStyle(color: Colors.red)))
+                    ? Center(
+                        child: Text(state.error!,
+                            style: const TextStyle(color: Colors.red)))
                     : ListView.builder(
                         padding: const EdgeInsets.all(16),
                         itemCount: state.messages.length,
                         itemBuilder: (context, index) {
                           final msg = state.messages[index];
                           return Align(
-                            alignment: msg.isMe ? Alignment.centerRight : Alignment.centerLeft,
+                            alignment: msg.isMe
+                                ? Alignment.centerRight
+                                : Alignment.centerLeft,
                             child: Container(
                               margin: const EdgeInsets.only(bottom: 8),
-                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 16, vertical: 10),
                               decoration: BoxDecoration(
-                                color: msg.isMe ? Theme.of(context).primaryColor : Colors.grey.withOpacity(0.1),
+                                color: msg.isMe
+                                    ? Theme.of(context).primaryColor
+                                    : Colors.grey.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(16),
                               ),
                               child: Column(
@@ -47,12 +54,19 @@ class _ChatRoomScreenState extends ConsumerState<ChatRoomScreen> {
                                 children: [
                                   Text(
                                     msg.text,
-                                    style: TextStyle(color: msg.isMe ? Colors.white : Colors.black),
+                                    style: TextStyle(
+                                        color: msg.isMe
+                                            ? Colors.white
+                                            : Colors.black),
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
                                     msg.timestamp,
-                                    style: TextStyle(fontSize: 10, color: msg.isMe ? Colors.white70 : Colors.grey),
+                                    style: TextStyle(
+                                        fontSize: 10,
+                                        color: msg.isMe
+                                            ? Colors.white70
+                                            : Colors.grey),
                                   ),
                                 ],
                               ),
@@ -63,11 +77,15 @@ class _ChatRoomScreenState extends ConsumerState<ChatRoomScreen> {
           ),
           Container(
             padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(border: Border(top: BorderSide(color: Colors.grey.withOpacity(0.2)))),
+            decoration: BoxDecoration(
+                border: Border(
+                    top:
+                        BorderSide(color: Colors.grey.withValues(alpha: 0.2)))),
             child: SafeArea(
               child: Row(
                 children: [
-                  IconButton(icon: const Icon(Icons.attach_file), onPressed: () {}),
+                  IconButton(
+                      icon: const Icon(Icons.attach_file), onPressed: () {}),
                   Expanded(
                     child: TextField(
                       controller: _controller,
@@ -81,7 +99,9 @@ class _ChatRoomScreenState extends ConsumerState<ChatRoomScreen> {
                     icon: const Icon(Icons.send, color: Colors.blue),
                     onPressed: () {
                       if (_controller.text.trim().isNotEmpty) {
-                        ref.read(chatMessagesProvider(widget.roomId).notifier).sendMessage(_controller.text);
+                        ref
+                            .read(chatMessagesProvider(widget.roomId).notifier)
+                            .sendMessage(_controller.text);
                         _controller.clear();
                       }
                     },
