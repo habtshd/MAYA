@@ -116,40 +116,57 @@ class MonthView extends ConsumerWidget {
     );
   }
 
-  Widget _buildDesktopDayEvents(BuildContext context, List<CalendarEvent> dayEvents) {
+  Widget _buildDesktopDayEvents(BuildContext context, List<dynamic> dayEvents) {
     if (dayEvents.isEmpty) return const SizedBox();
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ...dayEvents.take(3).map((e) {
-            return Container(
-              margin: const EdgeInsets.only(bottom: 2),
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-              decoration: BoxDecoration(
-                color: (e.color ?? Theme.of(context).primaryColor).withAlpha(30),
-                borderRadius: BorderRadius.circular(4),
-                border: Border(left: BorderSide(color: e.color ?? Theme.of(context).primaryColor, width: 2)),
-              ),
-              child: Text(
-                '${e.isAllDay ? '' : DateFormat('h:mm').format(e.startTime) + ' '}${e.title}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 10, color: Theme.of(context).textTheme.bodySmall?.color),
-              ),
-            );
-          }),
-          if (dayEvents.length > 3)
-            Padding(
-              padding: const EdgeInsets.only(top: 2.0),
-              child: Text(
-                '+${dayEvents.length - 3} more',
-                style: const TextStyle(fontSize: 10, color: Colors.grey, fontWeight: FontWeight.bold),
-              ),
-            )
-        ],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          const double eventHeight = 20.0; // Margin + Padding + Text
+          const double moreTextHeight = 16.0;
+          
+          int maxEvents = (constraints.maxHeight / eventHeight).floor();
+          bool showMore = false;
+          
+          if (dayEvents.length > maxEvents) {
+            maxEvents = ((constraints.maxHeight - moreTextHeight) / eventHeight).floor();
+            showMore = true;
+          }
+          
+          if (maxEvents < 0) maxEvents = 0;
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ...dayEvents.take(maxEvents).map((e) {
+                return Container(
+                  margin: const EdgeInsets.only(bottom: 2),
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: (e.color ?? Theme.of(context).primaryColor).withAlpha(30),
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border(left: BorderSide(color: e.color ?? Theme.of(context).primaryColor, width: 2)),
+                  ),
+                  child: Text(
+                    '${e.isAllDay ? '' : DateFormat('h:mm').format(e.startTime) + ' '}${e.title}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 10, color: Theme.of(context).textTheme.bodySmall?.color),
+                  ),
+                );
+              }),
+              if (showMore && dayEvents.length > maxEvents)
+                Padding(
+                  padding: const EdgeInsets.only(top: 2.0),
+                  child: Text(
+                    '+${dayEvents.length - maxEvents} more',
+                    style: const TextStyle(fontSize: 10, color: Colors.grey, fontWeight: FontWeight.bold),
+                  ),
+                )
+            ],
+          );
+        },
       ),
     );
   }

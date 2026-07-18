@@ -15,9 +15,13 @@ class WeekView extends ConsumerWidget {
     final events = ref.read(calendarProvider.notifier).filteredEvents;
 
     final selectedDate = state.selectedDate;
-    // Find Sunday of the current week
+    // Find Sunday of the current week (at midnight)
     final int daysToSubtract = selectedDate.weekday == 7 ? 0 : selectedDate.weekday;
-    final DateTime startOfWeek = selectedDate.subtract(Duration(days: daysToSubtract));
+    final DateTime startOfWeek = DateTime(
+      selectedDate.year,
+      selectedDate.month,
+      selectedDate.day,
+    ).subtract(Duration(days: daysToSubtract));
 
     final hours = List.generate(15, (index) => index + 7); // 7 AM to 9 PM
 
@@ -100,54 +104,97 @@ class WeekView extends ConsumerWidget {
                         }).toList(),
                       ),
                       // Events overlay
-                      ...events.where((e) {
-                        return e.startTime.isAfter(startOfWeek.subtract(const Duration(days: 1))) && 
-                               e.startTime.isBefore(startOfWeek.add(const Duration(days: 8))) &&
-                               !e.isAllDay;
-                      }).map((e) {
-                        final int dayIndex = e.startTime.difference(startOfWeek).inDays;
-                        final double topOffset = (e.startTime.hour - 7) * 60 + e.startTime.minute.toDouble();
-                        final double durationMinutes = e.endTime.difference(e.startTime).inMinutes.toDouble();
-                        
-                        // Layout Builder ensures we get correct widths
-                        return LayoutBuilder(
-                          builder: (context, constraints) {
-                            final double columnWidth = constraints.maxWidth / 7;
-                            return Positioned(
-                              top: topOffset,
-                              left: columnWidth * dayIndex,
-                              width: columnWidth - 4, // 4px padding
-                              height: durationMinutes,
-                              child: Container(
-                                margin: const EdgeInsets.only(left: 4),
-                                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                                decoration: BoxDecoration(
-                                  color: (e.color ?? theme.primaryColor).withAlpha(50),
-                                  borderRadius: BorderRadius.circular(4),
-                                  border: Border(left: BorderSide(color: e.color ?? theme.primaryColor, width: 3)),
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      e.title,
-                                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 10, color: theme.textTheme.bodyMedium?.color),
-                                      maxLines: durationMinutes < 30 ? 1 : 2,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    if (durationMinutes > 30)
-                                      Text(
-                                        '${DateFormat('h:mm').format(e.startTime)} - ${DateFormat('h:mm a').format(e.endTime)}',
-                                        style: const TextStyle(fontSize: 8, color: Colors.grey),
-                                        maxLines: 1,
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final double columnWidth = constraints.maxWidth / 7;
+                          final List<Widget> eventWidgets = [];
+                          
+                          final weekEvents = events.where((e) {
+                            return e.startTime.isAfter(startOfWeek.subtract(const Duration(days: 1))) && 
+                                   e.startTime.isBefore(startOfWeek.add(const Duration(days: 8))) &&
+                                   !e.isAllDay;
+                          }).toList();
+                          
+                          // Group by day index
+                          final Map<int, List<dynamic>> eventsByDay = {};
+                          for (var e in weekEvents) {
+                            final int dayIndex = e.startTime.difference(startOfWeek).inDays;
+                            if (dayIndex >= 0 && dayIndex < 7) {
+                              eventsByDay.putIfAbsent(dayIndex, () => []).add(e);
+                            }
+                          }
+
+                          for (var dayIndex in eventsByDay.keys) {
+                            final dayEvents = eventsByDay[dayIndex]!;
+                            dayEvents.sort((a, b) => a.startTime.compareTo(b.startTime));
+                            
+                            List<List<dynamic>> columns = [];
+                            for (var event in dayEvents) {
+                              bool placed = false;
+                              for (var column in columns) {
+                                if (!column.last.endTime.isAfter(event.startTime)) {
+                                  column.add(event);
+                                  placed = true;
+                                  break;
+                                }
+                              }
+                              if (!placed) {
+                                columns.add([event]);
+                              }
+                            }
+                            
+                            final int numColumns = columns.isEmpty ? 1 : columns.length;
+                            final double eventWidth = (columnWidth - 4) / numColumns;
+                            
+                            for (int colIndex = 0; colIndex < columns.length; colIndex++) {
+                              for (var e in columns[colIndex]) {
+                                final double topOffset = (e.startTime.hour - 7) * 60 + e.startTime.minute.toDouble();
+                                final double durationMinutes = e.endTime.difference(e.startTime).inMinutes.toDouble();
+                                
+                                eventWidgets.add(
+                                  Positioned(
+                                    top: topOffset,
+                                    left: (columnWidth * dayIndex) + (eventWidth * colIndex),
+                                    width: eventWidth,
+                                    height: durationMinutes,
+                                    child: Container(
+                                      margin: const EdgeInsets.only(left: 4),
+                                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                                      decoration: BoxDecoration(
+                                        color: (e.color ?? theme.primaryColor).withAlpha(50),
+                                        borderRadius: BorderRadius.circular(4),
+                                        border: Border(left: BorderSide(color: e.color ?? theme.primaryColor, width: 3)),
                                       ),
-                                  ],
-                                ),
-                              ),
-                            );
-                          },
-                        );
-                      }),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            e.title,
+                                            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 10, color: theme.textTheme.bodyMedium?.color),
+                                            maxLines: durationMinutes < 30 ? 1 : 2,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                          if (durationMinutes > 30)
+                                            Text(
+                                              '${DateFormat('h:mm').format(e.startTime)} - ${DateFormat('h:mm a').format(e.endTime)}',
+                                              style: const TextStyle(fontSize: 8, color: Colors.grey),
+                                              maxLines: 1,
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              }
+                            }
+                          }
+                          
+                          return Stack(
+                            clipBehavior: Clip.none,
+                            children: eventWidgets,
+                          );
+                        },
+                      ),
                     ],
                   ),
                 ),

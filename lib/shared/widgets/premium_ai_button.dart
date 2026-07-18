@@ -11,6 +11,7 @@ class PremiumAiFloatingButton extends StatefulWidget {
 
 class _PremiumAiFloatingButtonState extends State<PremiumAiFloatingButton> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
+  Offset _dragOffset = Offset.zero;
 
   @override
   void initState() {
@@ -34,8 +35,14 @@ class _PremiumAiFloatingButtonState extends State<PremiumAiFloatingButton> with 
       builder: (context, child) {
         return GestureDetector(
           onTap: widget.onTap,
+          onPanUpdate: (details) {
+            setState(() {
+              // Allow vertical movement along the right edge
+              _dragOffset += Offset(0, details.delta.dy);
+            });
+          },
           child: Transform.translate(
-            offset: Offset(0, -6 * _controller.value), // Gentle float
+            offset: Offset(0, -6 * _controller.value) + _dragOffset, // Gentle float + drag
             child: Transform.scale(
               scale: 1.0 + (0.03 * _controller.value), // Gentle pulse
               child: Image.asset(
