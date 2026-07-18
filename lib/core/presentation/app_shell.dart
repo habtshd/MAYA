@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:maya_flutter/shared/widgets/premium_ai_button.dart';
 import '../../core/theme/theme_provider.dart';
 import '../../features/notifications/presentation/widgets/notification_bell.dart';
 import 'widgets/admin_profile_dialog.dart';
@@ -126,10 +127,8 @@ class AppShell extends ConsumerWidget {
               type: BottomNavigationBarType.fixed,
               backgroundColor: theme.cardColor,
             ),
-      floatingActionButton: InkWell(
+      floatingActionButton: PremiumAiFloatingButton(
         onTap: () => _showMayaAiGlobalPopup(context),
-        borderRadius: BorderRadius.circular(100),
-        child: Image.asset('assets/images/mayaai_logo.png', width: 96, height: 96, filterQuality: FilterQuality.high, isAntiAlias: true),
       ),
       body: isDesktop
           ? Row(
