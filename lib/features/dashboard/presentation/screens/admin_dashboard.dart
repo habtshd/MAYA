@@ -313,7 +313,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                 Row(
                   children: [
                     _MayaAnimatedLogo(
-                      child: Image.asset('assets/images/mayaai_logo.png', width: 120, height: 120),
+                      child: Image.asset('assets/images/mayaai_logo.png', width: 120, height: 120, filterQuality: FilterQuality.high, isAntiAlias: true),
                     ),
                     const SizedBox(width: 16),
                     const Expanded(
