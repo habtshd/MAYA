@@ -290,141 +290,150 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
 
     return MayaFadeSlideIn(
       delay: const Duration(milliseconds: 50),
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: aiCardBg,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: aiBorder, width: 1.5),
-          boxShadow: [
-            BoxShadow(
-              color: AppTheme.primaryColor.withValues(alpha: 0.06),
-              blurRadius: 15,
-              offset: const Offset(0, 5),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: AppTheme.primaryColor.withValues(alpha: 0.15),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(Icons.auto_awesome, color: Color(0xFF3B82F6), size: 20),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 850),
+          child: Container(
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              color: aiCardBg,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: aiBorder, width: 1.5),
+              boxShadow: [
+                BoxShadow(
+                  color: AppTheme.primaryColor.withValues(alpha: 0.08),
+                  blurRadius: 20,
+                  offset: const Offset(0, 8),
                 ),
-                const SizedBox(width: 12),
-                const Expanded(
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: AppTheme.primaryColor.withValues(alpha: 0.15),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.auto_awesome, color: Color(0xFF3B82F6), size: 24),
+                    ),
+                    const SizedBox(width: 16),
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'MayaAI Assistant — Real-Time School Intelligence',
+                            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Color(0xFF3B82F6)),
+                          ),
+                          SizedBox(height: 4),
+                          Text(
+                            'Select a query below to instantly analyze real database metrics.',
+                            style: TextStyle(fontSize: 13, color: Colors.grey),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 24),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: data.mayaAiRecommendations.map((rec) {
+                    final isSelected = (_selectedAiQuery ?? data.mayaAiRecommendations.first.query) == rec.query;
+                    return ChoiceChip(
+                      label: Text(rec.query, style: TextStyle(fontSize: 13, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal)),
+                      selected: isSelected,
+                      selectedColor: AppTheme.primaryColor,
+                      labelStyle: TextStyle(color: isSelected ? Colors.white : theme.textTheme.bodyMedium?.color),
+                      backgroundColor: theme.cardColor,
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                      onSelected: (val) {
+                        if (val) setState(() => _selectedAiQuery = rec.query);
+                      },
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 24),
+                Container(
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    color: theme.cardColor,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: selectedRec.severity == 'critical'
+                          ? Colors.red.withValues(alpha: 0.4)
+                          : selectedRec.severity == 'warning'
+                              ? AppTheme.primaryColor.withValues(alpha: 0.4)
+                              : AppTheme.primaryColor.withValues(alpha: 0.3),
+                    ),
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'MayaAI Assistant — Real-Time School Intelligence',
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF3B82F6)),
+                      Row(
+                        children: [
+                          Icon(
+                            selectedRec.severity == 'critical'
+                                ? Icons.error_outline
+                                : selectedRec.severity == 'warning'
+                                    ? Icons.warning_amber_rounded
+                                    : Icons.lightbulb_outline,
+                            color: selectedRec.severity == 'critical'
+                                ? Colors.red
+                                : selectedRec.severity == 'warning'
+                                    ? AppTheme.primaryColor
+                                    : AppTheme.primaryColor,
+                            size: 22,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              selectedRec.finding,
+                              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                            ),
+                          ),
+                        ],
                       ),
-                      Text(
-                        'Ask questions to instantly analyze real database metrics across all divisions.',
-                        style: TextStyle(fontSize: 12, color: Colors.grey),
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          const SizedBox(width: 34),
+                          Expanded(
+                            child: Text(
+                              '💡 Recommended Action: ${selectedRec.recommendedAction}',
+                              style: TextStyle(fontSize: 13, color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.8)),
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: selectedRec.severity == 'critical' ? Colors.red : AppTheme.primaryColor,
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                            ),
+                            child: const Text('Execute Action', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
+                          ),
+                        ],
                       ),
                     ],
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 16),
-            // Query Selector Pills
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: data.mayaAiRecommendations.map((rec) {
-                  final isSelected = (_selectedAiQuery ?? data.mayaAiRecommendations.first.query) == rec.query;
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: ChoiceChip(
-                      label: Text(rec.query, style: TextStyle(fontSize: 12, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal)),
-                      selected: isSelected,
-                      selectedColor: AppTheme.primaryColor,
-                      labelStyle: TextStyle(color: isSelected ? Colors.white : theme.textTheme.bodyMedium?.color),
-                      backgroundColor: theme.cardColor,
-                      onSelected: (val) {
-                        if (val) setState(() => _selectedAiQuery = rec.query);
-                      },
-                    ),
-                  );
-                }).toList(),
-              ),
-            ),
-            const SizedBox(height: 16),
-            // Diagnostic Result Box
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: theme.cardColor,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                  color: selectedRec.severity == 'critical'
-                      ? Colors.red.withValues(alpha: 0.4)
-                      : selectedRec.severity == 'warning'
-                          ? AppTheme.primaryColor.withValues(alpha: 0.4)
-                          : AppTheme.primaryColor.withValues(alpha: 0.3),
-                ),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    selectedRec.severity == 'critical'
-                        ? Icons.error_outline
-                        : selectedRec.severity == 'warning'
-                            ? Icons.warning_amber_rounded
-                            : Icons.lightbulb_outline,
-                    color: selectedRec.severity == 'critical'
-                        ? Colors.red
-                        : selectedRec.severity == 'warning'
-                            ? AppTheme.primaryColor
-                            : AppTheme.primaryColor,
-                    size: 20,
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          selectedRec.finding,
-                          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '💡 Recommended Action: ${selectedRec.recommendedAction}',
-                          style: TextStyle(fontSize: 12, color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.8)),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  ElevatedButton(
-                    onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: selectedRec.severity == 'critical' ? Colors.red : AppTheme.primaryColor,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                      minimumSize: Size.zero,
-                    ),
-                    child: const Text('Execute Action', style: TextStyle(fontSize: 12)),
-                  ),
-                ],
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
+
 
   // --- Section 3: 7-Tab Intelligence Switcher ---
   Widget _buildIntelligenceSwitcher(BuildContext context, ThemeData theme, MayaColors colors) {
