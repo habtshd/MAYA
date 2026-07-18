@@ -15,8 +15,6 @@ class AddGradeWizard extends ConsumerStatefulWidget {
 }
 
 class _AddGradeWizardState extends ConsumerState<AddGradeWizard> {
-  
-
   @override
   void initState() {
     super.initState();
@@ -39,7 +37,7 @@ class _AddGradeWizardState extends ConsumerState<AddGradeWizard> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text('Add Grade Level'),
+        title: const Text('Add Grade Level'),
         leading: IconButton(
           icon: const Icon(Icons.close),
           onPressed: () => context.pop(),
@@ -74,7 +72,9 @@ class _AddGradeWizardState extends ConsumerState<AddGradeWizard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Grade Level Details', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+        Text('Grade Level Details',
+            style: theme.textTheme.headlineSmall
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 24),
         // Simplified single step for Grade Level
         _formFields(theme),
@@ -82,12 +82,14 @@ class _AddGradeWizardState extends ConsumerState<AddGradeWizard> {
     );
   }
 
-  Widget _buildBottomActions(ThemeData theme, WizardState state, WizardNotifier notifier) {
+  Widget _buildBottomActions(
+      ThemeData theme, WizardState state, WizardNotifier notifier) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
       decoration: BoxDecoration(
         color: theme.cardColor,
-        border: Border(top: BorderSide(color: theme.dividerColor.withAlpha(20))),
+        border:
+            Border(top: BorderSide(color: theme.dividerColor.withAlpha(20))),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -104,7 +106,11 @@ class _AddGradeWizardState extends ConsumerState<AddGradeWizard> {
             ),
             onPressed: state.isSubmitting ? null : () => _submit(notifier),
             child: state.isSubmitting
-                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                        strokeWidth: 2, color: Colors.white))
                 : const Text('Create Grade Level'),
           ),
         ],
@@ -113,13 +119,17 @@ class _AddGradeWizardState extends ConsumerState<AddGradeWizard> {
   }
 
   void _submit(WizardNotifier notifier) async {
-    
-    
     notifier.setSubmitting(true);
     try {
       final repo = ref.read(academicsRepositoryProvider);
-      await repo.addGradeLevel(GradeLevelModel(id: "G-NEW", name: "New Grade", code: "G", section: "Primary", curriculum: "International", ageRange: ""));
-      
+      await repo.addGradeLevel(GradeLevelModel(
+          id: "G-NEW",
+          name: "New Grade",
+          code: "G",
+          section: "Primary",
+          curriculum: "International",
+          ageRange: ""));
+
       // Invalidate providers to refresh data
       ref.invalidate(academicYearsProvider);
       ref.invalidate(academicTermsProvider);
@@ -129,14 +139,19 @@ class _AddGradeWizardState extends ConsumerState<AddGradeWizard> {
       ref.invalidate(gradingScalesProvider);
       ref.invalidate(gradeLevelsProvider);
       ref.invalidate(academicSummaryProvider);
-      
+
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Grade Level created successfully.'), backgroundColor: Colors.green));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Grade Level created successfully.'),
+            backgroundColor: Colors.green));
         context.pop(); // return to selection
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Failed to create Grade Level. Your data is preserved.'), backgroundColor: Colors.red));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content:
+                Text('Failed to create Grade Level. Your data is preserved.'),
+            backgroundColor: Colors.red));
       }
     } finally {
       notifier.setSubmitting(false);
@@ -149,7 +164,8 @@ class _AddGradeWizardState extends ConsumerState<AddGradeWizard> {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            const Text('Please fill out the form fields for Grade Level.', style: TextStyle(color: Colors.grey)),
+            const Text('Please fill out the form fields for Grade Level.',
+                style: TextStyle(color: Colors.grey)),
             const SizedBox(height: 24),
             // Example generic text field to fulfill basic UI
             TextField(

@@ -23,9 +23,13 @@ class _Step1IdentityState extends ConsumerState<Step1Identity> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Tell us about the student', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+        Text('Tell us about the student',
+            style: theme.textTheme.headlineMedium
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        Text('Start with the student\'s basic identity information.', style: theme.textTheme.titleMedium?.copyWith(color: theme.textTheme.bodyMedium?.color)),
+        Text('Start with the student\'s basic identity information.',
+            style: theme.textTheme.titleMedium
+                ?.copyWith(color: theme.textTheme.bodyMedium?.color)),
         const SizedBox(height: 48),
 
         // Photo Upload Card
@@ -38,7 +42,10 @@ class _Step1IdentityState extends ConsumerState<Step1Identity> {
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: theme.dividerColor.withAlpha(25)),
               boxShadow: [
-                BoxShadow(color: Colors.black.withAlpha(5), blurRadius: 10, offset: const Offset(0, 4)),
+                BoxShadow(
+                    color: Colors.black.withAlpha(5),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4)),
               ],
             ),
             child: Column(
@@ -46,14 +53,17 @@ class _Step1IdentityState extends ConsumerState<Step1Identity> {
                 CircleAvatar(
                   radius: 48,
                   backgroundColor: theme.primaryColor.withAlpha(25),
-                  child: Icon(Icons.person_outline, size: 48, color: theme.primaryColor),
+                  child: Icon(Icons.person_outline,
+                      size: 48, color: theme.primaryColor),
                 ),
                 const SizedBox(height: 16),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.upload_file),
                   label: const Text('Upload Photo'),
                   onPressed: () {}, // Simulated
-                  style: OutlinedButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30))),
+                  style: OutlinedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30))),
                 ),
               ],
             ),
@@ -61,9 +71,11 @@ class _Step1IdentityState extends ConsumerState<Step1Identity> {
         ),
         const SizedBox(height: 48),
 
-        Text('Basic Information', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+        Text('Basic Information',
+            style: theme.textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 24),
-        
+
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -75,7 +87,9 @@ class _Step1IdentityState extends ConsumerState<Step1Identity> {
                   errorText: errors['firstName'],
                   filled: true,
                   fillColor: theme.cardColor,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none),
                 ),
                 onChanged: (v) => notifier.updateStudentField(firstName: v),
               ),
@@ -89,7 +103,9 @@ class _Step1IdentityState extends ConsumerState<Step1Identity> {
                   errorText: errors['lastName'],
                   filled: true,
                   fillColor: theme.cardColor,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none),
                 ),
                 onChanged: (v) => notifier.updateStudentField(lastName: v),
               ),
@@ -107,7 +123,9 @@ class _Step1IdentityState extends ConsumerState<Step1Identity> {
                   labelText: 'Preferred Name (Optional)',
                   filled: true,
                   fillColor: theme.cardColor,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none),
                 ),
                 onChanged: (v) => notifier.updateStudentField(preferredName: v),
               ),
@@ -121,7 +139,9 @@ class _Step1IdentityState extends ConsumerState<Step1Identity> {
                   errorText: errors['dob'],
                   filled: true,
                   fillColor: theme.cardColor,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none),
                   suffixIcon: const Icon(Icons.calendar_today),
                 ),
                 onChanged: (v) => notifier.updateStudentField(dob: v),
@@ -131,41 +151,49 @@ class _Step1IdentityState extends ConsumerState<Step1Identity> {
         ),
         const SizedBox(height: 16),
         DropdownButtonFormField<String>(
-          value: s.gender.isEmpty ? null : s.gender,
+          initialValue: s.gender.isEmpty ? null : s.gender,
           decoration: InputDecoration(
             labelText: 'Gender',
             errorText: errors['gender'],
             filled: true,
             fillColor: theme.cardColor,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+            border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide.none),
           ),
           items: const [
             DropdownMenuItem(value: 'Male', child: Text('Male')),
             DropdownMenuItem(value: 'Female', child: Text('Female')),
             DropdownMenuItem(value: 'Other', child: Text('Other')),
-            DropdownMenuItem(value: 'Prefer not to say', child: Text('Prefer not to say')),
+            DropdownMenuItem(
+                value: 'Prefer not to say', child: Text('Prefer not to say')),
           ],
           onChanged: (v) => notifier.updateStudentField(gender: v),
         ),
 
         const SizedBox(height: 48),
-        Text('Background', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+        Text('Background',
+            style: theme.textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 24),
 
         Row(
           children: [
             Expanded(
               child: DropdownButtonFormField<String>(
-                value: s.nationality.isEmpty ? null : s.nationality,
+                initialValue: s.nationality.isEmpty ? null : s.nationality,
                 decoration: InputDecoration(
                   labelText: 'Nationality',
                   errorText: errors['nationality'],
                   filled: true,
                   fillColor: theme.cardColor,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none),
                 ),
                 items: const [
-                  DropdownMenuItem(value: 'Ethiopian', child: Text('Ethiopian')),
+                  DropdownMenuItem(
+                      value: 'Ethiopian', child: Text('Ethiopian')),
                   DropdownMenuItem(value: 'Kenyan', child: Text('Kenyan')),
                   DropdownMenuItem(value: 'American', child: Text('American')),
                   DropdownMenuItem(value: 'British', child: Text('British')),
@@ -185,7 +213,9 @@ class _Step1IdentityState extends ConsumerState<Step1Identity> {
                   labelText: 'Home Language',
                   filled: true,
                   fillColor: theme.cardColor,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none),
                 ),
                 onChanged: (v) => notifier.updateStudentField(homeLanguage: v),
               ),
@@ -210,7 +240,10 @@ class _Step1IdentityState extends ConsumerState<Step1Identity> {
                   children: [
                     Icon(Icons.public, color: theme.primaryColor),
                     const SizedBox(width: 8),
-                    Text('International Student Details', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: theme.primaryColor)),
+                    Text('International Student Details',
+                        style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: theme.primaryColor)),
                   ],
                 ),
                 const SizedBox(height: 16),
@@ -220,9 +253,12 @@ class _Step1IdentityState extends ConsumerState<Step1Identity> {
                     labelText: 'Previous International School',
                     filled: true,
                     fillColor: theme.cardColor,
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                    border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none),
                   ),
-                  onChanged: (v) => notifier.updateStudentField(previousSchool: v),
+                  onChanged: (v) =>
+                      notifier.updateStudentField(previousSchool: v),
                 ),
                 const SizedBox(height: 16),
                 SwitchListTile(
@@ -235,7 +271,7 @@ class _Step1IdentityState extends ConsumerState<Step1Identity> {
                     notifier.updateStudentField(languages: langs);
                   },
                   contentPadding: EdgeInsets.zero,
-                  activeColor: theme.primaryColor,
+                  activeThumbColor: theme.primaryColor,
                 ),
               ],
             ),

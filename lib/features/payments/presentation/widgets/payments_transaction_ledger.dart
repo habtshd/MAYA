@@ -35,61 +35,71 @@ class PaymentsTransactionLedger extends ConsumerWidget {
       );
     }
 
-    return Container(
-      decoration: BoxDecoration(
-        color: theme.cardColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: theme.dividerColor.withAlpha(25)),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: DataTable(
-            headingRowColor: WidgetStateProperty.all(theme.colorScheme.surface),
-            showCheckboxColumn: false,
-            dataRowMaxHeight: 64,
-            dataRowMinHeight: 64,
-            columns: const [
-              DataColumn(label: Text('Invoice ID', style: TextStyle(fontWeight: FontWeight.bold))),
-              DataColumn(label: Text('Client/Student', style: TextStyle(fontWeight: FontWeight.bold))),
-              DataColumn(label: Text('Amount', style: TextStyle(fontWeight: FontWeight.bold))),
-              DataColumn(label: Text('Date', style: TextStyle(fontWeight: FontWeight.bold))),
-              DataColumn(label: Text('Method', style: TextStyle(fontWeight: FontWeight.bold))),
-              DataColumn(label: Text('Status', style: TextStyle(fontWeight: FontWeight.bold))),
-              DataColumn(label: Text('')),
-            ],
-            rows: transactions.map((tx) {
-              return DataRow(
-                onSelectChanged: (_) => context.push('/payments/${tx.id}'),
-                cells: [
-                  DataCell(Text(tx.invoiceNumber, style: const TextStyle(fontWeight: FontWeight.w600, fontFamily: 'monospace'))),
-                  DataCell(
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(tx.parentName, style: const TextStyle(fontWeight: FontWeight.bold)),
-                        Text('For: ${tx.studentName}', style: const TextStyle(color: Colors.grey, fontSize: 12)),
-                      ],
-                    ),
-                  ),
-                  DataCell(Text(currencyFormat.format(tx.amount), style: const TextStyle(fontWeight: FontWeight.bold))),
-                  DataCell(Text(dateFormat.format(tx.paymentDate))),
-                  DataCell(Text(tx.paymentMethod)),
-                  DataCell(_buildStatusChip(tx.status)),
-                  DataCell(
-                    IconButton(
-                      icon: const Icon(Icons.more_vert),
-                      onPressed: () {},
-                    ),
-                  ),
-                ],
-              );
-            }).toList(),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Container(
+          decoration: BoxDecoration(
+            color: theme.cardColor,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: theme.dividerColor.withAlpha(25)),
           ),
-        ),
-      ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: SingleChildScrollView(
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                  child: DataTable(
+                    headingRowColor: WidgetStateProperty.all(theme.colorScheme.surface),
+                    showCheckboxColumn: false,
+                    dataRowMaxHeight: 64,
+                    dataRowMinHeight: 64,
+                    columnSpacing: 24,
+                    columns: const [
+                      DataColumn(label: Text('Invoice ID', style: TextStyle(fontWeight: FontWeight.bold))),
+                      DataColumn(label: Text('Client/Student', style: TextStyle(fontWeight: FontWeight.bold))),
+                      DataColumn(label: Text('Amount', style: TextStyle(fontWeight: FontWeight.bold))),
+                      DataColumn(label: Text('Date', style: TextStyle(fontWeight: FontWeight.bold))),
+                      DataColumn(label: Text('Method', style: TextStyle(fontWeight: FontWeight.bold))),
+                      DataColumn(label: Text('Status', style: TextStyle(fontWeight: FontWeight.bold))),
+                      DataColumn(label: Text('')),
+                    ],
+                    rows: transactions.map((tx) {
+                      return DataRow(
+                        onSelectChanged: (_) => context.push('/payments/${tx.id}'),
+                        cells: [
+                          DataCell(Text(tx.invoiceNumber, style: const TextStyle(fontWeight: FontWeight.w600, fontFamily: 'monospace'))),
+                          DataCell(
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(tx.parentName, style: const TextStyle(fontWeight: FontWeight.bold)),
+                                Text('For: ${tx.studentName}', style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                              ],
+                            ),
+                          ),
+                          DataCell(Text(currencyFormat.format(tx.amount), style: const TextStyle(fontWeight: FontWeight.bold))),
+                          DataCell(Text(dateFormat.format(tx.paymentDate))),
+                          DataCell(Text(tx.paymentMethod)),
+                          DataCell(_buildStatusChip(tx.status)),
+                          DataCell(
+                            IconButton(
+                              icon: const Icon(Icons.more_vert),
+                              onPressed: () {},
+                            ),
+                          ),
+                        ],
+                      );
+                    }).toList(),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:maya_flutter/core/theme/app_theme.dart';
 
 void showAdminProfileDialog(BuildContext context) {
   showDialog(
@@ -69,7 +68,8 @@ class AdminProfileDialog extends StatelessWidget {
         SnackBar(
           content: Text('Navigating to $option...'),
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           duration: const Duration(seconds: 2),
         ),
       );
@@ -89,9 +89,11 @@ class AdminProfileDialog extends StatelessWidget {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 color: const Color(0xFFDB8750).withValues(alpha: 0.12),
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(22)),
                 border: Border(
-                  bottom: BorderSide(color: theme.dividerColor.withValues(alpha: 0.12)),
+                  bottom: BorderSide(
+                      color: theme.dividerColor.withValues(alpha: 0.12)),
                 ),
               ),
               child: Row(
@@ -106,7 +108,8 @@ class AdminProfileDialog extends StatelessWidget {
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFFDB8750).withValues(alpha: 0.4),
+                              color: const Color(0xFFDB8750)
+                                  .withValues(alpha: 0.4),
                               blurRadius: 6,
                               offset: const Offset(0, 2),
                             ),
@@ -132,7 +135,8 @@ class AdminProfileDialog extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: Colors.green,
                             shape: BoxShape.circle,
-                            border: Border.all(color: theme.scaffoldBackgroundColor, width: 2),
+                            border: Border.all(
+                                color: theme.scaffoldBackgroundColor, width: 2),
                           ),
                         ),
                       ),
@@ -155,9 +159,11 @@ class AdminProfileDialog extends StatelessWidget {
                             ),
                             const SizedBox(width: 8),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 3),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFDB8750).withValues(alpha: 0.2),
+                                color: const Color(0xFFDB8750)
+                                    .withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: const Text(
@@ -176,7 +182,8 @@ class AdminProfileDialog extends StatelessWidget {
                           'admin@mayaschool.edu',
                           style: TextStyle(
                             fontSize: 13,
-                            color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.75),
+                            color: theme.textTheme.bodyMedium?.color
+                                ?.withValues(alpha: 0.75),
                           ),
                         ),
                       ],
@@ -193,7 +200,8 @@ class AdminProfileDialog extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: theme.cardColor,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: theme.dividerColor.withValues(alpha: 0.12)),
+                  border: Border.all(
+                      color: theme.dividerColor.withValues(alpha: 0.12)),
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(16),
@@ -206,7 +214,9 @@ class AdminProfileDialog extends StatelessWidget {
                         title: 'Account Settings',
                         onTap: () => showFeedback('Account Settings'),
                       ),
-                      Divider(height: 1, color: theme.dividerColor.withValues(alpha: 0.1)),
+                      Divider(
+                          height: 1,
+                          color: theme.dividerColor.withValues(alpha: 0.1)),
                       _buildOptionTile(
                         context,
                         icon: Icons.admin_panel_settings_outlined,
@@ -214,7 +224,9 @@ class AdminProfileDialog extends StatelessWidget {
                         title: 'Role Permissions',
                         onTap: () => showFeedback('Role Permissions'),
                       ),
-                      Divider(height: 1, color: theme.dividerColor.withValues(alpha: 0.1)),
+                      Divider(
+                          height: 1,
+                          color: theme.dividerColor.withValues(alpha: 0.1)),
                       _buildOptionTile(
                         context,
                         icon: Icons.lock_outline_rounded,
@@ -222,7 +234,9 @@ class AdminProfileDialog extends StatelessWidget {
                         title: 'Security & MFA',
                         onTap: () => showFeedback('Security & MFA'),
                       ),
-                      Divider(height: 1, color: theme.dividerColor.withValues(alpha: 0.1)),
+                      Divider(
+                          height: 1,
+                          color: theme.dividerColor.withValues(alpha: 0.1)),
                       _buildOptionTile(
                         context,
                         icon: Icons.language_outlined,
@@ -230,7 +244,9 @@ class AdminProfileDialog extends StatelessWidget {
                         title: 'Language & Region',
                         onTap: () => showFeedback('Language & Region'),
                       ),
-                      Divider(height: 1, color: theme.dividerColor.withValues(alpha: 0.1)),
+                      Divider(
+                          height: 1,
+                          color: theme.dividerColor.withValues(alpha: 0.1)),
                       _buildOptionTile(
                         context,
                         icon: Icons.notifications_active_outlined,
@@ -238,7 +254,9 @@ class AdminProfileDialog extends StatelessWidget {
                         title: 'Notifications',
                         onTap: () => showFeedback('Notifications'),
                       ),
-                      Divider(height: 1, color: theme.dividerColor.withValues(alpha: 0.1)),
+                      Divider(
+                          height: 1,
+                          color: theme.dividerColor.withValues(alpha: 0.1)),
                       _buildOptionTile(
                         context,
                         icon: Icons.history_outlined,
@@ -246,7 +264,9 @@ class AdminProfileDialog extends StatelessWidget {
                         title: 'Audit Logs',
                         onTap: () => showFeedback('Audit Logs'),
                       ),
-                      Divider(height: 1, color: theme.dividerColor.withValues(alpha: 0.1)),
+                      Divider(
+                          height: 1,
+                          color: theme.dividerColor.withValues(alpha: 0.1)),
                       _buildOptionTile(
                         context,
                         icon: Icons.help_outline_rounded,
@@ -265,9 +285,11 @@ class AdminProfileDialog extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
               decoration: BoxDecoration(
                 color: theme.cardColor.withValues(alpha: 0.5),
-                borderRadius: const BorderRadius.vertical(bottom: Radius.circular(22)),
+                borderRadius:
+                    const BorderRadius.vertical(bottom: Radius.circular(22)),
                 border: Border(
-                  top: BorderSide(color: theme.dividerColor.withValues(alpha: 0.12)),
+                  top: BorderSide(
+                      color: theme.dividerColor.withValues(alpha: 0.12)),
                 ),
               ),
               child: Row(
@@ -276,19 +298,26 @@ class AdminProfileDialog extends StatelessWidget {
                   TextButton.icon(
                     onPressed: () => showFeedback('Switch Role'),
                     icon: const Icon(Icons.swap_horiz_outlined, size: 18),
-                    label: const Text('Switch Role', style: TextStyle(fontWeight: FontWeight.w600)),
+                    label: const Text('Switch Role',
+                        style: TextStyle(fontWeight: FontWeight.w600)),
                     style: TextButton.styleFrom(
-                      foregroundColor: theme.textTheme.bodyLarge?.color?.withValues(alpha: 0.8),
+                      foregroundColor: theme.textTheme.bodyLarge?.color
+                          ?.withValues(alpha: 0.8),
                     ),
                   ),
                   Row(
                     children: [
                       TextButton.icon(
                         onPressed: () => showFeedback('Sign Out'),
-                        icon: const Icon(Icons.logout_rounded, size: 18, color: Colors.redAccent),
-                        label: const Text('Sign Out', style: TextStyle(color: Colors.redAccent, fontWeight: FontWeight.bold)),
+                        icon: const Icon(Icons.logout_rounded,
+                            size: 18, color: Colors.redAccent),
+                        label: const Text('Sign Out',
+                            style: TextStyle(
+                                color: Colors.redAccent,
+                                fontWeight: FontWeight.bold)),
                         style: TextButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 8),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -297,10 +326,13 @@ class AdminProfileDialog extends StatelessWidget {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFFDB8750),
                           foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10)),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 9),
                         ),
-                        child: const Text('Close', style: TextStyle(fontWeight: FontWeight.bold)),
+                        child: const Text('Close',
+                            style: TextStyle(fontWeight: FontWeight.bold)),
                       ),
                     ],
                   ),

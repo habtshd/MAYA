@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../../data/models/dashboard_model.dart';
-import '../../../../core/theme/app_theme.dart';
 
 class AttendanceAreaChart extends StatelessWidget {
   final List<ChartData> data;

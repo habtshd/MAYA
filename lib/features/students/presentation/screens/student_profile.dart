@@ -22,10 +22,12 @@ class StudentProfileScreen extends ConsumerStatefulWidget {
   const StudentProfileScreen({super.key, required this.studentId});
 
   @override
-  ConsumerState<StudentProfileScreen> createState() => _StudentProfileScreenState();
+  ConsumerState<StudentProfileScreen> createState() =>
+      _StudentProfileScreenState();
 }
 
-class _StudentProfileScreenState extends ConsumerState<StudentProfileScreen> with SingleTickerProviderStateMixin {
+class _StudentProfileScreenState extends ConsumerState<StudentProfileScreen>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final List<String> _tabs = [
     'Overview',
@@ -74,7 +76,9 @@ class _StudentProfileScreenState extends ConsumerState<StudentProfileScreen> wit
             children: [
               const Icon(Icons.error_outline, size: 64, color: Colors.red),
               const SizedBox(height: 16),
-              Text(state.error!, style: theme.textTheme.titleLarge?.copyWith(color: Colors.red)),
+              Text(state.error!,
+                  style:
+                      theme.textTheme.titleLarge?.copyWith(color: Colors.red)),
               const SizedBox(height: 16),
               ElevatedButton(
                 onPressed: () => context.pop(),
@@ -88,13 +92,14 @@ class _StudentProfileScreenState extends ConsumerState<StudentProfileScreen> wit
 
     final details = state.details;
     if (details == null) return const SizedBox();
-    
+
     final student = details.student;
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text(student.fullName, style: const TextStyle(fontWeight: FontWeight.bold)),
+        title: Text(student.fullName,
+            style: const TextStyle(fontWeight: FontWeight.bold)),
         backgroundColor: theme.cardColor,
         elevation: 0,
         actions: [
@@ -155,9 +160,15 @@ class _StudentProfileScreenState extends ConsumerState<StudentProfileScreen> wit
           CircleAvatar(
             radius: 40,
             backgroundColor: AppTheme.primaryColor.withAlpha(25),
-            backgroundImage: student.avatarUrl.isNotEmpty ? NetworkImage(student.avatarUrl) : null,
-            child: student.avatarUrl.isEmpty 
-                ? Text(student.initials, style: TextStyle(fontSize: 28, color: AppTheme.primaryColor, fontWeight: FontWeight.bold))
+            backgroundImage: student.avatarUrl.isNotEmpty
+                ? NetworkImage(student.avatarUrl)
+                : null,
+            child: student.avatarUrl.isEmpty
+                ? Text(student.initials,
+                    style: const TextStyle(
+                        fontSize: 28,
+                        color: AppTheme.primaryColor,
+                        fontWeight: FontWeight.bold))
                 : null,
           ),
           const SizedBox(width: 24),
@@ -167,24 +178,35 @@ class _StudentProfileScreenState extends ConsumerState<StudentProfileScreen> wit
               children: [
                 Row(
                   children: [
-                    Text(student.fullName, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+                    Text(student.fullName,
+                        style: theme.textTheme.headlineSmall
+                            ?.copyWith(fontWeight: FontWeight.bold)),
                     const SizedBox(width: 12),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
-                        color: student.gpa >= 3.0 ? Colors.green.withAlpha(25) : Colors.orange.withAlpha(25),
+                        color: student.gpa >= 3.0
+                            ? Colors.green.withAlpha(25)
+                            : Colors.orange.withAlpha(25),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Row(
                         children: [
-                          Icon(Icons.school, size: 14, color: student.gpa >= 3.0 ? Colors.green : Colors.orange),
+                          Icon(Icons.school,
+                              size: 14,
+                              color: student.gpa >= 3.0
+                                  ? Colors.green
+                                  : Colors.orange),
                           const SizedBox(width: 4),
                           Text(
                             'GPA ${student.gpa.toStringAsFixed(2)}',
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
-                              color: student.gpa >= 3.0 ? Colors.green : Colors.orange,
+                              color: student.gpa >= 3.0
+                                  ? Colors.green
+                                  : Colors.orange,
                             ),
                           ),
                         ],
@@ -195,12 +217,14 @@ class _StudentProfileScreenState extends ConsumerState<StudentProfileScreen> wit
                 const SizedBox(height: 8),
                 Text(
                   'ID: ${student.id} · Grade ${student.grade}${student.section} · ${student.academicYear}',
-                  style: theme.textTheme.bodyLarge?.copyWith(color: theme.textTheme.bodySmall?.color),
+                  style: theme.textTheme.bodyLarge
+                      ?.copyWith(color: theme.textTheme.bodySmall?.color),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'Homeroom: ${student.homeroom} · ${student.nationality} · DOB: ${student.dob}',
-                  style: theme.textTheme.bodyMedium?.copyWith(color: theme.textTheme.bodySmall?.color),
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(color: theme.textTheme.bodySmall?.color),
                 ),
               ],
             ),

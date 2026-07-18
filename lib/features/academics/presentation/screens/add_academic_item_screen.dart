@@ -27,11 +27,14 @@ class AddAcademicItemScreen extends StatelessWidget {
             constraints: const BoxConstraints(maxWidth: 800),
             child: Column(
               children: [
-                Text('Add Academic Item', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+                Text('Add Academic Item',
+                    style: theme.textTheme.headlineMedium
+                        ?.copyWith(fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
-                Text('Choose what you would like to create', style: theme.textTheme.titleMedium?.copyWith(color: Colors.grey)),
+                Text('Choose what you would like to create',
+                    style: theme.textTheme.titleMedium
+                        ?.copyWith(color: Colors.grey)),
                 const SizedBox(height: 48),
-                
                 Wrap(
                   spacing: 24,
                   runSpacing: 24,
@@ -88,7 +91,8 @@ class AddAcademicItemScreen extends StatelessWidget {
                     _buildSelectionCard(
                       context,
                       title: 'Grading Scale',
-                      description: 'Configure how academic performance is measured.',
+                      description:
+                          'Configure how academic performance is measured.',
                       icon: Icons.leaderboard,
                       route: '/academics/add/grading_scale',
                       width: isDesktop || isTablet ? 764 : double.infinity,
@@ -103,9 +107,14 @@ class AddAcademicItemScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSelectionCard(BuildContext context, {required String title, required String description, required IconData icon, required String route, required double width}) {
+  Widget _buildSelectionCard(BuildContext context,
+      {required String title,
+      required String description,
+      required IconData icon,
+      required String route,
+      required double width}) {
     final theme = Theme.of(context);
-    
+
     return InkWell(
       onTap: () => context.push(route),
       borderRadius: BorderRadius.circular(16),
@@ -118,7 +127,7 @@ class AddAcademicItemScreen extends StatelessWidget {
           border: Border.all(color: theme.dividerColor.withAlpha(20)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.02),
+              color: Colors.black.withValues(alpha: 0.02),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -139,14 +148,19 @@ class AddAcademicItemScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                  Text(title,
+                      style: theme.textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 4),
-                  Text(description, style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+                  Text(description,
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(color: Colors.grey)),
                 ],
               ),
             ),
             const SizedBox(width: 16),
-            Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey.withAlpha(100)),
+            Icon(Icons.arrow_forward_ios,
+                size: 16, color: Colors.grey.withAlpha(100)),
           ],
         ),
       ),

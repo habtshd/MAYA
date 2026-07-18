@@ -36,18 +36,35 @@ class OverviewTab extends StatelessWidget {
   Widget _buildQuickStatsRow(ThemeData theme, Student student) {
     return Row(
       children: [
-        Expanded(child: _buildStatBox('Attendance', '${student.attendanceRate}%', Icons.calendar_today, Colors.blue, theme)),
+        Expanded(
+            child: _buildStatBox('Attendance', '${student.attendanceRate}%',
+                Icons.calendar_today, Colors.blue, theme)),
         const SizedBox(width: 16),
-        Expanded(child: _buildStatBox('Academic Average', '${student.gpa}/4.0', Icons.school, Colors.green, theme)),
+        Expanded(
+            child: _buildStatBox('Academic Average', '${student.gpa}/4.0',
+                Icons.school, Colors.green, theme)),
         const SizedBox(width: 16),
-        Expanded(child: _buildStatBox('Support Status', student.supportPlan ? 'Active Plan' : 'No Plan', Icons.psychology, Colors.purple, theme)),
+        Expanded(
+            child: _buildStatBox(
+                'Support Status',
+                student.supportPlan ? 'Active Plan' : 'No Plan',
+                Icons.psychology,
+                Colors.purple,
+                theme)),
         const SizedBox(width: 16),
-        Expanded(child: _buildStatBox('GPA', student.gpa.toStringAsFixed(2), Icons.school, student.gpa >= 3.0 ? Colors.green : Colors.orange, theme)),
+        Expanded(
+            child: _buildStatBox(
+                'GPA',
+                student.gpa.toStringAsFixed(2),
+                Icons.school,
+                student.gpa >= 3.0 ? Colors.green : Colors.orange,
+                theme)),
       ],
     );
   }
 
-  Widget _buildStatBox(String title, String value, IconData icon, Color color, ThemeData theme) {
+  Widget _buildStatBox(
+      String title, String value, IconData icon, Color color, ThemeData theme) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -62,8 +79,12 @@ class OverviewTab extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: theme.textTheme.bodyMedium?.copyWith(color: theme.textTheme.bodySmall?.color)),
-              Text(value, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+              Text(title,
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(color: theme.textTheme.bodySmall?.color)),
+              Text(value,
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.bold)),
             ],
           ),
         ],
@@ -82,21 +103,28 @@ class OverviewTab extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Personal Information', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Personal Information',
+              style: theme.textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const Divider(height: 32),
-          _buildInfoRow('Legal Name', student.fullName, 'Preferred Name', student.preferredName, theme),
+          _buildInfoRow('Legal Name', student.fullName, 'Preferred Name',
+              student.preferredName, theme),
           const SizedBox(height: 16),
-          _buildInfoRow('Date of Birth', student.dob, 'Gender', student.gender, theme),
+          _buildInfoRow(
+              'Date of Birth', student.dob, 'Gender', student.gender, theme),
           const SizedBox(height: 16),
-          _buildInfoRow('Nationality', student.nationality, 'Home Language', student.languages.join(', '), theme),
+          _buildInfoRow('Nationality', student.nationality, 'Home Language',
+              student.languages.join(', '), theme),
           const SizedBox(height: 16),
-          _buildInfoRow('Admission Date', student.admissionDate, 'Previous School', student.previousSchool, theme),
+          _buildInfoRow('Admission Date', student.admissionDate,
+              'Previous School', student.previousSchool, theme),
         ],
       ),
     );
   }
 
-  Widget _buildInfoRow(String l1, String v1, String l2, String v2, ThemeData theme) {
+  Widget _buildInfoRow(
+      String l1, String v1, String l2, String v2, ThemeData theme) {
     return Row(
       children: [
         Expanded(
@@ -104,7 +132,9 @@ class OverviewTab extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(l1, style: theme.textTheme.bodySmall),
-              Text(v1.isEmpty ? '-' : v1, style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500)),
+              Text(v1.isEmpty ? '-' : v1,
+                  style: theme.textTheme.bodyLarge
+                      ?.copyWith(fontWeight: FontWeight.w500)),
             ],
           ),
         ),
@@ -113,7 +143,9 @@ class OverviewTab extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(l2, style: theme.textTheme.bodySmall),
-              Text(v2.isEmpty ? '-' : v2, style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500)),
+              Text(v2.isEmpty ? '-' : v2,
+                  style: theme.textTheme.bodyLarge
+                      ?.copyWith(fontWeight: FontWeight.w500)),
             ],
           ),
         ),
@@ -132,28 +164,38 @@ class OverviewTab extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Guardians', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Guardians',
+              style: theme.textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const Divider(height: 32),
           if (student.guardians.isEmpty) const Text('No guardians listed.'),
           ...student.guardians.map((g) => Padding(
-            padding: const EdgeInsets.only(bottom: 16.0),
-            child: Row(
-              children: [
-                CircleAvatar(backgroundColor: AppTheme.primaryColor.withAlpha(25), child: Icon(Icons.person, color: AppTheme.primaryColor)),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(g.name, style: const TextStyle(fontWeight: FontWeight.bold)),
-                      Text('${g.relation} · ${g.phone}', style: theme.textTheme.bodySmall),
-                    ],
-                  ),
+                padding: const EdgeInsets.only(bottom: 16.0),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                        backgroundColor: AppTheme.primaryColor.withAlpha(25),
+                        child: const Icon(Icons.person,
+                            color: AppTheme.primaryColor)),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(g.name,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold)),
+                          Text('${g.relation} · ${g.phone}',
+                              style: theme.textTheme.bodySmall),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                        icon: const Icon(Icons.message, size: 20),
+                        onPressed: () {}),
+                  ],
                 ),
-                IconButton(icon: const Icon(Icons.message, size: 20), onPressed: () {}),
-              ],
-            ),
-          )),
+              )),
         ],
       ),
     );
@@ -171,19 +213,26 @@ class OverviewTab extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Recent Activity & Alerts', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Recent Activity & Alerts',
+              style: theme.textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const Divider(height: 32),
           if (details.timeline.isEmpty) const Text('No recent activity.'),
           ...details.timeline.take(3).map((e) => ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: Icon(
-              e.category == 'academic' ? Icons.school : e.category == 'support' ? Icons.psychology : Icons.notifications,
-              color: AppTheme.primaryColor,
-            ),
-            title: Text(e.title, style: const TextStyle(fontWeight: FontWeight.bold)),
-            subtitle: Text(e.description),
-            trailing: Text(e.date, style: theme.textTheme.bodySmall),
-          )),
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(
+                  e.category == 'academic'
+                      ? Icons.school
+                      : e.category == 'support'
+                          ? Icons.psychology
+                          : Icons.notifications,
+                  color: AppTheme.primaryColor,
+                ),
+                title: Text(e.title,
+                    style: const TextStyle(fontWeight: FontWeight.bold)),
+                subtitle: Text(e.description),
+                trailing: Text(e.date, style: theme.textTheme.bodySmall),
+              )),
         ],
       ),
     );

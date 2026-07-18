@@ -10,7 +10,8 @@ class PaymentDetailScreen extends ConsumerStatefulWidget {
   const PaymentDetailScreen({super.key, required this.transactionId});
 
   @override
-  ConsumerState<PaymentDetailScreen> createState() => _PaymentDetailScreenState();
+  ConsumerState<PaymentDetailScreen> createState() =>
+      _PaymentDetailScreenState();
 }
 
 class _PaymentDetailScreenState extends ConsumerState<PaymentDetailScreen> {
@@ -20,15 +21,18 @@ class _PaymentDetailScreenState extends ConsumerState<PaymentDetailScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final state = ref.watch(paymentsProvider);
-    
-    final transaction = state.transactions.firstWhere((t) => t.id == widget.transactionId, orElse: () => state.transactions.first);
+
+    final transaction = state.transactions.firstWhere(
+        (t) => t.id == widget.transactionId,
+        orElse: () => state.transactions.first);
     final currencyFormatter = NumberFormat.currency(symbol: '\$');
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text('Invoice ${transaction.invoiceNumber}'),
-        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
+        leading: IconButton(
+            icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
       ),
       body: Center(
         child: ConstrainedBox(
@@ -53,11 +57,17 @@ class _PaymentDetailScreenState extends ConsumerState<PaymentDetailScreen> {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Maya International School', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
-                              const Text('123 Education Lane, Addis Ababa', style: TextStyle(color: Colors.grey)),
+                              Text('Maya International School',
+                                  style: theme.textTheme.titleLarge
+                                      ?.copyWith(fontWeight: FontWeight.bold)),
+                              const Text('123 Education Lane, Addis Ababa',
+                                  style: TextStyle(color: Colors.grey)),
                             ],
                           ),
-                          Text(transaction.invoiceNumber, style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold, color: Colors.grey.withAlpha(100))),
+                          Text(transaction.invoiceNumber,
+                              style: theme.textTheme.headlineMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.grey.withAlpha(100))),
                         ],
                       ),
                       const SizedBox(height: 48),
@@ -67,18 +77,34 @@ class _PaymentDetailScreenState extends ConsumerState<PaymentDetailScreen> {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text('BILLED TO', style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold, fontSize: 12)),
+                              const Text('BILLED TO',
+                                  style: TextStyle(
+                                      color: Colors.grey,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 12)),
                               const SizedBox(height: 8),
-                              Text(transaction.parentName, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                              Text(transaction.parentName,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16)),
                               Text('Parent of ${transaction.studentName}'),
                             ],
                           ),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
-                              const Text('DUE DATE', style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold, fontSize: 12)),
+                              const Text('DUE DATE',
+                                  style: TextStyle(
+                                      color: Colors.grey,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 12)),
                               const SizedBox(height: 8),
-                              Text(DateFormat('MMMM d, yyyy').format(transaction.dueDate), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                              Text(
+                                  DateFormat('MMMM d, yyyy')
+                                      .format(transaction.dueDate),
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16)),
                             ],
                           ),
                         ],
@@ -86,19 +112,31 @@ class _PaymentDetailScreenState extends ConsumerState<PaymentDetailScreen> {
                       const SizedBox(height: 48),
                       const Divider(),
                       const SizedBox(height: 16),
-                      Row(
+                      const Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('DESCRIPTION', style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold, fontSize: 12)),
-                          const Text('AMOUNT', style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold, fontSize: 12)),
+                          Text('DESCRIPTION',
+                              style: TextStyle(
+                                  color: Colors.grey,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 12)),
+                          Text('AMOUNT',
+                              style: TextStyle(
+                                  color: Colors.grey,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 12)),
                         ],
                       ),
                       const SizedBox(height: 16),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(transaction.description, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                          Text(currencyFormatter.format(transaction.amount), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                          Text(transaction.description,
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 16)),
+                          Text(currencyFormatter.format(transaction.amount),
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 16)),
                         ],
                       ),
                       const SizedBox(height: 16),
@@ -107,8 +145,14 @@ class _PaymentDetailScreenState extends ConsumerState<PaymentDetailScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('TOTAL', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
-                          Text(currencyFormatter.format(transaction.amount), style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24, color: AppTheme.primaryColor)),
+                          const Text('TOTAL',
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 20)),
+                          Text(currencyFormatter.format(transaction.amount),
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 24,
+                                  color: AppTheme.primaryColor)),
                         ],
                       ),
                     ],
@@ -116,29 +160,48 @@ class _PaymentDetailScreenState extends ConsumerState<PaymentDetailScreen> {
                 ),
                 const SizedBox(height: 24),
                 if (transaction.status != 'Paid') ...[
-                  Text('Record Payment', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                  Text('Record Payment',
+                      style: theme.textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 16),
                   Row(
                     children: [
                       Expanded(
                         child: DropdownButtonFormField<String>(
-                          decoration: const InputDecoration(labelText: 'Payment Method', border: OutlineInputBorder()),
-                          value: _selectedMethod,
-                          items: ['Credit Card', 'Bank Transfer', 'Cash', 'Mobile Money'].map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
-                          onChanged: (val) => setState(() => _selectedMethod = val!),
+                          decoration: const InputDecoration(
+                              labelText: 'Payment Method',
+                              border: OutlineInputBorder()),
+                          initialValue: _selectedMethod,
+                          items: [
+                            'Credit Card',
+                            'Bank Transfer',
+                            'Cash',
+                            'Mobile Money'
+                          ]
+                              .map((s) =>
+                                  DropdownMenuItem(value: s, child: Text(s)))
+                              .toList(),
+                          onChanged: (val) =>
+                              setState(() => _selectedMethod = val!),
                         ),
                       ),
                       const SizedBox(width: 16),
                       ElevatedButton(
                         onPressed: () {
-                          ref.read(paymentsProvider.notifier).markAsPaid(transaction.id, _selectedMethod);
-                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Payment Recorded Successfully!')));
+                          ref
+                              .read(paymentsProvider.notifier)
+                              .markAsPaid(transaction.id, _selectedMethod);
+                          ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                  content:
+                                      Text('Payment Recorded Successfully!')));
                           context.pop();
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.green,
                           foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 32, vertical: 16),
                         ),
                         child: const Text('Mark as Paid'),
                       ),
@@ -154,13 +217,20 @@ class _PaymentDetailScreenState extends ConsumerState<PaymentDetailScreen> {
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.check_circle, color: Colors.green, size: 32),
+                        const Icon(Icons.check_circle,
+                            color: Colors.green, size: 32),
                         const SizedBox(width: 16),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('Payment Completed', style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold, fontSize: 16)),
-                            Text('Paid via ${transaction.paymentMethod} on ${DateFormat('MMM d, yyyy').format(transaction.paymentDate)}', style: const TextStyle(color: Colors.green)),
+                            const Text('Payment Completed',
+                                style: TextStyle(
+                                    color: Colors.green,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 16)),
+                            Text(
+                                'Paid via ${transaction.paymentMethod} on ${DateFormat('MMM d, yyyy').format(transaction.paymentDate)}',
+                                style: const TextStyle(color: Colors.green)),
                           ],
                         ),
                       ],

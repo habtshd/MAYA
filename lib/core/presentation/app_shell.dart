@@ -160,14 +160,29 @@ class AppShell extends ConsumerWidget {
                   Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.all(10),
+                        width: 44,
+                        height: 44,
+                        alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color:
                               const Color(0xFF3B82F6).withValues(alpha: 0.15),
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(Icons.auto_awesome,
-                            color: Color(0xFF3B82F6), size: 24),
+                        child: ClipOval(
+                          child: Transform.translate(
+                            offset: const Offset(0, 5.0),
+                            child: Transform.scale(
+                              scale: 2.8,
+                              child: Image.asset(
+                                'assets/images/mayaai_logo.png',
+                                width: 28,
+                                height: 28,
+                                filterQuality: FilterQuality.high,
+                                isAntiAlias: true,
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
                       const SizedBox(width: 14),
                       Expanded(
@@ -261,17 +276,46 @@ class AppShell extends ConsumerWidget {
                   ),
                   const SizedBox(height: 16),
                   TextField(
+                    onSubmitted: (val) {
+                      if (val.trim().isNotEmpty) {
+                        Navigator.of(ctx).pop();
+                        context.go('/maya-ai?section=chat');
+                      }
+                    },
                     decoration: InputDecoration(
                       hintText: 'Ask MayaAI a question about school data...',
                       prefixIcon: const Icon(Icons.search, size: 20),
                       suffixIcon: IconButton(
                         icon: const Icon(Icons.send, color: Color(0xFFE58D52)),
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.of(ctx).pop();
+                          context.go('/maya-ai?section=chat');
+                        },
                       ),
                       border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12)),
                       contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16, vertical: 12),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      icon: const Icon(Icons.open_in_new, size: 18),
+                      label: const Text('Open Full MayaAI Command Center',
+                          style: TextStyle(fontWeight: FontWeight.bold)),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFDB8750),
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12)),
+                      ),
+                      onPressed: () {
+                        Navigator.of(ctx).pop();
+                        context.go('/maya-ai');
+                      },
                     ),
                   ),
                 ],
@@ -344,7 +388,10 @@ class AppShell extends ConsumerWidget {
                         fontWeight: FontWeight.w600)),
               ),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  context.go('/maya-ai?section=insights');
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: color,
                   foregroundColor: Colors.white,

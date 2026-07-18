@@ -11,12 +11,11 @@ class AddAssessmentWizard extends ConsumerStatefulWidget {
   const AddAssessmentWizard({super.key});
 
   @override
-  ConsumerState<AddAssessmentWizard> createState() => _AddAssessmentWizardState();
+  ConsumerState<AddAssessmentWizard> createState() =>
+      _AddAssessmentWizardState();
 }
 
 class _AddAssessmentWizardState extends ConsumerState<AddAssessmentWizard> {
-  
-
   @override
   void initState() {
     super.initState();
@@ -39,7 +38,7 @@ class _AddAssessmentWizardState extends ConsumerState<AddAssessmentWizard> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text('Add Assessment'),
+        title: const Text('Add Assessment'),
         leading: IconButton(
           icon: const Icon(Icons.close),
           onPressed: () => context.pop(),
@@ -74,7 +73,9 @@ class _AddAssessmentWizardState extends ConsumerState<AddAssessmentWizard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Assessment Details', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+        Text('Assessment Details',
+            style: theme.textTheme.headlineSmall
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 24),
         // Simplified single step for Assessment
         _formFields(theme),
@@ -82,12 +83,14 @@ class _AddAssessmentWizardState extends ConsumerState<AddAssessmentWizard> {
     );
   }
 
-  Widget _buildBottomActions(ThemeData theme, WizardState state, WizardNotifier notifier) {
+  Widget _buildBottomActions(
+      ThemeData theme, WizardState state, WizardNotifier notifier) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
       decoration: BoxDecoration(
         color: theme.cardColor,
-        border: Border(top: BorderSide(color: theme.dividerColor.withAlpha(20))),
+        border:
+            Border(top: BorderSide(color: theme.dividerColor.withAlpha(20))),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -104,7 +107,11 @@ class _AddAssessmentWizardState extends ConsumerState<AddAssessmentWizard> {
             ),
             onPressed: state.isSubmitting ? null : () => _submit(notifier),
             child: state.isSubmitting
-                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                        strokeWidth: 2, color: Colors.white))
                 : const Text('Create Assessment'),
           ),
         ],
@@ -113,13 +120,24 @@ class _AddAssessmentWizardState extends ConsumerState<AddAssessmentWizard> {
   }
 
   void _submit(WizardNotifier notifier) async {
-    
-    
     notifier.setSubmitting(true);
     try {
       final repo = ref.read(academicsRepositoryProvider);
-      await repo.addAssessment(AcademicAssessment(id: "A-NEW", title: "New Assessment", type: "Quiz", subject: "Math", gradeLevel: "G1", className: "1A", date: DateTime.now(), teacher: "Teacher", status: "Upcoming", academicYear: "AY-26-27", term: "T1", maxScore: 100, gradingMethod: "Percentage"));
-      
+      await repo.addAssessment(AcademicAssessment(
+          id: "A-NEW",
+          title: "New Assessment",
+          type: "Quiz",
+          subject: "Math",
+          gradeLevel: "G1",
+          className: "1A",
+          date: DateTime.now(),
+          teacher: "Teacher",
+          status: "Upcoming",
+          academicYear: "AY-26-27",
+          term: "T1",
+          maxScore: 100,
+          gradingMethod: "Percentage"));
+
       // Invalidate providers to refresh data
       ref.invalidate(academicYearsProvider);
       ref.invalidate(academicTermsProvider);
@@ -129,14 +147,19 @@ class _AddAssessmentWizardState extends ConsumerState<AddAssessmentWizard> {
       ref.invalidate(gradingScalesProvider);
       ref.invalidate(gradeLevelsProvider);
       ref.invalidate(academicSummaryProvider);
-      
+
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Assessment created successfully.'), backgroundColor: Colors.green));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Assessment created successfully.'),
+            backgroundColor: Colors.green));
         context.pop(); // return to selection
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Failed to create Assessment. Your data is preserved.'), backgroundColor: Colors.red));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content:
+                Text('Failed to create Assessment. Your data is preserved.'),
+            backgroundColor: Colors.red));
       }
     } finally {
       notifier.setSubmitting(false);
@@ -149,7 +172,8 @@ class _AddAssessmentWizardState extends ConsumerState<AddAssessmentWizard> {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            const Text('Please fill out the form fields for Assessment.', style: TextStyle(color: Colors.grey)),
+            const Text('Please fill out the form fields for Assessment.',
+                style: TextStyle(color: Colors.grey)),
             const SizedBox(height: 24),
             // Example generic text field to fulfill basic UI
             TextField(

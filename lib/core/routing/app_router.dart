@@ -46,6 +46,10 @@ import '../../features/announcements/presentation/screens/announcements_screen.d
 import '../../features/announcements/presentation/screens/create_announcement_screen.dart';
 import '../../features/announcements/presentation/screens/announcement_detail_screen.dart';
 import '../../features/calendar/presentation/screens/calendar_screen.dart';
+import '../../features/reports/presentation/screens/reports_screen.dart';
+import '../../features/documents/presentation/screens/documents_screen.dart';
+import '../../features/support/presentation/screens/support_screen.dart';
+import '../../features/maya_ai/presentation/screens/maya_ai_screen.dart';
 import '../presentation/app_shell.dart';
 
 CustomTransitionPage _buildPageTransition(Widget child) {
@@ -104,8 +108,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/maya-ai',
-            pageBuilder: (context, state) =>
-                _buildPageTransition(const AdminDashboardScreen(initialTab: 3)),
+            pageBuilder: (context, state) => _buildPageTransition(
+                MayaAiScreen(initialSection: state.uri.queryParameters['section'])),
+            routes: [
+              GoRoute(
+                path: ':section',
+                pageBuilder: (context, state) => _buildPageTransition(
+                    MayaAiScreen(initialSection: state.pathParameters['section'])),
+              ),
+            ],
           ),
           GoRoute(
             path: '/students',
@@ -285,6 +296,21 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: '/calendar',
             pageBuilder: (context, state) =>
                 _buildPageTransition(const CalendarScreen()),
+          ),
+          GoRoute(
+            path: '/reports',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const ReportsScreen()),
+          ),
+          GoRoute(
+            path: '/documents',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const DocumentsScreen()),
+          ),
+          GoRoute(
+            path: '/support',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const SupportScreen()),
           ),
           GoRoute(
             path: '/more',

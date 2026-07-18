@@ -78,7 +78,8 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
           onPressed: () => context.go('/teachers'),
         ),
         actions: [
-          IconButton(icon: const Icon(Icons.message_outlined), onPressed: () {}),
+          IconButton(
+              icon: const Icon(Icons.message_outlined), onPressed: () {}),
           IconButton(icon: const Icon(Icons.edit_outlined), onPressed: () {}),
           IconButton(icon: const Icon(Icons.more_vert), onPressed: () {}),
         ],
@@ -137,7 +138,7 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
             radius: 36,
             backgroundColor: AppTheme.primaryColor.withAlpha(25),
             child: Text(teacher.initials,
-                style: TextStyle(
+                style: const TextStyle(
                     fontSize: 24,
                     color: AppTheme.primaryColor,
                     fontWeight: FontWeight.bold)),
@@ -157,13 +158,11 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    Text('ID: ${teacher.id}',
-                        style: theme.textTheme.bodySmall),
+                    Text('ID: ${teacher.id}', style: theme.textTheme.bodySmall),
                     const SizedBox(width: 12),
                     Text('·', style: theme.textTheme.bodySmall),
                     const SizedBox(width: 12),
-                    Text(teacher.department,
-                        style: theme.textTheme.bodySmall),
+                    Text(teacher.department, style: theme.textTheme.bodySmall),
                     const SizedBox(width: 12),
                     Text('·', style: theme.textTheme.bodySmall),
                     const SizedBox(width: 12),
@@ -205,19 +204,30 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
         children: [
           Row(
             children: [
-              _kpiCard(theme, '${details.assignments.length}', 'Classes', Icons.class_outlined, Colors.blue),
+              _kpiCard(theme, '${details.assignments.length}', 'Classes',
+                  Icons.class_outlined, Colors.blue),
               const SizedBox(width: 16),
-              _kpiCard(theme, '${details.assignments.fold(0, (s, a) => s + a.studentCount)}', 'Students', Icons.people_outline, Colors.green),
+              _kpiCard(
+                  theme,
+                  '${details.assignments.fold(0, (s, a) => s + a.studentCount)}',
+                  'Students',
+                  Icons.people_outline,
+                  Colors.green),
               const SizedBox(width: 16),
-              _kpiCard(theme, '${details.performance.attendanceRate}%', 'Attendance', Icons.check_circle_outline, Colors.purple),
+              _kpiCard(theme, '${details.performance.attendanceRate}%',
+                  'Attendance', Icons.check_circle_outline, Colors.purple),
             ],
           ),
           const SizedBox(height: 24),
-          Text('Assigned Classes', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Assigned Classes',
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           ...details.assignments.map((a) => _assignmentCard(a, theme)),
           const SizedBox(height: 24),
-          Text('Professional Info', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Professional Info',
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           Card(
             elevation: 0,
@@ -245,7 +255,8 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
     );
   }
 
-  Widget _kpiCard(ThemeData theme, String value, String label, IconData icon, Color color) {
+  Widget _kpiCard(
+      ThemeData theme, String value, String label, IconData icon, Color color) {
     return Expanded(
       child: Card(
         elevation: 0,
@@ -283,7 +294,7 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
         leading: CircleAvatar(
           backgroundColor: AppTheme.primaryColor.withAlpha(25),
           child: Text(a.className,
-              style: TextStyle(
+              style: const TextStyle(
                   fontSize: 12,
                   color: AppTheme.primaryColor,
                   fontWeight: FontWeight.bold)),
@@ -302,8 +313,7 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
       children: [
         SizedBox(
           width: 140,
-          child: Text(label,
-              style: theme.textTheme.bodySmall),
+          child: Text(label, style: theme.textTheme.bodySmall),
         ),
         Expanded(
           child: Text(value,
@@ -319,45 +329,48 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
       padding: const EdgeInsets.all(24),
       children: [
         Text('Teaching Assignments',
-            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+            style: theme.textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 16),
         ...details.assignments.map((a) => Card(
-          margin: const EdgeInsets.only(bottom: 12),
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-            side: BorderSide(color: theme.dividerColor.withAlpha(25)),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+              margin: const EdgeInsets.only(bottom: 12),
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+                side: BorderSide(color: theme.dividerColor.withAlpha(25)),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.book_outlined, color: AppTheme.primaryColor, size: 20),
-                    const SizedBox(width: 8),
-                    Text(a.subject,
-                        style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
+                    Row(
+                      children: [
+                        const Icon(Icons.book_outlined,
+                            color: AppTheme.primaryColor, size: 20),
+                        const SizedBox(width: 8),
+                        Text(a.subject,
+                            style: theme.textTheme.titleSmall
+                                ?.copyWith(fontWeight: FontWeight.bold)),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        _chip(a.grade, theme),
+                        const SizedBox(width: 8),
+                        _chip('Class ${a.className}', theme),
+                        const SizedBox(width: 8),
+                        _chip('${a.studentCount} students', theme),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text('Academic Year: ${a.academicYear}',
+                        style: theme.textTheme.bodySmall),
                   ],
                 ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    _chip(a.grade, theme),
-                    const SizedBox(width: 8),
-                    _chip('Class ${a.className}', theme),
-                    const SizedBox(width: 8),
-                    _chip('${a.studentCount} students', theme),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text('Academic Year: ${a.academicYear}',
-                    style: theme.textTheme.bodySmall),
-              ],
-            ),
-          ),
-        )),
+              ),
+            )),
       ],
     );
   }
@@ -376,7 +389,9 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
 
   Widget _buildScheduleTab(TeacherDetails details, ThemeData theme) {
     if (details.schedule.isEmpty) {
-      return Center(child: Text('No schedule data available.', style: theme.textTheme.bodyLarge));
+      return Center(
+          child: Text('No schedule data available.',
+              style: theme.textTheme.bodyLarge));
     }
     return ListView.builder(
       padding: const EdgeInsets.all(24),
@@ -398,7 +413,8 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
             side: BorderSide(color: theme.dividerColor.withAlpha(25)),
           ),
           child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
             leading: CircleAvatar(
               backgroundColor: color.withAlpha(25),
               child: Icon(Icons.schedule, color: color),
@@ -414,9 +430,7 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
               ),
               child: Text(s.type.replaceAll('_', ' ').toUpperCase(),
                   style: TextStyle(
-                      color: color,
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold)),
+                      color: color, fontSize: 10, fontWeight: FontWeight.bold)),
             ),
           ),
         );
@@ -432,13 +446,19 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Professional Performance Indicators',
-              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
-          _perfCard(theme, 'Lesson Plan Completion', p.lessonPlanCompletion, Colors.blue, Icons.assignment_outlined),
-          _perfCard(theme, 'Report Submission', p.reportSubmission, Colors.green, Icons.description_outlined),
-          _perfCard(theme, 'Attendance Rate', p.attendanceRate, Colors.purple, Icons.how_to_reg_outlined),
+          _perfCard(theme, 'Lesson Plan Completion', p.lessonPlanCompletion,
+              Colors.blue, Icons.assignment_outlined),
+          _perfCard(theme, 'Report Submission', p.reportSubmission,
+              Colors.green, Icons.description_outlined),
+          _perfCard(theme, 'Attendance Rate', p.attendanceRate, Colors.purple,
+              Icons.how_to_reg_outlined),
           const SizedBox(height: 24),
-          Text('Last Evaluation', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Last Evaluation',
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           Card(
             elevation: 0,
@@ -453,9 +473,11 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.calendar_today, size: 16, color: theme.textTheme.bodySmall?.color),
+                      Icon(Icons.calendar_today,
+                          size: 16, color: theme.textTheme.bodySmall?.color),
                       const SizedBox(width: 8),
-                      Text(p.lastEvaluationDate, style: theme.textTheme.bodySmall),
+                      Text(p.lastEvaluationDate,
+                          style: theme.textTheme.bodySmall),
                     ],
                   ),
                   const SizedBox(height: 12),
@@ -469,7 +491,8 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
     );
   }
 
-  Widget _perfCard(ThemeData theme, String label, int percent, Color color, IconData icon) {
+  Widget _perfCard(
+      ThemeData theme, String label, int percent, Color color, IconData icon) {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       elevation: 0,
@@ -489,10 +512,16 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
                   children: [
                     Icon(icon, color: color, size: 18),
                     const SizedBox(width: 8),
-                    Text(label, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
+                    Text(label,
+                        style: theme.textTheme.titleSmall
+                            ?.copyWith(fontWeight: FontWeight.bold)),
                   ],
                 ),
-                Text('$percent%', style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 18)),
+                Text('$percent%',
+                    style: TextStyle(
+                        color: color,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18)),
               ],
             ),
             const SizedBox(height: 12),
@@ -514,7 +543,9 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
   Widget _buildPDTab(TeacherDetails details, ThemeData theme) {
     final pdList = details.professionalDevelopment;
     if (pdList.isEmpty) {
-      return Center(child: Text('No professional development records.', style: theme.textTheme.bodyLarge));
+      return Center(
+          child: Text('No professional development records.',
+              style: theme.textTheme.bodyLarge));
     }
     return ListView.builder(
       padding: const EdgeInsets.all(24),
@@ -531,13 +562,15 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
             side: BorderSide(color: theme.dividerColor.withAlpha(25)),
           ),
           child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
             leading: Icon(
               isCompleted ? Icons.check_circle : Icons.pending_outlined,
               color: color,
               size: 28,
             ),
-            title: Text(pd.title, style: const TextStyle(fontWeight: FontWeight.bold)),
+            title: Text(pd.title,
+                style: const TextStyle(fontWeight: FontWeight.bold)),
             subtitle: Text(pd.date),
             trailing: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -546,7 +579,8 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(pd.status.toUpperCase(),
-                  style: TextStyle(color: color, fontSize: 10, fontWeight: FontWeight.bold)),
+                  style: TextStyle(
+                      color: color, fontSize: 10, fontWeight: FontWeight.bold)),
             ),
           ),
         );
@@ -557,7 +591,8 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
   Widget _buildLeaveTab(TeacherDetails details, ThemeData theme) {
     final leaves = details.leaveRecords;
     if (leaves.isEmpty) {
-      return Center(child: Text('No leave records.', style: theme.textTheme.bodyLarge));
+      return Center(
+          child: Text('No leave records.', style: theme.textTheme.bodyLarge));
     }
     return ListView.builder(
       padding: const EdgeInsets.all(24),
@@ -591,22 +626,28 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(leave.type, style: const TextStyle(fontWeight: FontWeight.bold)),
+                      Text(leave.type,
+                          style: const TextStyle(fontWeight: FontWeight.bold)),
                       const SizedBox(height: 4),
-                      Text('${leave.startDate} → ${leave.endDate}', style: theme.textTheme.bodySmall),
+                      Text('${leave.startDate} → ${leave.endDate}',
+                          style: theme.textTheme.bodySmall),
                       const SizedBox(height: 4),
                       Text(leave.reason, style: theme.textTheme.bodyMedium),
                     ],
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     color: statusColor.withAlpha(25),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(leave.status.toUpperCase(),
-                      style: TextStyle(color: statusColor, fontSize: 10, fontWeight: FontWeight.bold)),
+                      style: TextStyle(
+                          color: statusColor,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold)),
                 ),
               ],
             ),
@@ -619,7 +660,9 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
   Widget _buildDocumentsTab(TeacherDetails details, ThemeData theme) {
     final docs = details.documents;
     if (docs.isEmpty) {
-      return Center(child: Text('No documents uploaded.', style: theme.textTheme.bodyLarge));
+      return Center(
+          child:
+              Text('No documents uploaded.', style: theme.textTheme.bodyLarge));
     }
     return ListView.builder(
       padding: const EdgeInsets.all(24),
@@ -627,7 +670,11 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
       itemBuilder: (context, index) {
         final doc = docs[index];
         final isVerified = doc.status == 'verified';
-        final statusColor = isVerified ? Colors.green : doc.status == 'expired' ? Colors.red : Colors.orange;
+        final statusColor = isVerified
+            ? Colors.green
+            : doc.status == 'expired'
+                ? Colors.red
+                : Colors.orange;
         return Card(
           margin: const EdgeInsets.only(bottom: 12),
           elevation: 0,
@@ -636,13 +683,16 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
             side: BorderSide(color: theme.dividerColor.withAlpha(25)),
           ),
           child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
             leading: CircleAvatar(
               backgroundColor: Colors.blue.withAlpha(25),
               child: const Icon(Icons.description, color: Colors.blue),
             ),
-            title: Text(doc.name, style: const TextStyle(fontWeight: FontWeight.bold)),
-            subtitle: Text('${doc.type} · Uploaded: ${doc.uploadDate}${doc.expirationDate != null ? ' · Expires: ${doc.expirationDate}' : ''}'),
+            title: Text(doc.name,
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: Text(
+                '${doc.type} · Uploaded: ${doc.uploadDate}${doc.expirationDate != null ? ' · Expires: ${doc.expirationDate}' : ''}'),
             trailing: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
@@ -650,7 +700,10 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(doc.status.toUpperCase(),
-                  style: TextStyle(color: statusColor, fontSize: 10, fontWeight: FontWeight.bold)),
+                  style: TextStyle(
+                      color: statusColor,
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold)),
             ),
           ),
         );
@@ -661,7 +714,9 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
   Widget _buildCommunicationTab(TeacherDetails details, ThemeData theme) {
     final comms = details.communications;
     if (comms.isEmpty) {
-      return Center(child: Text('No communications found.', style: theme.textTheme.bodyLarge));
+      return Center(
+          child: Text('No communications found.',
+              style: theme.textTheme.bodyLarge));
     }
     return ListView.builder(
       padding: const EdgeInsets.all(24),
@@ -676,14 +731,18 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
             side: BorderSide(color: theme.dividerColor.withAlpha(25)),
           ),
           child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
             leading: CircleAvatar(
               backgroundColor: Colors.indigo.withAlpha(25),
               child: const Icon(Icons.email, color: Colors.indigo),
             ),
-            title: Text(comm.subject, style: const TextStyle(fontWeight: FontWeight.bold)),
+            title: Text(comm.subject,
+                style: const TextStyle(fontWeight: FontWeight.bold)),
             subtitle: Text('From: ${comm.sender} · ${comm.date}'),
-            trailing: comm.isRead ? null : const Icon(Icons.circle, color: Colors.blue, size: 10),
+            trailing: comm.isRead
+                ? null
+                : const Icon(Icons.circle, color: Colors.blue, size: 10),
           ),
         );
       },
@@ -693,7 +752,8 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
   Widget _buildTimelineTab(TeacherDetails details, ThemeData theme) {
     final events = details.timeline;
     if (events.isEmpty) {
-      return Center(child: Text('No timeline events.', style: theme.textTheme.bodyLarge));
+      return Center(
+          child: Text('No timeline events.', style: theme.textTheme.bodyLarge));
     }
     return ListView.builder(
       padding: const EdgeInsets.all(32),
@@ -714,7 +774,8 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
                       color: AppTheme.primaryColor.withAlpha(25),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(Icons.school, color: AppTheme.primaryColor, size: 18),
+                    child: const Icon(Icons.school,
+                        color: AppTheme.primaryColor, size: 18),
                   ),
                   if (!isLast)
                     Expanded(
@@ -733,15 +794,17 @@ class _TeacherProfileScreenState extends ConsumerState<TeacherProfileScreen>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(event.date,
-                          style: TextStyle(
+                          style: const TextStyle(
                               color: AppTheme.primaryColor,
                               fontWeight: FontWeight.bold,
                               fontSize: 12)),
                       const SizedBox(height: 4),
                       Text(event.title,
-                          style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
+                          style: theme.textTheme.titleSmall
+                              ?.copyWith(fontWeight: FontWeight.bold)),
                       const SizedBox(height: 6),
-                      Text(event.description, style: theme.textTheme.bodyMedium),
+                      Text(event.description,
+                          style: theme.textTheme.bodyMedium),
                     ],
                   ),
                 ),

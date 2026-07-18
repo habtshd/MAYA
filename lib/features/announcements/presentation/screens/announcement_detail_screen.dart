@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../providers/announcements_provider.dart';
 
 class AnnouncementDetailScreen extends ConsumerWidget {
@@ -13,28 +12,35 @@ class AnnouncementDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final state = ref.watch(announcementsProvider);
-    
-    final announcement = state.announcements.firstWhere((a) => a.id == announcementId, orElse: () => state.announcements.first);
+
+    final announcement = state.announcements.firstWhere(
+        (a) => a.id == announcementId,
+        orElse: () => state.announcements.first);
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text('Announcement Details'),
-        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
+        leading: IconButton(
+            icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
         actions: [
           IconButton(icon: const Icon(Icons.edit), onPressed: () {}),
           if (announcement.status != 'Archived')
             IconButton(
-              icon: const Icon(Icons.archive), 
+              icon: const Icon(Icons.archive),
               onPressed: () {
-                ref.read(announcementsProvider.notifier).archiveAnnouncement(announcement.id);
+                ref
+                    .read(announcementsProvider.notifier)
+                    .archiveAnnouncement(announcement.id);
                 context.pop();
               },
             ),
           IconButton(
-            icon: const Icon(Icons.delete, color: Colors.red), 
+            icon: const Icon(Icons.delete, color: Colors.red),
             onPressed: () {
-              ref.read(announcementsProvider.notifier).deleteAnnouncement(announcement.id);
+              ref
+                  .read(announcementsProvider.notifier)
+                  .deleteAnnouncement(announcement.id);
               context.pop();
             },
           ),
@@ -61,7 +67,9 @@ class AnnouncementDetailScreen extends ConsumerWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(
-                            child: Text(announcement.title, style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+                            child: Text(announcement.title,
+                                style: theme.textTheme.headlineMedium
+                                    ?.copyWith(fontWeight: FontWeight.bold)),
                           ),
                           _buildStatusBadge(announcement.status),
                         ],
@@ -69,13 +77,20 @@ class AnnouncementDetailScreen extends ConsumerWidget {
                       const SizedBox(height: 16),
                       Row(
                         children: [
-                          const CircleAvatar(radius: 20, backgroundColor: Colors.blue, child: Icon(Icons.person, color: Colors.white)),
+                          const CircleAvatar(
+                              radius: 20,
+                              backgroundColor: Colors.blue,
+                              child: Icon(Icons.person, color: Colors.white)),
                           const SizedBox(width: 12),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(announcement.author, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                              Text(announcement.authorRole, style: const TextStyle(color: Colors.grey)),
+                              Text(announcement.author,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16)),
+                              Text(announcement.authorRole,
+                                  style: const TextStyle(color: Colors.grey)),
                             ],
                           ),
                           const Spacer(),
@@ -83,17 +98,22 @@ class AnnouncementDetailScreen extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
                               Text(
-                                announcement.publishedDate != null 
-                                  ? 'Published: ${DateFormat('MMM d, yyyy h:mm a').format(announcement.publishedDate!)}'
-                                  : (announcement.scheduledDate != null ? 'Scheduled: ${DateFormat('MMM d, yyyy').format(announcement.scheduledDate!)}' : 'Draft'),
+                                announcement.publishedDate != null
+                                    ? 'Published: ${DateFormat('MMM d, yyyy h:mm a').format(announcement.publishedDate!)}'
+                                    : (announcement.scheduledDate != null
+                                        ? 'Scheduled: ${DateFormat('MMM d, yyyy').format(announcement.scheduledDate!)}'
+                                        : 'Draft'),
                                 style: const TextStyle(color: Colors.grey),
                               ),
                               const SizedBox(height: 4),
                               Row(
                                 children: [
-                                  const Icon(Icons.group, size: 14, color: Colors.grey),
+                                  const Icon(Icons.group,
+                                      size: 14, color: Colors.grey),
                                   const SizedBox(width: 4),
-                                  Text('Target: ${announcement.audience}', style: const TextStyle(color: Colors.grey)),
+                                  Text('Target: ${announcement.audience}',
+                                      style:
+                                          const TextStyle(color: Colors.grey)),
                                 ],
                               ),
                             ],
@@ -103,19 +123,35 @@ class AnnouncementDetailScreen extends ConsumerWidget {
                       const SizedBox(height: 32),
                       const Divider(),
                       const SizedBox(height: 32),
-                      Text(announcement.content, style: theme.textTheme.bodyLarge?.copyWith(height: 1.6)),
+                      Text(announcement.content,
+                          style:
+                              theme.textTheme.bodyLarge?.copyWith(height: 1.6)),
                       const SizedBox(height: 32),
                       const Divider(),
                       const SizedBox(height: 16),
-                      Text('Engagement Statistics', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                      Text('Engagement Statistics',
+                          style: theme.textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold)),
                       const SizedBox(height: 16),
                       Row(
                         children: [
-                          _buildStatCard(context, 'Total Recipients', announcement.totalRecipients.toString(), Icons.people),
+                          _buildStatCard(
+                              context,
+                              'Total Recipients',
+                              announcement.totalRecipients.toString(),
+                              Icons.people),
                           const SizedBox(width: 16),
-                          _buildStatCard(context, 'Read By', '${announcement.readCount} (${announcement.readPercentage.toStringAsFixed(1)}%)', Icons.visibility),
+                          _buildStatCard(
+                              context,
+                              'Read By',
+                              '${announcement.readCount} (${announcement.readPercentage.toStringAsFixed(1)}%)',
+                              Icons.visibility),
                           const SizedBox(width: 16),
-                          _buildStatCard(context, 'Engaged', '${announcement.engagementCount} (${announcement.engagementRate.toStringAsFixed(1)}%)', Icons.touch_app),
+                          _buildStatCard(
+                              context,
+                              'Engaged',
+                              '${announcement.engagementCount} (${announcement.engagementRate.toStringAsFixed(1)}%)',
+                              Icons.touch_app),
                         ],
                       ),
                     ],
@@ -129,14 +165,16 @@ class AnnouncementDetailScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildStatCard(BuildContext context, String label, String value, IconData icon) {
+  Widget _buildStatCard(
+      BuildContext context, String label, String value, IconData icon) {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Theme.of(context).scaffoldBackgroundColor,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Theme.of(context).dividerColor.withAlpha(25)),
+          border:
+              Border.all(color: Theme.of(context).dividerColor.withAlpha(25)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -145,11 +183,14 @@ class AnnouncementDetailScreen extends ConsumerWidget {
               children: [
                 Icon(icon, size: 16, color: Colors.grey),
                 const SizedBox(width: 8),
-                Text(label, style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                Text(label,
+                    style: const TextStyle(color: Colors.grey, fontSize: 12)),
               ],
             ),
             const SizedBox(height: 8),
-            Text(value, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+            Text(value,
+                style:
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
           ],
         ),
       ),
@@ -159,17 +200,32 @@ class AnnouncementDetailScreen extends ConsumerWidget {
   Widget _buildStatusBadge(String status) {
     Color color;
     switch (status) {
-      case 'Published': color = Colors.green; break;
-      case 'Scheduled': color = Colors.orange; break;
-      case 'Draft': color = Colors.grey; break;
-      case 'Archived': color = Colors.purple; break;
-      default: color = Colors.blue; break;
+      case 'Published':
+        color = Colors.green;
+        break;
+      case 'Scheduled':
+        color = Colors.orange;
+        break;
+      case 'Draft':
+        color = Colors.grey;
+        break;
+      case 'Archived':
+        color = Colors.purple;
+        break;
+      default:
+        color = Colors.blue;
+        break;
     }
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(color: color.withAlpha(20), borderRadius: BorderRadius.circular(16), border: Border.all(color: color.withAlpha(50))),
-      child: Text(status.toUpperCase(), style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.bold)),
+      decoration: BoxDecoration(
+          color: color.withAlpha(20),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: color.withAlpha(50))),
+      child: Text(status.toUpperCase(),
+          style: TextStyle(
+              color: color, fontSize: 12, fontWeight: FontWeight.bold)),
     );
   }
 }

@@ -19,7 +19,9 @@ class AcademicsPerformanceTab extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Academic Performance Insights', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+              Text('Academic Performance Insights',
+                  style: theme.textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.bold)),
               OutlinedButton.icon(
                 onPressed: () {},
                 icon: const Icon(Icons.file_download_outlined, size: 18),
@@ -30,7 +32,9 @@ class AcademicsPerformanceTab extends ConsumerWidget {
           const SizedBox(height: 24),
           performanceAsync.when(
             data: (performance) {
-              if (performance.isEmpty) return const Text('No performance data available for this term.');
+              if (performance.isEmpty)
+                return const Text(
+                    'No performance data available for this term.');
               return _buildPerformanceTable(performance, theme);
             },
             loading: () => const Center(child: CircularProgressIndicator()),
@@ -51,7 +55,11 @@ class AcademicsPerformanceTab extends ConsumerWidget {
                   offset: const Offset(0, 5.0),
                   child: Transform.scale(
                     scale: 2.5,
-                    child: Image.asset('assets/images/mayaai_logo.png', width: 80, height: 80, filterQuality: FilterQuality.high, isAntiAlias: true),
+                    child: Image.asset('assets/images/mayaai_logo.png',
+                        width: 80,
+                        height: 80,
+                        filterQuality: FilterQuality.high,
+                        isAntiAlias: true),
                   ),
                 ),
                 const SizedBox(width: 24),
@@ -59,9 +67,15 @@ class AcademicsPerformanceTab extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('MayaAI Analysis', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20, color: AppTheme.primaryColor)),
+                      const Text('MayaAI Analysis',
+                          style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 20,
+                              color: AppTheme.primaryColor)),
                       const SizedBox(height: 12),
-                      const Text('• Grade 5 Mathematics shows an 8% improvement from the previous term.\n• General Science in Grade 7 is declining; 4 students require academic intervention.\n• Assessment completion rate across Middle School is at 98%.', style: TextStyle(height: 1.6, fontSize: 15)),
+                      const Text(
+                          '• Grade 5 Mathematics shows an 8% improvement from the previous term.\n• General Science in Grade 7 is declining; 4 students require academic intervention.\n• Assessment completion rate across Middle School is at 98%.',
+                          style: TextStyle(height: 1.6, fontSize: 15)),
                       const SizedBox(height: 20),
                       ElevatedButton.icon(
                         onPressed: () {},
@@ -70,7 +84,8 @@ class AcademicsPerformanceTab extends ConsumerWidget {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppTheme.primaryColor,
                           foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 24, vertical: 12),
                         ),
                       )
                     ],
@@ -99,15 +114,30 @@ class AcademicsPerformanceTab extends ConsumerWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(minWidth: 1000),
             child: DataTable(
-              headingRowColor: WidgetStateProperty.all(theme.scaffoldBackgroundColor),
+              headingRowColor:
+                  WidgetStateProperty.all(theme.scaffoldBackgroundColor),
               columns: const [
-                DataColumn(label: Text('Subject', style: TextStyle(fontWeight: FontWeight.bold))),
-                DataColumn(label: Text('Grade', style: TextStyle(fontWeight: FontWeight.bold))),
-                DataColumn(label: Text('Class', style: TextStyle(fontWeight: FontWeight.bold))),
-                DataColumn(label: Text('Average Score', style: TextStyle(fontWeight: FontWeight.bold))),
-                DataColumn(label: Text('Assessed', style: TextStyle(fontWeight: FontWeight.bold))),
-                DataColumn(label: Text('Completion', style: TextStyle(fontWeight: FontWeight.bold))),
-                DataColumn(label: Text('Trend', style: TextStyle(fontWeight: FontWeight.bold))),
+                DataColumn(
+                    label: Text('Subject',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                DataColumn(
+                    label: Text('Grade',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                DataColumn(
+                    label: Text('Class',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                DataColumn(
+                    label: Text('Average Score',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                DataColumn(
+                    label: Text('Assessed',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                DataColumn(
+                    label: Text('Completion',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                DataColumn(
+                    label: Text('Trend',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
                 DataColumn(label: Text('')),
               ],
               rows: performance.map<DataRow>((p) {
@@ -123,36 +153,41 @@ class AcademicsPerformanceTab extends ConsumerWidget {
 
                 return DataRow(
                   cells: [
-                    DataCell(Text(p.subjectName, style: const TextStyle(fontWeight: FontWeight.bold))),
+                    DataCell(Text(p.subjectName,
+                        style: const TextStyle(fontWeight: FontWeight.bold))),
                     DataCell(Text(p.gradeLevel)),
                     DataCell(Text(p.className)),
-                    DataCell(Text('${p.averageScore}%', style: const TextStyle(fontWeight: FontWeight.bold))),
-                    DataCell(Text('${p.studentsAssessed} / ${p.totalStudents}')),
+                    DataCell(Text('${p.averageScore}%',
+                        style: const TextStyle(fontWeight: FontWeight.bold))),
                     DataCell(
-                      Row(
-                        children: [
-                          Expanded(
-                            child: LinearProgressIndicator(
-                              value: p.completionRate / 100,
-                              backgroundColor: theme.dividerColor.withAlpha(30),
-                              valueColor: AlwaysStoppedAnimation(AppTheme.primaryColor),
-                            ),
+                        Text('${p.studentsAssessed} / ${p.totalStudents}')),
+                    DataCell(Row(
+                      children: [
+                        Expanded(
+                          child: LinearProgressIndicator(
+                            value: p.completionRate / 100,
+                            backgroundColor: theme.dividerColor.withAlpha(30),
+                            valueColor: const AlwaysStoppedAnimation(
+                                AppTheme.primaryColor),
                           ),
-                          const SizedBox(width: 8),
-                          Text('${p.completionRate}%', style: const TextStyle(fontSize: 12)),
-                        ],
-                      )
-                    ),
-                    DataCell(
-                      Row(
-                        children: [
-                          Icon(trendIcon, color: trendColor, size: 16),
-                          const SizedBox(width: 4),
-                          Text(p.trend, style: TextStyle(color: trendColor, fontWeight: FontWeight.bold)),
-                        ],
-                      )
-                    ),
-                    DataCell(TextButton(onPressed: () {}, child: const Text('Details'))),
+                        ),
+                        const SizedBox(width: 8),
+                        Text('${p.completionRate}%',
+                            style: const TextStyle(fontSize: 12)),
+                      ],
+                    )),
+                    DataCell(Row(
+                      children: [
+                        Icon(trendIcon, color: trendColor, size: 16),
+                        const SizedBox(width: 4),
+                        Text(p.trend,
+                            style: TextStyle(
+                                color: trendColor,
+                                fontWeight: FontWeight.bold)),
+                      ],
+                    )),
+                    DataCell(TextButton(
+                        onPressed: () {}, child: const Text('Details'))),
                   ],
                 );
               }).toList(),

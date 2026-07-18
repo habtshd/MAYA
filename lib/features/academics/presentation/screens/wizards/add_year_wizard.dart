@@ -15,8 +15,6 @@ class AddYearWizard extends ConsumerStatefulWidget {
 }
 
 class _AddYearWizardState extends ConsumerState<AddYearWizard> {
-  
-
   @override
   void initState() {
     super.initState();
@@ -39,7 +37,7 @@ class _AddYearWizardState extends ConsumerState<AddYearWizard> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text('Add Academic Year'),
+        title: const Text('Add Academic Year'),
         leading: IconButton(
           icon: const Icon(Icons.close),
           onPressed: () => context.pop(),
@@ -74,7 +72,9 @@ class _AddYearWizardState extends ConsumerState<AddYearWizard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Academic Year Details', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+        Text('Academic Year Details',
+            style: theme.textTheme.headlineSmall
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 24),
         // Simplified single step for Academic Year
         _formFields(theme),
@@ -82,12 +82,14 @@ class _AddYearWizardState extends ConsumerState<AddYearWizard> {
     );
   }
 
-  Widget _buildBottomActions(ThemeData theme, WizardState state, WizardNotifier notifier) {
+  Widget _buildBottomActions(
+      ThemeData theme, WizardState state, WizardNotifier notifier) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
       decoration: BoxDecoration(
         color: theme.cardColor,
-        border: Border(top: BorderSide(color: theme.dividerColor.withAlpha(20))),
+        border:
+            Border(top: BorderSide(color: theme.dividerColor.withAlpha(20))),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -104,7 +106,11 @@ class _AddYearWizardState extends ConsumerState<AddYearWizard> {
             ),
             onPressed: state.isSubmitting ? null : () => _submit(notifier),
             child: state.isSubmitting
-                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                        strokeWidth: 2, color: Colors.white))
                 : const Text('Create Academic Year'),
           ),
         ],
@@ -113,13 +119,16 @@ class _AddYearWizardState extends ConsumerState<AddYearWizard> {
   }
 
   void _submit(WizardNotifier notifier) async {
-    
-    
     notifier.setSubmitting(true);
     try {
       final repo = ref.read(academicsRepositoryProvider);
-      await repo.addAcademicYear(AcademicYear(id: "AY-NEW", name: "New Year", startDate: DateTime.now(), endDate: DateTime.now(), isActive: false));
-      
+      await repo.addAcademicYear(AcademicYear(
+          id: "AY-NEW",
+          name: "New Year",
+          startDate: DateTime.now(),
+          endDate: DateTime.now(),
+          isActive: false));
+
       // Invalidate providers to refresh data
       ref.invalidate(academicYearsProvider);
       ref.invalidate(academicTermsProvider);
@@ -129,14 +138,19 @@ class _AddYearWizardState extends ConsumerState<AddYearWizard> {
       ref.invalidate(gradingScalesProvider);
       ref.invalidate(gradeLevelsProvider);
       ref.invalidate(academicSummaryProvider);
-      
+
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Academic Year created successfully.'), backgroundColor: Colors.green));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Academic Year created successfully.'),
+            backgroundColor: Colors.green));
         context.pop(); // return to selection
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Failed to create Academic Year. Your data is preserved.'), backgroundColor: Colors.red));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content:
+                Text('Failed to create Academic Year. Your data is preserved.'),
+            backgroundColor: Colors.red));
       }
     } finally {
       notifier.setSubmitting(false);
@@ -149,7 +163,8 @@ class _AddYearWizardState extends ConsumerState<AddYearWizard> {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            const Text('Please fill out the form fields for Academic Year.', style: TextStyle(color: Colors.grey)),
+            const Text('Please fill out the form fields for Academic Year.',
+                style: TextStyle(color: Colors.grey)),
             const SizedBox(height: 24),
             // Example generic text field to fulfill basic UI
             TextField(

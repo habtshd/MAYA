@@ -29,9 +29,42 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
   final List<String> _selectedSubjects = [];
   final List<String> _selectedGrades = [];
 
-  final _departments = ['Mathematics', 'Science', 'English', 'History', 'Physical Education', 'Arts', 'Languages'];
-  final _grades = ['Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'];
-  final _subjects = ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'English Language', 'Literature', 'History', 'Geography', 'Art', 'Music', 'PE'];
+  final _departments = [
+    'Mathematics',
+    'Science',
+    'English',
+    'History',
+    'Physical Education',
+    'Arts',
+    'Languages'
+  ];
+  final _grades = [
+    'Grade 1',
+    'Grade 2',
+    'Grade 3',
+    'Grade 4',
+    'Grade 5',
+    'Grade 6',
+    'Grade 7',
+    'Grade 8',
+    'Grade 9',
+    'Grade 10',
+    'Grade 11',
+    'Grade 12'
+  ];
+  final _subjects = [
+    'Mathematics',
+    'Physics',
+    'Chemistry',
+    'Biology',
+    'English Language',
+    'Literature',
+    'History',
+    'Geography',
+    'Art',
+    'Music',
+    'PE'
+  ];
 
   @override
   void dispose() {
@@ -51,7 +84,8 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('Add Teacher', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Add Teacher',
+            style: TextStyle(fontWeight: FontWeight.bold)),
         backgroundColor: theme.cardColor,
         elevation: 0,
         leading: IconButton(
@@ -75,7 +109,13 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
   }
 
   Widget _buildStepIndicator(ThemeData theme) {
-    final steps = ['Personal', 'Professional', 'Assignment', 'Documents', 'Review'];
+    final steps = [
+      'Personal',
+      'Professional',
+      'Assignment',
+      'Documents',
+      'Review'
+    ];
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 24),
       color: theme.cardColor,
@@ -85,7 +125,8 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
           final label = entry.value;
           final isActive = i == _currentStep;
           final isDone = i < _currentStep;
-          final color = isActive || isDone ? AppTheme.primaryColor : theme.dividerColor;
+          final color =
+              isActive || isDone ? AppTheme.primaryColor : theme.dividerColor;
 
           return Expanded(
             child: Row(
@@ -96,26 +137,34 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
                       width: 28,
                       height: 28,
                       decoration: BoxDecoration(
-                        color: isActive || isDone ? AppTheme.primaryColor : theme.cardColor,
+                        color: isActive || isDone
+                            ? AppTheme.primaryColor
+                            : theme.cardColor,
                         shape: BoxShape.circle,
                         border: Border.all(color: color, width: 2),
                       ),
                       child: Center(
                         child: isDone
-                            ? const Icon(Icons.check, color: Colors.white, size: 14)
+                            ? const Icon(Icons.check,
+                                color: Colors.white, size: 14)
                             : Text('${i + 1}',
                                 style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.bold,
-                                    color: isActive ? Colors.white : theme.textTheme.bodySmall?.color)),
+                                    color: isActive
+                                        ? Colors.white
+                                        : theme.textTheme.bodySmall?.color)),
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(label,
                         style: TextStyle(
                             fontSize: 10,
-                            fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-                            color: isActive ? AppTheme.primaryColor : theme.textTheme.bodySmall?.color)),
+                            fontWeight:
+                                isActive ? FontWeight.bold : FontWeight.normal,
+                            color: isActive
+                                ? AppTheme.primaryColor
+                                : theme.textTheme.bodySmall?.color)),
                   ],
                 ),
                 if (i < steps.length - 1)
@@ -123,7 +172,9 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
                     child: Container(
                       height: 2,
                       margin: const EdgeInsets.only(bottom: 20),
-                      color: isDone ? AppTheme.primaryColor : theme.dividerColor.withAlpha(50),
+                      color: isDone
+                          ? AppTheme.primaryColor
+                          : theme.dividerColor.withAlpha(50),
                     ),
                   ),
               ],
@@ -158,9 +209,13 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Personal Information', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Personal Information',
+              style: theme.textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
-          Text('Basic details about the teacher.', style: theme.textTheme.bodyMedium?.copyWith(color: theme.textTheme.bodySmall?.color)),
+          Text('Basic details about the teacher.',
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.textTheme.bodySmall?.color)),
           const SizedBox(height: 32),
           Center(
             child: Stack(
@@ -168,15 +223,17 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
                 CircleAvatar(
                   radius: 48,
                   backgroundColor: AppTheme.primaryColor.withAlpha(25),
-                  child: Icon(Icons.person, size: 48, color: AppTheme.primaryColor.withAlpha(128)),
+                  child: Icon(Icons.person,
+                      size: 48, color: AppTheme.primaryColor.withAlpha(128)),
                 ),
-                Positioned(
+                const Positioned(
                   bottom: 0,
                   right: 0,
                   child: CircleAvatar(
                     radius: 16,
                     backgroundColor: AppTheme.primaryColor,
-                    child: const Icon(Icons.camera_alt, size: 16, color: Colors.white),
+                    child:
+                        Icon(Icons.camera_alt, size: 16, color: Colors.white),
                   ),
                 ),
               ],
@@ -185,15 +242,19 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
           const SizedBox(height: 32),
           Row(
             children: [
-              Expanded(child: _textField('First Name', _firstNameController, theme)),
+              Expanded(
+                  child: _textField('First Name', _firstNameController, theme)),
               const SizedBox(width: 16),
-              Expanded(child: _textField('Last Name', _lastNameController, theme)),
+              Expanded(
+                  child: _textField('Last Name', _lastNameController, theme)),
             ],
           ),
           const SizedBox(height: 16),
-          _textField('Email Address', _emailController, theme, keyboardType: TextInputType.emailAddress),
+          _textField('Email Address', _emailController, theme,
+              keyboardType: TextInputType.emailAddress),
           const SizedBox(height: 16),
-          _textField('Phone Number', _phoneController, theme, keyboardType: TextInputType.phone),
+          _textField('Phone Number', _phoneController, theme,
+              keyboardType: TextInputType.phone),
         ],
       ),
     );
@@ -206,17 +267,28 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Professional Information', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Professional Information',
+              style: theme.textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
-          Text('Role, department, and employment details.', style: theme.textTheme.bodyMedium?.copyWith(color: theme.textTheme.bodySmall?.color)),
+          Text('Role, department, and employment details.',
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.textTheme.bodySmall?.color)),
           const SizedBox(height: 32),
           _textField('Job Title', _jobTitleController, theme),
           const SizedBox(height: 16),
-          _dropdownField('Department', _selectedDepartment, _departments, (val) => setState(() => _selectedDepartment = val!), theme),
+          _dropdownField('Department', _selectedDepartment, _departments,
+              (val) => setState(() => _selectedDepartment = val!), theme),
           const SizedBox(height: 16),
-          _dropdownField('Employment Type', _employmentType, ['Full-time', 'Part-time', 'Contract'], (val) => setState(() => _employmentType = val!), theme),
+          _dropdownField(
+              'Employment Type',
+              _employmentType,
+              ['Full-time', 'Part-time', 'Contract'],
+              (val) => setState(() => _employmentType = val!),
+              theme),
           const SizedBox(height: 16),
-          _textField('Date Joined', _dateJoinedController, theme, hint: 'YYYY-MM-DD'),
+          _textField('Date Joined', _dateJoinedController, theme,
+              hint: 'YYYY-MM-DD'),
         ],
       ),
     );
@@ -229,11 +301,17 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Teaching Assignment', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Teaching Assignment',
+              style: theme.textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
-          Text('Assign subjects and grade levels.', style: theme.textTheme.bodyMedium?.copyWith(color: theme.textTheme.bodySmall?.color)),
+          Text('Assign subjects and grade levels.',
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.textTheme.bodySmall?.color)),
           const SizedBox(height: 32),
-          Text('Subjects', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Subjects',
+              style: theme.textTheme.titleSmall
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
@@ -246,14 +324,19 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
                 selectedColor: AppTheme.primaryColor.withAlpha(40),
                 checkmarkColor: AppTheme.primaryColor,
                 onSelected: (val) => setState(() {
-                  if (val) _selectedSubjects.add(s);
-                  else _selectedSubjects.remove(s);
+                  if (val) {
+                    _selectedSubjects.add(s);
+                  } else {
+                    _selectedSubjects.remove(s);
+                  }
                 }),
               );
             }).toList(),
           ),
           const SizedBox(height: 24),
-          Text('Grade Levels', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Grade Levels',
+              style: theme.textTheme.titleSmall
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
@@ -266,8 +349,11 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
                 selectedColor: AppTheme.primaryColor.withAlpha(40),
                 checkmarkColor: AppTheme.primaryColor,
                 onSelected: (val) => setState(() {
-                  if (val) _selectedGrades.add(g);
-                  else _selectedGrades.remove(g);
+                  if (val) {
+                    _selectedGrades.add(g);
+                  } else {
+                    _selectedGrades.remove(g);
+                  }
                 }),
               );
             }).toList(),
@@ -284,28 +370,38 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Documents', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Documents',
+              style: theme.textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
-          Text('Upload required documents.', style: theme.textTheme.bodyMedium?.copyWith(color: theme.textTheme.bodySmall?.color)),
+          Text('Upload required documents.',
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.textTheme.bodySmall?.color)),
           const SizedBox(height: 32),
-          ...['Teaching License', 'National ID / Passport', 'Qualifications / Degrees', 'Employment Contract'].map((docType) => Card(
-            margin: const EdgeInsets.only(bottom: 12),
-            elevation: 0,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: BorderSide(color: theme.dividerColor.withAlpha(50)),
-            ),
-            child: ListTile(
-              leading: CircleAvatar(
-                backgroundColor: Colors.blue.withAlpha(25),
-                child: const Icon(Icons.upload_file, color: Colors.blue),
-              ),
-              title: Text(docType, style: const TextStyle(fontWeight: FontWeight.bold)),
-              subtitle: const Text('Tap to upload'),
-              trailing: const Icon(Icons.arrow_forward_ios, size: 14),
-              onTap: () {},
-            ),
-          )),
+          ...[
+            'Teaching License',
+            'National ID / Passport',
+            'Qualifications / Degrees',
+            'Employment Contract'
+          ].map((docType) => Card(
+                margin: const EdgeInsets.only(bottom: 12),
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: BorderSide(color: theme.dividerColor.withAlpha(50)),
+                ),
+                child: ListTile(
+                  leading: CircleAvatar(
+                    backgroundColor: Colors.blue.withAlpha(25),
+                    child: const Icon(Icons.upload_file, color: Colors.blue),
+                  ),
+                  title: Text(docType,
+                      style: const TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: const Text('Tap to upload'),
+                  trailing: const Icon(Icons.arrow_forward_ios, size: 14),
+                  onTap: () {},
+                ),
+              )),
         ],
       ),
     );
@@ -318,31 +414,58 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Review & Confirm', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Review & Confirm',
+              style: theme.textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
-          Text('Please review the details before creating the teacher profile.', style: theme.textTheme.bodyMedium?.copyWith(color: theme.textTheme.bodySmall?.color)),
+          Text('Please review the details before creating the teacher profile.',
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.textTheme.bodySmall?.color)),
           const SizedBox(height: 32),
-          _reviewSection('Personal', [
-            ('Name', '${_firstNameController.text} ${_lastNameController.text}'),
-            ('Email', _emailController.text),
-            ('Phone', _phoneController.text),
-          ], theme),
-          _reviewSection('Professional', [
-            ('Job Title', _jobTitleController.text),
-            ('Department', _selectedDepartment),
-            ('Employment', _employmentType),
-            ('Date Joined', _dateJoinedController.text),
-          ], theme),
-          _reviewSection('Assignment', [
-            ('Subjects', _selectedSubjects.isEmpty ? 'None selected' : _selectedSubjects.join(', ')),
-            ('Grades', _selectedGrades.isEmpty ? 'None selected' : _selectedGrades.join(', ')),
-          ], theme),
+          _reviewSection(
+              'Personal',
+              [
+                (
+                  'Name',
+                  '${_firstNameController.text} ${_lastNameController.text}'
+                ),
+                ('Email', _emailController.text),
+                ('Phone', _phoneController.text),
+              ],
+              theme),
+          _reviewSection(
+              'Professional',
+              [
+                ('Job Title', _jobTitleController.text),
+                ('Department', _selectedDepartment),
+                ('Employment', _employmentType),
+                ('Date Joined', _dateJoinedController.text),
+              ],
+              theme),
+          _reviewSection(
+              'Assignment',
+              [
+                (
+                  'Subjects',
+                  _selectedSubjects.isEmpty
+                      ? 'None selected'
+                      : _selectedSubjects.join(', ')
+                ),
+                (
+                  'Grades',
+                  _selectedGrades.isEmpty
+                      ? 'None selected'
+                      : _selectedGrades.join(', ')
+                ),
+              ],
+              theme),
         ],
       ),
     );
   }
 
-  Widget _reviewSection(String title, List<(String, String)> items, ThemeData theme) {
+  Widget _reviewSection(
+      String title, List<(String, String)> items, ThemeData theme) {
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
       elevation: 0,
@@ -355,17 +478,25 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: AppTheme.primaryColor)),
+            Text(title,
+                style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold, color: AppTheme.primaryColor)),
             const SizedBox(height: 12),
             ...items.map((item) => Padding(
-              padding: const EdgeInsets.only(bottom: 8.0),
-              child: Row(
-                children: [
-                  SizedBox(width: 120, child: Text(item.$1, style: theme.textTheme.bodySmall)),
-                  Expanded(child: Text(item.$2.isEmpty ? '—' : item.$2, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500))),
-                ],
-              ),
-            )),
+                  padding: const EdgeInsets.only(bottom: 8.0),
+                  child: Row(
+                    children: [
+                      SizedBox(
+                          width: 120,
+                          child:
+                              Text(item.$1, style: theme.textTheme.bodySmall)),
+                      Expanded(
+                          child: Text(item.$2.isEmpty ? '—' : item.$2,
+                              style: theme.textTheme.bodyMedium
+                                  ?.copyWith(fontWeight: FontWeight.w500))),
+                    ],
+                  ),
+                )),
           ],
         ),
       ),
@@ -378,7 +509,8 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       decoration: BoxDecoration(
         color: theme.cardColor,
-        border: Border(top: BorderSide(color: theme.dividerColor.withAlpha(25))),
+        border:
+            Border(top: BorderSide(color: theme.dividerColor.withAlpha(25))),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -399,7 +531,8 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
             onPressed: () {
               if (isLast) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Teacher profile created successfully!')),
+                  const SnackBar(
+                      content: Text('Teacher profile created successfully!')),
                 );
                 context.go('/teachers');
               } else {
@@ -413,11 +546,15 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
     );
   }
 
-  Widget _textField(String label, TextEditingController controller, ThemeData theme, {TextInputType? keyboardType, String? hint}) {
+  Widget _textField(
+      String label, TextEditingController controller, ThemeData theme,
+      {TextInputType? keyboardType, String? hint}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+        Text(label,
+            style: theme.textTheme.titleSmall
+                ?.copyWith(fontWeight: FontWeight.w600)),
         const SizedBox(height: 8),
         TextField(
           controller: controller,
@@ -425,26 +562,33 @@ class _AddTeacherScreenState extends ConsumerState<AddTeacherScreen> {
           decoration: InputDecoration(
             hintText: hint ?? 'Enter $label',
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           ),
         ),
       ],
     );
   }
 
-  Widget _dropdownField(String label, String value, List<String> options, ValueChanged<String?> onChanged, ThemeData theme) {
+  Widget _dropdownField(String label, String value, List<String> options,
+      ValueChanged<String?> onChanged, ThemeData theme) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+        Text(label,
+            style: theme.textTheme.titleSmall
+                ?.copyWith(fontWeight: FontWeight.w600)),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
-          value: value,
-          items: options.map((o) => DropdownMenuItem(value: o, child: Text(o))).toList(),
+          initialValue: value,
+          items: options
+              .map((o) => DropdownMenuItem(value: o, child: Text(o)))
+              .toList(),
           onChanged: onChanged,
           decoration: InputDecoration(
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           ),
         ),
       ],

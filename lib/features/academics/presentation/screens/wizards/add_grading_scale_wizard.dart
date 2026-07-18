@@ -11,12 +11,11 @@ class AddGradingScaleWizard extends ConsumerStatefulWidget {
   const AddGradingScaleWizard({super.key});
 
   @override
-  ConsumerState<AddGradingScaleWizard> createState() => _AddGradingScaleWizardState();
+  ConsumerState<AddGradingScaleWizard> createState() =>
+      _AddGradingScaleWizardState();
 }
 
 class _AddGradingScaleWizardState extends ConsumerState<AddGradingScaleWizard> {
-  
-
   @override
   void initState() {
     super.initState();
@@ -39,7 +38,7 @@ class _AddGradingScaleWizardState extends ConsumerState<AddGradingScaleWizard> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text('Add Grading Scale'),
+        title: const Text('Add Grading Scale'),
         leading: IconButton(
           icon: const Icon(Icons.close),
           onPressed: () => context.pop(),
@@ -74,7 +73,9 @@ class _AddGradingScaleWizardState extends ConsumerState<AddGradingScaleWizard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Grading Scale Details', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+        Text('Grading Scale Details',
+            style: theme.textTheme.headlineSmall
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 24),
         // Simplified single step for Grading Scale
         _formFields(theme),
@@ -82,12 +83,14 @@ class _AddGradingScaleWizardState extends ConsumerState<AddGradingScaleWizard> {
     );
   }
 
-  Widget _buildBottomActions(ThemeData theme, WizardState state, WizardNotifier notifier) {
+  Widget _buildBottomActions(
+      ThemeData theme, WizardState state, WizardNotifier notifier) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
       decoration: BoxDecoration(
         color: theme.cardColor,
-        border: Border(top: BorderSide(color: theme.dividerColor.withAlpha(20))),
+        border:
+            Border(top: BorderSide(color: theme.dividerColor.withAlpha(20))),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -104,7 +107,11 @@ class _AddGradingScaleWizardState extends ConsumerState<AddGradingScaleWizard> {
             ),
             onPressed: state.isSubmitting ? null : () => _submit(notifier),
             child: state.isSubmitting
-                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                        strokeWidth: 2, color: Colors.white))
                 : const Text('Create Grading Scale'),
           ),
         ],
@@ -113,13 +120,16 @@ class _AddGradingScaleWizardState extends ConsumerState<AddGradingScaleWizard> {
   }
 
   void _submit(WizardNotifier notifier) async {
-    
-    
     notifier.setSubmitting(true);
     try {
       final repo = ref.read(academicsRepositoryProvider);
-      await repo.addGradingScale(GradingScale(grade: "New Grade", minPercentage: 0, maxPercentage: 100, gpa: "4.0", description: ""));
-      
+      await repo.addGradingScale(GradingScale(
+          grade: "New Grade",
+          minPercentage: 0,
+          maxPercentage: 100,
+          gpa: "4.0",
+          description: ""));
+
       // Invalidate providers to refresh data
       ref.invalidate(academicYearsProvider);
       ref.invalidate(academicTermsProvider);
@@ -129,14 +139,19 @@ class _AddGradingScaleWizardState extends ConsumerState<AddGradingScaleWizard> {
       ref.invalidate(gradingScalesProvider);
       ref.invalidate(gradeLevelsProvider);
       ref.invalidate(academicSummaryProvider);
-      
+
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Grading Scale created successfully.'), backgroundColor: Colors.green));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Grading Scale created successfully.'),
+            backgroundColor: Colors.green));
         context.pop(); // return to selection
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Failed to create Grading Scale. Your data is preserved.'), backgroundColor: Colors.red));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content:
+                Text('Failed to create Grading Scale. Your data is preserved.'),
+            backgroundColor: Colors.red));
       }
     } finally {
       notifier.setSubmitting(false);
@@ -149,7 +164,8 @@ class _AddGradingScaleWizardState extends ConsumerState<AddGradingScaleWizard> {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            const Text('Please fill out the form fields for Grading Scale.', style: TextStyle(color: Colors.grey)),
+            const Text('Please fill out the form fields for Grading Scale.',
+                style: TextStyle(color: Colors.grey)),
             const SizedBox(height: 24),
             // Example generic text field to fulfill basic UI
             TextField(

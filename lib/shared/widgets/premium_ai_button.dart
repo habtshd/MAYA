@@ -11,7 +11,13 @@ class PremiumAiFloatingButton extends StatefulWidget {
 
 class _PremiumAiFloatingButtonState extends State<PremiumAiFloatingButton> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
-  Offset _dragOffset = Offset.zero;
+  double _dragOffsetY = 0.0;
+
+  // Button size
+  static const double _buttonSize = 140.0;
+
+  // Extra padding so the button doesn't sit right against the boundary
+  static const double _edgePadding = 8.0;
 
   @override
   void initState() {
@@ -30,25 +36,50 @@ class _PremiumAiFloatingButtonState extends State<PremiumAiFloatingButton> with 
 
   @override
   Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    final screenHeight = mq.size.height;
+    final statusBarHeight = mq.padding.top;
+
+    // AppBar height (kToolbarHeight = 56) + status bar
+    final topBoundary = kToolbarHeight + statusBarHeight;
+    // Bottom nav height + system bottom inset
+    final bottomBoundary = kBottomNavigationBarHeight + mq.padding.bottom;
+
+    // The FAB default position is near the bottom-right.
+    // Its vertical centre is approximately at:
+    //   screenHeight - bottomBoundary - _buttonSize/2 - _edgePadding
+    //
+    // We clamp _dragOffsetY so the button centre stays between topBoundary
+    // and (screenHeight - bottomBoundary).
+    final fabCenterY = screenHeight - bottomBoundary - _buttonSize / 2 - _edgePadding;
+
+    // How far up the button can travel before its top edge hits the header
+    final maxUpOffset = -(fabCenterY - topBoundary - _buttonSize / 2 - _edgePadding);
+    // How far down the button can travel before its bottom edge hits the bottom nav
+    const maxDownOffset = 0.0; // cannot go below its default position
+
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
+        // Clamp drag within safe bounds
+        final clampedDy = _dragOffsetY.clamp(maxUpOffset, maxDownOffset);
+
         return GestureDetector(
           onTap: widget.onTap,
           onPanUpdate: (details) {
             setState(() {
-              // Allow vertical movement along the right edge
-              _dragOffset += Offset(0, details.delta.dy);
+              _dragOffsetY = (_dragOffsetY + details.delta.dy)
+                  .clamp(maxUpOffset, maxDownOffset);
             });
           },
           child: Transform.translate(
-            offset: Offset(0, -6 * _controller.value) + _dragOffset, // Gentle float + drag
+            offset: Offset(0, (-6 * _controller.value) + clampedDy), // float + clamped drag
             child: Transform.scale(
               scale: 1.0 + (0.03 * _controller.value), // Gentle pulse
               child: Image.asset(
                 'assets/images/mayaai_logo.png',
-                width: 140,
-                height: 140,
+                width: _buttonSize,
+                height: _buttonSize,
                 filterQuality: FilterQuality.high,
                 isAntiAlias: true,
               ),

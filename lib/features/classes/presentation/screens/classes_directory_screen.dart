@@ -9,10 +9,12 @@ class ClassesDirectoryScreen extends ConsumerStatefulWidget {
   const ClassesDirectoryScreen({super.key});
 
   @override
-  ConsumerState<ClassesDirectoryScreen> createState() => _ClassesDirectoryScreenState();
+  ConsumerState<ClassesDirectoryScreen> createState() =>
+      _ClassesDirectoryScreenState();
 }
 
-class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen> {
+class _ClassesDirectoryScreenState
+    extends ConsumerState<ClassesDirectoryScreen> {
   final TextEditingController _searchController = TextEditingController();
 
   @override
@@ -55,8 +57,10 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: filteredClasses.length,
-                    separatorBuilder: (context, index) => const SizedBox(height: 16),
-                    itemBuilder: (context, index) => _buildClassCard(filteredClasses[index], theme),
+                    separatorBuilder: (context, index) =>
+                        const SizedBox(height: 16),
+                    itemBuilder: (context, index) =>
+                        _buildClassCard(filteredClasses[index], theme),
                   )
                 else
                   _buildDetailedTable(filteredClasses, theme, isTablet),
@@ -75,10 +79,14 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Classes', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+            Text('Classes',
+                style: theme.textTheme.headlineMedium
+                    ?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 4),
-            Text('Manage academic classes, sections, students, and teacher assignments.',
-                style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+            Text(
+                'Manage academic classes, sections, students, and teacher assignments.',
+                style:
+                    theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
           ],
         ),
         if (!isMobile)
@@ -105,7 +113,8 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppTheme.primaryColor,
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                 ),
               ),
             ],
@@ -114,11 +123,13 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
     );
   }
 
-  Widget _buildSummaryCards(List<ClassModel> classes, ThemeData theme, bool isMobile) {
+  Widget _buildSummaryCards(
+      List<ClassModel> classes, ThemeData theme, bool isMobile) {
     final totalClasses = classes.length;
     final academicYears = classes.map((c) => c.academicYear).toSet().length;
     final gradeLevels = classes.map((c) => c.gradeLevel).toSet().length;
-    final totalStudents = classes.fold<int>(0, (sum, c) => sum + c.studentCount);
+    final totalStudents =
+        classes.fold<int>(0, (sum, c) => sum + c.studentCount);
 
     final cards = [
       _buildSummaryMetric('Total Classes', totalClasses.toString(), theme),
@@ -130,15 +141,27 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
     if (isMobile) {
       return Column(
         children: [
-          Row(children: [Expanded(child: cards[0]), const SizedBox(width: 16), Expanded(child: cards[1])]),
+          Row(children: [
+            Expanded(child: cards[0]),
+            const SizedBox(width: 16),
+            Expanded(child: cards[1])
+          ]),
           const SizedBox(height: 16),
-          Row(children: [Expanded(child: cards[2]), const SizedBox(width: 16), Expanded(child: cards[3])]),
+          Row(children: [
+            Expanded(child: cards[2]),
+            const SizedBox(width: 16),
+            Expanded(child: cards[3])
+          ]),
         ],
       );
     }
 
     return Row(
-      children: cards.map((c) => Expanded(child: Padding(padding: const EdgeInsets.only(right: 16), child: c))).toList(),
+      children: cards
+          .map((c) => Expanded(
+              child:
+                  Padding(padding: const EdgeInsets.only(right: 16), child: c)))
+          .toList(),
     );
   }
 
@@ -153,9 +176,12 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(value, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+          Text(value,
+              style: theme.textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 4),
-          Text(title, style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+          Text(title,
+              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
         ],
       ),
     );
@@ -164,11 +190,12 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
   Widget _buildSearchAndFilters(ThemeData theme, bool isMobile) {
     final filterState = ref.watch(classFilterProvider);
     final notifier = ref.read(classFilterProvider.notifier);
-    
+
     // Extract unique values for filters
     final allClassesAsync = ref.read(classesProvider);
     final allClasses = allClassesAsync.value ?? [];
-    final years = allClasses.map((c) => c.academicYear).toSet().toList()..sort();
+    final years = allClasses.map((c) => c.academicYear).toSet().toList()
+      ..sort();
     final grades = allClasses.map((c) => c.gradeLevel).toSet().toList()..sort();
     final sections = allClasses.map((c) => c.section).toSet().toList()..sort();
 
@@ -187,31 +214,45 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
                   prefixIcon: const Icon(Icons.search),
                   filled: true,
                   fillColor: theme.cardColor,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide.none),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      borderSide: BorderSide.none),
                 ),
               ),
             ),
             if (!isMobile) ...[
               const SizedBox(width: 16),
-              _buildDropdownFilter('Year', filterState.academicYear, years, (v) => notifier.setAcademicYear(v), theme),
+              _buildDropdownFilter('Year', filterState.academicYear, years,
+                  (v) => notifier.setAcademicYear(v), theme),
               const SizedBox(width: 12),
-              _buildDropdownFilter('Grade', filterState.grade, grades, (v) => notifier.setGrade(v), theme),
+              _buildDropdownFilter('Grade', filterState.grade, grades,
+                  (v) => notifier.setGrade(v), theme),
               const SizedBox(width: 12),
-              _buildDropdownFilter('Section', filterState.section, sections, (v) => notifier.setSection(v), theme),
+              _buildDropdownFilter('Section', filterState.section, sections,
+                  (v) => notifier.setSection(v), theme),
             ]
           ],
         ),
-        if (filterState.academicYear != null || filterState.grade != null || filterState.section != null) ...[
+        if (filterState.academicYear != null ||
+            filterState.grade != null ||
+            filterState.section != null) ...[
           const SizedBox(height: 16),
           Wrap(
             spacing: 8,
             children: [
-              if (filterState.academicYear != null) _buildFilterChip('Year: ${filterState.academicYear}', () => notifier.setAcademicYear(null), theme),
-              if (filterState.grade != null) _buildFilterChip('Grade: ${filterState.grade}', () => notifier.setGrade(null), theme),
-              if (filterState.section != null) _buildFilterChip('Section: ${filterState.section}', () => notifier.setSection(null), theme),
+              if (filterState.academicYear != null)
+                _buildFilterChip('Year: ${filterState.academicYear}',
+                    () => notifier.setAcademicYear(null), theme),
+              if (filterState.grade != null)
+                _buildFilterChip('Grade: ${filterState.grade}',
+                    () => notifier.setGrade(null), theme),
+              if (filterState.section != null)
+                _buildFilterChip('Section: ${filterState.section}',
+                    () => notifier.setSection(null), theme),
               TextButton(
                 onPressed: () => notifier.clearFilters(),
-                child: Text('Clear All', style: TextStyle(color: AppTheme.primaryColor)),
+                child: const Text('Clear All',
+                    style: TextStyle(color: AppTheme.primaryColor)),
               )
             ],
           )
@@ -220,7 +261,8 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
     );
   }
 
-  Widget _buildDropdownFilter(String hint, String? value, List<String> items, Function(String?) onChanged, ThemeData theme) {
+  Widget _buildDropdownFilter(String hint, String? value, List<String> items,
+      Function(String?) onChanged, ThemeData theme) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
@@ -232,25 +274,29 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
         child: DropdownButton<String>(
           value: value,
           hint: Text(hint),
-          items: items.map((i) => DropdownMenuItem(value: i, child: Text(i))).toList(),
+          items: items
+              .map((i) => DropdownMenuItem(value: i, child: Text(i)))
+              .toList(),
           onChanged: onChanged,
         ),
       ),
     );
   }
 
-  Widget _buildFilterChip(String label, VoidCallback onDeleted, ThemeData theme) {
+  Widget _buildFilterChip(
+      String label, VoidCallback onDeleted, ThemeData theme) {
     return Chip(
       label: Text(label, style: const TextStyle(fontSize: 12)),
       onDeleted: onDeleted,
       backgroundColor: AppTheme.primaryColor.withAlpha(20),
       deleteIconColor: AppTheme.primaryColor,
-      labelStyle: TextStyle(color: AppTheme.primaryColor),
+      labelStyle: const TextStyle(color: AppTheme.primaryColor),
       side: BorderSide.none,
     );
   }
 
-  Widget _buildDetailedTable(List<ClassModel> classes, ThemeData theme, bool isTablet) {
+  Widget _buildDetailedTable(
+      List<ClassModel> classes, ThemeData theme, bool isTablet) {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -265,18 +311,37 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
           child: ConstrainedBox(
             constraints: const BoxConstraints(minWidth: 1200),
             child: DataTable(
-              headingRowColor: WidgetStateProperty.all(theme.scaffoldBackgroundColor),
+              headingRowColor:
+                  WidgetStateProperty.all(theme.scaffoldBackgroundColor),
               dataRowMaxHeight: 70,
               dataRowMinHeight: 70,
               columns: [
-                const DataColumn(label: Text('Class', style: TextStyle(fontWeight: FontWeight.bold))),
-                const DataColumn(label: Text('Grade Level', style: TextStyle(fontWeight: FontWeight.bold))),
-                const DataColumn(label: Text('Section', style: TextStyle(fontWeight: FontWeight.bold))),
-                if (!isTablet) const DataColumn(label: Text('Class Teacher', style: TextStyle(fontWeight: FontWeight.bold))),
-                const DataColumn(label: Text('Students', style: TextStyle(fontWeight: FontWeight.bold))),
-                const DataColumn(label: Text('Capacity', style: TextStyle(fontWeight: FontWeight.bold))),
-                const DataColumn(label: Text('Room', style: TextStyle(fontWeight: FontWeight.bold))),
-                if (!isTablet) const DataColumn(label: Text('Subjects', style: TextStyle(fontWeight: FontWeight.bold))),
+                const DataColumn(
+                    label: Text('Class',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                const DataColumn(
+                    label: Text('Grade Level',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                const DataColumn(
+                    label: Text('Section',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                if (!isTablet)
+                  const DataColumn(
+                      label: Text('Class Teacher',
+                          style: TextStyle(fontWeight: FontWeight.bold))),
+                const DataColumn(
+                    label: Text('Students',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                const DataColumn(
+                    label: Text('Capacity',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                const DataColumn(
+                    label: Text('Room',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                if (!isTablet)
+                  const DataColumn(
+                      label: Text('Subjects',
+                          style: TextStyle(fontWeight: FontWeight.bold))),
                 const DataColumn(label: Text('')),
               ],
               rows: classes.map((c) {
@@ -287,8 +352,12 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(c.className, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-                          Text('Code: ${c.classCode}', style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                          Text(c.className,
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 14)),
+                          Text('Code: ${c.classCode}',
+                              style: const TextStyle(
+                                  fontSize: 12, color: Colors.grey)),
                         ],
                       ),
                     ),
@@ -297,23 +366,36 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
                     if (!isTablet)
                       DataCell(
                         c.teachers.isEmpty
-                            ? const Text('None assigned', style: TextStyle(color: Colors.grey))
+                            ? const Text('None assigned',
+                                style: TextStyle(color: Colors.grey))
                             : Row(
                                 children: [
                                   CircleAvatar(
                                     radius: 12,
-                                    backgroundColor: AppTheme.primaryColor.withAlpha(30),
-                                    child: Text(c.teachers.first.name[0], style: TextStyle(fontSize: 10, color: AppTheme.primaryColor)),
+                                    backgroundColor:
+                                        AppTheme.primaryColor.withAlpha(30),
+                                    child: Text(c.teachers.first.name[0],
+                                        style: const TextStyle(
+                                            fontSize: 10,
+                                            color: AppTheme.primaryColor)),
                                   ),
                                   const SizedBox(width: 8),
                                   Expanded(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
-                                        Text(c.teachers.first.name, style: const TextStyle(fontWeight: FontWeight.w500), overflow: TextOverflow.ellipsis),
+                                        Text(c.teachers.first.name,
+                                            style: const TextStyle(
+                                                fontWeight: FontWeight.w500),
+                                            overflow: TextOverflow.ellipsis),
                                         if (c.teachers.length > 1)
-                                          Text('+${c.teachers.length - 1} more', style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                                          Text('+${c.teachers.length - 1} more',
+                                              style: const TextStyle(
+                                                  fontSize: 10,
+                                                  color: Colors.grey)),
                                       ],
                                     ),
                                   )
@@ -329,19 +411,32 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
                           if (c.studentCount >= c.capacity) ...[
                             const SizedBox(width: 8),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                              decoration: BoxDecoration(color: Colors.red.withAlpha(20), borderRadius: BorderRadius.circular(4)),
-                              child: const Text('Full', style: TextStyle(color: Colors.red, fontSize: 10, fontWeight: FontWeight.bold)),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 6, vertical: 2),
+                              decoration: BoxDecoration(
+                                  color: Colors.red.withAlpha(20),
+                                  borderRadius: BorderRadius.circular(4)),
+                              child: const Text('Full',
+                                  style: TextStyle(
+                                      color: Colors.red,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold)),
                             )
                           ]
                         ],
                       ),
                     ),
-                    DataCell(Text(c.room.isNotEmpty ? c.room : 'Not Assigned', style: TextStyle(color: c.room.isEmpty ? Colors.grey : null))),
+                    DataCell(Text(c.room.isNotEmpty ? c.room : 'Not Assigned',
+                        style: TextStyle(
+                            color: c.room.isEmpty ? Colors.grey : null))),
                     if (!isTablet)
                       DataCell(
                         Text(
-                          c.subjects.isEmpty ? '-' : (c.subjects.length > 2 ? '${c.subjects.take(2).join(', ')} +${c.subjects.length - 2}' : c.subjects.join(', ')),
+                          c.subjects.isEmpty
+                              ? '-'
+                              : (c.subjects.length > 2
+                                  ? '${c.subjects.take(2).join(', ')} +${c.subjects.length - 2}'
+                                  : c.subjects.join(', ')),
                           style: const TextStyle(fontSize: 13),
                         ),
                       ),
@@ -349,8 +444,12 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          TextButton(onPressed: () => context.go('/classes/${c.id}'), child: const Text('View')),
-                          IconButton(icon: const Icon(Icons.more_vert, size: 20), onPressed: () {}),
+                          TextButton(
+                              onPressed: () => context.go('/classes/${c.id}'),
+                              child: const Text('View')),
+                          IconButton(
+                              icon: const Icon(Icons.more_vert, size: 20),
+                              onPressed: () {}),
                         ],
                       ),
                     ),
@@ -378,20 +477,25 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(c.className, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+              Text(c.className,
+                  style: const TextStyle(
+                      fontWeight: FontWeight.bold, fontSize: 18)),
               IconButton(icon: const Icon(Icons.more_vert), onPressed: () {}),
             ],
           ),
-          Text('${c.section} • ${c.classCode}', style: const TextStyle(color: Colors.grey)),
+          Text('${c.section} • ${c.classCode}',
+              style: const TextStyle(color: Colors.grey)),
           const SizedBox(height: 16),
           if (c.teachers.isNotEmpty) ...[
             Row(
               children: [
                 const Icon(Icons.person, size: 16, color: Colors.grey),
                 const SizedBox(width: 8),
-                Text(c.teachers.first.name, style: const TextStyle(fontWeight: FontWeight.w500)),
+                Text(c.teachers.first.name,
+                    style: const TextStyle(fontWeight: FontWeight.w500)),
                 const SizedBox(width: 8),
-                const Text('Class Teacher', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                const Text('Class Teacher',
+                    style: TextStyle(fontSize: 12, color: Colors.grey)),
               ],
             ),
             const SizedBox(height: 12),
@@ -400,7 +504,8 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
             children: [
               const Icon(Icons.group, size: 16, color: Colors.grey),
               const SizedBox(width: 8),
-              Text('${c.studentCount} Students', style: const TextStyle(fontWeight: FontWeight.w500)),
+              Text('${c.studentCount} Students',
+                  style: const TextStyle(fontWeight: FontWeight.w500)),
             ],
           ),
           const SizedBox(height: 12),
@@ -408,12 +513,14 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
             children: [
               const Icon(Icons.room, size: 16, color: Colors.grey),
               const SizedBox(width: 8),
-              Text(c.room.isNotEmpty ? c.room : 'Not Assigned', style: const TextStyle(fontWeight: FontWeight.w500)),
+              Text(c.room.isNotEmpty ? c.room : 'Not Assigned',
+                  style: const TextStyle(fontWeight: FontWeight.w500)),
             ],
           ),
           if (c.subjects.isNotEmpty) ...[
             const SizedBox(height: 16),
-            const Text('Subjects', style: TextStyle(fontSize: 12, color: Colors.grey)),
+            const Text('Subjects',
+                style: TextStyle(fontSize: 12, color: Colors.grey)),
             const SizedBox(height: 4),
             Text(c.subjects.join(' • '), style: const TextStyle(fontSize: 13)),
           ],
@@ -442,14 +549,19 @@ class _ClassesDirectoryScreenState extends ConsumerState<ClassesDirectoryScreen>
       ),
       child: Column(
         children: [
-          Icon(Icons.class_outlined, size: 64, color: AppTheme.primaryColor.withAlpha(50)),
+          Icon(Icons.class_outlined,
+              size: 64, color: AppTheme.primaryColor.withAlpha(50)),
           const SizedBox(height: 24),
-          Text('No classes found', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+          Text('No classes found',
+              style: theme.textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
-          const Text('Try adjusting your filters or create a new class.', style: TextStyle(color: Colors.grey)),
+          const Text('Try adjusting your filters or create a new class.',
+              style: TextStyle(color: Colors.grey)),
           const SizedBox(height: 24),
           ElevatedButton(
-            onPressed: () => ref.read(classFilterProvider.notifier).clearFilters(),
+            onPressed: () =>
+                ref.read(classFilterProvider.notifier).clearFilters(),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppTheme.primaryColor,
               foregroundColor: Colors.white,

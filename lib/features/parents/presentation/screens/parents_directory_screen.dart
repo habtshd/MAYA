@@ -9,10 +9,12 @@ class ParentsDirectoryScreen extends ConsumerStatefulWidget {
   const ParentsDirectoryScreen({super.key});
 
   @override
-  ConsumerState<ParentsDirectoryScreen> createState() => _ParentsDirectoryScreenState();
+  ConsumerState<ParentsDirectoryScreen> createState() =>
+      _ParentsDirectoryScreenState();
 }
 
-class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen> {
+class _ParentsDirectoryScreenState
+    extends ConsumerState<ParentsDirectoryScreen> {
   final TextEditingController _searchController = TextEditingController();
 
   @override
@@ -25,8 +27,9 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isMobile = MediaQuery.of(context).size.width < 768;
-    final isTablet = MediaQuery.of(context).size.width >= 768 && MediaQuery.of(context).size.width < 1024;
-    
+    final isTablet = MediaQuery.of(context).size.width >= 768 &&
+        MediaQuery.of(context).size.width < 1024;
+
     final parents = ref.watch(filteredParentsProvider);
     final filterState = ref.watch(parentFilterProvider);
     final filterNotifier = ref.read(parentFilterProvider.notifier);
@@ -48,7 +51,8 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
                       const SizedBox(height: 24),
                       _buildSummaryCards(ref, theme, isMobile),
                       const SizedBox(height: 32),
-                      _buildSearchAndFilters(filterState, filterNotifier, theme, isMobile),
+                      _buildSearchAndFilters(
+                          filterState, filterNotifier, theme, isMobile),
                       const SizedBox(height: 16),
                       _buildActiveFilters(filterState, filterNotifier, theme),
                       const SizedBox(height: 16),
@@ -65,10 +69,11 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 1400),
                   child: parents.isEmpty && filterState.searchQuery.isNotEmpty
-                    ? _buildEmptyState(theme)
-                    : isMobile
-                        ? _buildMobileCardView(parents, theme)
-                        : _buildDetailedTable(parents, filterState, filterNotifier, theme, isTablet),
+                      ? _buildEmptyState(theme)
+                      : isMobile
+                          ? _buildMobileCardView(parents, theme)
+                          : _buildDetailedTable(parents, filterState,
+                              filterNotifier, theme, isTablet),
                 ),
               ),
             ),
@@ -79,14 +84,19 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
     );
   }
 
-  Widget _buildHeaderAndActions(BuildContext context, ThemeData theme, bool isMobile) {
+  Widget _buildHeaderAndActions(
+      BuildContext context, ThemeData theme, bool isMobile) {
     if (isMobile) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Parents', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Parents',
+              style: theme.textTheme.headlineMedium
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 4),
-          Text('Manage parents and guardians connected to Maya International School students.', style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+          Text(
+              'Manage parents and guardians connected to Maya International School students.',
+              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
           const SizedBox(height: 16),
           Row(
             children: [
@@ -116,9 +126,14 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Parents', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+              Text('Parents',
+                  style: theme.textTheme.headlineMedium
+                      ?.copyWith(fontWeight: FontWeight.bold)),
               const SizedBox(height: 4),
-              Text('Manage parents and guardians connected to Maya International School students.', style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+              Text(
+                  'Manage parents and guardians connected to Maya International School students.',
+                  style:
+                      theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
             ],
           ),
         ),
@@ -153,13 +168,15 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
 
   Widget _buildSummaryCards(WidgetRef ref, ThemeData theme, bool isMobile) {
     final parents = ref.watch(parentsProvider);
-    
+
     // Fallback if loading
     if (parents.isEmpty) return const SizedBox();
 
     final totalParents = parents.length;
-    final studentFamilies = parents.where((p) => p.connectedStudents.isNotEmpty).length;
-    final multipleChild = parents.where((p) => p.connectedStudents.length > 1).length;
+    final studentFamilies =
+        parents.where((p) => p.connectedStudents.isNotEmpty).length;
+    final multipleChild =
+        parents.where((p) => p.connectedStudents.length > 1).length;
     final emergencies = parents.where((p) => p.isEmergencyContact).length;
 
     return Wrap(
@@ -168,13 +185,15 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
       children: [
         _summaryCard('Total Parents', '$totalParents', theme, isMobile),
         _summaryCard('Student Families', '$studentFamilies', theme, isMobile),
-        _summaryCard('Multiple-Child Families', '$multipleChild', theme, isMobile),
+        _summaryCard(
+            'Multiple-Child Families', '$multipleChild', theme, isMobile),
         _summaryCard('Emergency Contacts', '$emergencies', theme, isMobile),
       ],
     );
   }
 
-  Widget _summaryCard(String title, String value, ThemeData theme, bool isMobile) {
+  Widget _summaryCard(
+      String title, String value, ThemeData theme, bool isMobile) {
     final width = isMobile ? 160.0 : 200.0;
     return Container(
       width: width,
@@ -187,15 +206,20 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(value, style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold, color: AppTheme.primaryColor)),
+          Text(value,
+              style: theme.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.bold, color: AppTheme.primaryColor)),
           const SizedBox(height: 8),
-          Text(title, style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500)),
+          Text(title,
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(fontWeight: FontWeight.w500)),
         ],
       ),
     );
   }
 
-  Widget _buildSearchAndFilters(ParentFilterState filterState, ParentFilterNotifier notifier, ThemeData theme, bool isMobile) {
+  Widget _buildSearchAndFilters(ParentFilterState filterState,
+      ParentFilterNotifier notifier, ThemeData theme, bool isMobile) {
     return Row(
       children: [
         Expanded(
@@ -213,7 +237,8 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
                 hintText: 'Search parents, students, phone, or email...',
                 prefixIcon: Icon(Icons.search, color: Colors.grey),
                 border: InputBorder.none,
-                contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               ),
             ),
           ),
@@ -259,7 +284,8 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
                   value: filterState.gradeFilter,
                   hint: const Text('Grade'),
                   icon: const Icon(Icons.keyboard_arrow_down),
-                  items: ['Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9'].map((String value) {
+                  items: ['Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9']
+                      .map((String value) {
                     return DropdownMenuItem<String>(
                       value: value,
                       child: Text(value),
@@ -274,24 +300,30 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
     );
   }
 
-  Widget _buildActiveFilters(ParentFilterState filterState, ParentFilterNotifier notifier, ThemeData theme) {
+  Widget _buildActiveFilters(ParentFilterState filterState,
+      ParentFilterNotifier notifier, ThemeData theme) {
     final activeFilters = <Widget>[];
 
     if (filterState.relationFilter != null) {
-      activeFilters.add(_buildFilterChip('Relation: ${filterState.relationFilter}', () => notifier.updateRelationFilter(null)));
+      activeFilters.add(_buildFilterChip(
+          'Relation: ${filterState.relationFilter}',
+          () => notifier.updateRelationFilter(null)));
     }
     if (filterState.gradeFilter != null) {
-      activeFilters.add(_buildFilterChip('Grade: ${filterState.gradeFilter}', () => notifier.updateGradeFilter(null)));
+      activeFilters.add(_buildFilterChip('Grade: ${filterState.gradeFilter}',
+          () => notifier.updateGradeFilter(null)));
     }
     if (filterState.classFilter != null) {
-      activeFilters.add(_buildFilterChip('Class: ${filterState.classFilter}', () => notifier.updateClassFilter(null)));
+      activeFilters.add(_buildFilterChip('Class: ${filterState.classFilter}',
+          () => notifier.updateClassFilter(null)));
     }
 
     if (activeFilters.isEmpty) return const SizedBox();
 
     return Row(
       children: [
-        const Text('Active Filters:', style: TextStyle(fontSize: 12, color: Colors.grey)),
+        const Text('Active Filters:',
+            style: TextStyle(fontSize: 12, color: Colors.grey)),
         const SizedBox(width: 12),
         Expanded(
           child: Wrap(
@@ -319,7 +351,7 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
         onDeleted: onDeleted,
         backgroundColor: AppTheme.primaryColor.withAlpha(15),
         deleteIconColor: AppTheme.primaryColor,
-        labelStyle: TextStyle(color: AppTheme.primaryColor),
+        labelStyle: const TextStyle(color: AppTheme.primaryColor),
         side: BorderSide.none,
       ),
     );
@@ -344,29 +376,36 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
           child: ConstrainedBox(
             constraints: const BoxConstraints(minWidth: 1200),
             child: DataTable(
-              headingRowColor: WidgetStateProperty.all(theme.scaffoldBackgroundColor),
+              headingRowColor:
+                  WidgetStateProperty.all(theme.scaffoldBackgroundColor),
               dataRowMinHeight: 80,
               dataRowMaxHeight: 120, // Give space for multiple stacked students
               horizontalMargin: 24,
               columnSpacing: 24,
               dividerThickness: 0.5,
-              sortColumnIndex: filterState.sortBy == 'name' ? 0 : 2, // simple mapping
+              sortColumnIndex:
+                  filterState.sortBy == 'name' ? 0 : 2, // simple mapping
               sortAscending: filterState.sortAscending,
               columns: [
                 DataColumn(
-                    label: const Text('Parent / Guardian', style: TextStyle(fontWeight: FontWeight.bold)),
+                    label: const Text('Parent / Guardian',
+                        style: TextStyle(fontWeight: FontWeight.bold)),
                     onSort: (i, b) => notifier.toggleSort('name')),
                 const DataColumn(
-                    label: Text('Relationship', style: TextStyle(fontWeight: FontWeight.bold))),
+                    label: Text('Relationship',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
                 DataColumn(
-                    label: const Text('Connected Students', style: TextStyle(fontWeight: FontWeight.bold)),
+                    label: const Text('Connected Students',
+                        style: TextStyle(fontWeight: FontWeight.bold)),
                     onSort: (i, b) => notifier.toggleSort('students')),
                 if (!isTablet)
                   const DataColumn(
-                      label: Text('Contact', style: TextStyle(fontWeight: FontWeight.bold))),
+                      label: Text('Contact',
+                          style: TextStyle(fontWeight: FontWeight.bold))),
                 if (!isTablet)
                   const DataColumn(
-                      label: Text('Preference', style: TextStyle(fontWeight: FontWeight.bold))),
+                      label: Text('Preference',
+                          style: TextStyle(fontWeight: FontWeight.bold))),
                 const DataColumn(label: Text('')), // Actions
               ],
               rows: parents.map((parent) {
@@ -377,16 +416,22 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
                         children: [
                           CircleAvatar(
                             radius: 20,
-                            backgroundColor: AppTheme.primaryColor.withAlpha(25),
+                            backgroundColor:
+                                AppTheme.primaryColor.withAlpha(25),
                             child: Text(parent.initials,
-                                style: TextStyle(color: AppTheme.primaryColor, fontWeight: FontWeight.bold, fontSize: 14)),
+                                style: const TextStyle(
+                                    color: AppTheme.primaryColor,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14)),
                           ),
                           const SizedBox(width: 12),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text(parent.fullName, style: const TextStyle(fontWeight: FontWeight.bold)),
+                              Text(parent.fullName,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold)),
                               Text(parent.id, style: theme.textTheme.bodySmall),
                             ],
                           ),
@@ -400,22 +445,35 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.center,
-                          children: parent.connectedStudents.take(2).map((student) {
+                          children: parent.connectedStudents
+                              .take(2)
+                              .map((student) {
                             return Padding(
                               padding: const EdgeInsets.only(bottom: 4.0),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(student.fullName, style: const TextStyle(fontWeight: FontWeight.w500)),
-                                  Text('${student.grade} • ${student.className}', style: theme.textTheme.bodySmall),
+                                  Text(student.fullName,
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.w500)),
+                                  Text(
+                                      '${student.grade} • ${student.className}',
+                                      style: theme.textTheme.bodySmall),
                                 ],
                               ),
                             );
-                          }).toList()..addAll(
-                            parent.connectedStudents.length > 2
-                                ? [Padding(padding: EdgeInsets.zero, child: Text('+${parent.connectedStudents.length - 2} more', style: TextStyle(color: AppTheme.primaryColor, fontSize: 12)))]
-                                : []
-                          ),
+                          }).toList()
+                            ..addAll(parent.connectedStudents.length > 2
+                                ? [
+                                    Padding(
+                                        padding: EdgeInsets.zero,
+                                        child: Text(
+                                            '+${parent.connectedStudents.length - 2} more',
+                                            style: const TextStyle(
+                                                color: AppTheme.primaryColor,
+                                                fontSize: 12)))
+                                  ]
+                                : []),
                         ),
                       ),
                     ),
@@ -425,28 +483,41 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            if (parent.phone.isNotEmpty) Text('📞 ${parent.phone}', style: const TextStyle(fontSize: 13)),
-                            if (parent.email.isNotEmpty) Text('✉ ${parent.email}', style: const TextStyle(fontSize: 13, color: Colors.blue)),
+                            if (parent.phone.isNotEmpty)
+                              Text('📞 ${parent.phone}',
+                                  style: const TextStyle(fontSize: 13)),
+                            if (parent.email.isNotEmpty)
+                              Text('✉ ${parent.email}',
+                                  style: const TextStyle(
+                                      fontSize: 13, color: Colors.blue)),
                           ],
                         ),
                       ),
                     if (!isTablet)
                       DataCell(
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
                             color: Colors.grey.withAlpha(20),
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          child: Text(parent.communicationPreference, style: const TextStyle(fontSize: 12)),
+                          child: Text(parent.communicationPreference,
+                              style: const TextStyle(fontSize: 12)),
                         ),
                       ),
                     DataCell(
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          TextButton(onPressed: () => context.go('/parents/${parent.id}'), child: const Text('View')),
-                          IconButton(icon: const Icon(Icons.more_vert, size: 20), onPressed: () {}, color: theme.textTheme.bodySmall?.color),
+                          TextButton(
+                              onPressed: () =>
+                                  context.go('/parents/${parent.id}'),
+                              child: const Text('View')),
+                          IconButton(
+                              icon: const Icon(Icons.more_vert, size: 20),
+                              onPressed: () {},
+                              color: theme.textTheme.bodySmall?.color),
                         ],
                       ),
                     ),
@@ -485,33 +556,45 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
                       radius: 24,
                       backgroundColor: AppTheme.primaryColor.withAlpha(25),
                       child: Text(parent.initials,
-                          style: TextStyle(color: AppTheme.primaryColor, fontWeight: FontWeight.bold, fontSize: 18)),
+                          style: const TextStyle(
+                              color: AppTheme.primaryColor,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18)),
                     ),
                     const SizedBox(width: 16),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(parent.fullName, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                          Text('${parent.relation} • ${parent.id}', style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+                          Text(parent.fullName,
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 16)),
+                          Text('${parent.relation} • ${parent.id}',
+                              style: theme.textTheme.bodyMedium
+                                  ?.copyWith(color: Colors.grey)),
                         ],
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 16),
-                const Text('Children', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.grey)),
+                const Text('Children',
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, color: Colors.grey)),
                 const SizedBox(height: 8),
                 ...parent.connectedStudents.map((s) => Padding(
-                  padding: const EdgeInsets.only(bottom: 8.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(s.fullName, style: const TextStyle(fontWeight: FontWeight.w500)),
-                      Text('${s.grade} • ${s.className}', style: theme.textTheme.bodySmall),
-                    ],
-                  ),
-                )),
+                      padding: const EdgeInsets.only(bottom: 8.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(s.fullName,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w500)),
+                          Text('${s.grade} • ${s.className}',
+                              style: theme.textTheme.bodySmall),
+                        ],
+                      ),
+                    )),
                 const Divider(height: 24),
                 if (parent.phone.isNotEmpty)
                   Padding(
@@ -519,7 +602,8 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
                     child: Text('📞 ${parent.phone}'),
                   ),
                 if (parent.email.isNotEmpty)
-                  Text('✉ ${parent.email}', style: const TextStyle(color: Colors.blue)),
+                  Text('✉ ${parent.email}',
+                      style: const TextStyle(color: Colors.blue)),
                 const SizedBox(height: 16),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -529,7 +613,8 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
                       icon: const Icon(Icons.person, size: 18),
                       label: const Text('View Parent'),
                     ),
-                    IconButton(icon: const Icon(Icons.more_vert), onPressed: () {}),
+                    IconButton(
+                        icon: const Icon(Icons.more_vert), onPressed: () {}),
                   ],
                 )
               ],
@@ -548,21 +633,27 @@ class _ParentsDirectoryScreenState extends ConsumerState<ParentsDirectoryScreen>
         children: [
           Icon(Icons.people_outline, size: 64, color: theme.dividerColor),
           const SizedBox(height: 16),
-          Text('No parents found', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+          Text('No parents found',
+              style: theme.textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
-          Text('Try adjusting your search or filters.', style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+          Text('Try adjusting your search or filters.',
+              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
           const SizedBox(height: 24),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               OutlinedButton(
-                onPressed: () => ref.read(parentFilterProvider.notifier).clearAllFilters(),
+                onPressed: () =>
+                    ref.read(parentFilterProvider.notifier).clearAllFilters(),
                 child: const Text('Clear Filters'),
               ),
               const SizedBox(width: 16),
               ElevatedButton(
                 onPressed: () {},
-                style: ElevatedButton.styleFrom(backgroundColor: AppTheme.primaryColor, foregroundColor: Colors.white),
+                style: ElevatedButton.styleFrom(
+                    backgroundColor: AppTheme.primaryColor,
+                    foregroundColor: Colors.white),
                 child: const Text('Add Parent'),
               ),
             ],

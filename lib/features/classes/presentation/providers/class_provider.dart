@@ -3,14 +3,15 @@ import '../../../students/presentation/providers/student_provider.dart';
 import '../../../teachers/presentation/providers/teacher_provider.dart';
 import '../../data/models/class_model.dart';
 
-final classesProvider = StateNotifierProvider<ClassesNotifier, AsyncValue<List<ClassModel>>>((ref) {
+final classesProvider =
+    StateNotifierProvider<ClassesNotifier, AsyncValue<List<ClassModel>>>((ref) {
   return ClassesNotifier(ref);
 });
 
 class ClassesNotifier extends StateNotifier<AsyncValue<List<ClassModel>>> {
   final Ref ref;
   List<ClassModel> _derivedClasses = [];
-  List<ClassModel> _addedClasses = [];
+  final List<ClassModel> _addedClasses = [];
 
   ClassesNotifier(this.ref) : super(const AsyncValue.loading()) {
     // Listen to changes in dependencies to regenerate derived classes
@@ -23,27 +24,32 @@ class ClassesNotifier extends StateNotifier<AsyncValue<List<ClassModel>>> {
     final studentsState = ref.read(studentsProvider);
     final teachersState = ref.read(teachersProvider);
 
-    if (studentsState.students == null || teachersState.value == null) {
+    if (teachersState.value == null) {
       return;
     }
 
     final Map<String, ClassModel> classesMap = {};
 
     // First, derive classes from students
-    for (final student in studentsState.students!) {
+    for (final student in studentsState.students) {
       final grade = student.grade;
       final sectionChar = student.section;
-      final className = grade.contains('Years') ? '$grade $sectionChar' : 'Grade $grade$sectionChar';
-      
+      final className = grade.contains('Years')
+          ? '$grade $sectionChar'
+          : 'Grade $grade$sectionChar';
+
       String academicSection = 'Primary';
       if (grade.contains('Early')) {
         academicSection = 'Early Years';
       } else {
         final gNum = int.tryParse(grade);
         if (gNum != null) {
-          if (gNum <= 5) academicSection = 'Primary';
-          else if (gNum <= 8) academicSection = 'Middle School';
-          else academicSection = 'High School';
+          if (gNum <= 5) {
+            academicSection = 'Primary';
+          } else if (gNum <= 8)
+            academicSection = 'Middle School';
+          else
+            academicSection = 'High School';
         }
       }
 
@@ -83,7 +89,7 @@ class ClassesNotifier extends StateNotifier<AsyncValue<List<ClassModel>>> {
     for (final teacher in teachersState.value!) {
       for (final classKey in classesMap.keys) {
         final existingClass = classesMap[classKey]!;
-        
+
         bool matchesGrade = false;
         for (final g in teacher.gradeLevels) {
           if (existingClass.gradeLevel.contains(g)) {
@@ -92,9 +98,12 @@ class ClassesNotifier extends StateNotifier<AsyncValue<List<ClassModel>>> {
           }
         }
 
-        if (matchesGrade && (teacher.id.hashCode ^ existingClass.id.hashCode) % 2 == 0) {
-          final teacherExists = existingClass.teachers.any((t) => t.id == teacher.id);
-          List<ClassTeacherInfo> updatedTeachers = List.from(existingClass.teachers);
+        if (matchesGrade &&
+            (teacher.id.hashCode ^ existingClass.id.hashCode) % 2 == 0) {
+          final teacherExists =
+              existingClass.teachers.any((t) => t.id == teacher.id);
+          List<ClassTeacherInfo> updatedTeachers =
+              List.from(existingClass.teachers);
           if (!teacherExists) {
             updatedTeachers.add(ClassTeacherInfo(
               id: teacher.id,
@@ -168,7 +177,8 @@ class ClassFilterState {
   }) {
     return ClassFilterState(
       searchQuery: searchQuery ?? this.searchQuery,
-      academicYear: academicYear, // null clears filter if not handled explicitly
+      academicYear:
+          academicYear, // null clears filter if not handled explicitly
       grade: grade,
       section: section,
     );
@@ -178,29 +188,31 @@ class ClassFilterState {
 class ClassFilterNotifier extends StateNotifier<ClassFilterState> {
   ClassFilterNotifier() : super(ClassFilterState());
 
-  void setSearchQuery(String query) => state = state.copyWith(searchQuery: query);
+  void setSearchQuery(String query) =>
+      state = state.copyWith(searchQuery: query);
   void setAcademicYear(String? year) => state = ClassFilterState(
-    searchQuery: state.searchQuery,
-    academicYear: year,
-    grade: state.grade,
-    section: state.section,
-  );
+        searchQuery: state.searchQuery,
+        academicYear: year,
+        grade: state.grade,
+        section: state.section,
+      );
   void setGrade(String? grade) => state = ClassFilterState(
-    searchQuery: state.searchQuery,
-    academicYear: state.academicYear,
-    grade: grade,
-    section: state.section,
-  );
+        searchQuery: state.searchQuery,
+        academicYear: state.academicYear,
+        grade: grade,
+        section: state.section,
+      );
   void setSection(String? section) => state = ClassFilterState(
-    searchQuery: state.searchQuery,
-    academicYear: state.academicYear,
-    grade: state.grade,
-    section: section,
-  );
+        searchQuery: state.searchQuery,
+        academicYear: state.academicYear,
+        grade: state.grade,
+        section: section,
+      );
   void clearFilters() => state = ClassFilterState();
 }
 
-final classFilterProvider = StateNotifierProvider<ClassFilterNotifier, ClassFilterState>((ref) {
+final classFilterProvider =
+    StateNotifierProvider<ClassFilterNotifier, ClassFilterState>((ref) {
   return ClassFilterNotifier();
 });
 
@@ -211,7 +223,8 @@ final filteredClassesProvider = Provider<List<ClassModel>>((ref) {
   return classesAsync.maybeWhen(
     data: (classes) => classes.where((c) {
       // Academic Year
-      if (filter.academicYear != null && c.academicYear != filter.academicYear) {
+      if (filter.academicYear != null &&
+          c.academicYear != filter.academicYear) {
         return false;
       }
       // Grade
@@ -228,9 +241,14 @@ final filteredClassesProvider = Provider<List<ClassModel>>((ref) {
         final matchClass = c.className.toLowerCase().contains(q);
         final matchCode = c.classCode.toLowerCase().contains(q);
         final matchRoom = c.room.toLowerCase().contains(q);
-        final matchTeacher = c.teachers.any((t) => t.name.toLowerCase().contains(q));
+        final matchTeacher =
+            c.teachers.any((t) => t.name.toLowerCase().contains(q));
         final matchSubject = c.subjects.any((s) => s.toLowerCase().contains(q));
-        if (!matchClass && !matchCode && !matchRoom && !matchTeacher && !matchSubject) {
+        if (!matchClass &&
+            !matchCode &&
+            !matchRoom &&
+            !matchTeacher &&
+            !matchSubject) {
           return false;
         }
       }

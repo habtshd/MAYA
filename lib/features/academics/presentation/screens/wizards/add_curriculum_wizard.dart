@@ -11,12 +11,11 @@ class AddCurriculumWizard extends ConsumerStatefulWidget {
   const AddCurriculumWizard({super.key});
 
   @override
-  ConsumerState<AddCurriculumWizard> createState() => _AddCurriculumWizardState();
+  ConsumerState<AddCurriculumWizard> createState() =>
+      _AddCurriculumWizardState();
 }
 
 class _AddCurriculumWizardState extends ConsumerState<AddCurriculumWizard> {
-  
-
   @override
   void initState() {
     super.initState();
@@ -39,7 +38,7 @@ class _AddCurriculumWizardState extends ConsumerState<AddCurriculumWizard> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text('Add Curriculum'),
+        title: const Text('Add Curriculum'),
         leading: IconButton(
           icon: const Icon(Icons.close),
           onPressed: () => context.pop(),
@@ -74,7 +73,9 @@ class _AddCurriculumWizardState extends ConsumerState<AddCurriculumWizard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Curriculum Details', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+        Text('Curriculum Details',
+            style: theme.textTheme.headlineSmall
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 24),
         // Simplified single step for Curriculum
         _formFields(theme),
@@ -82,12 +83,14 @@ class _AddCurriculumWizardState extends ConsumerState<AddCurriculumWizard> {
     );
   }
 
-  Widget _buildBottomActions(ThemeData theme, WizardState state, WizardNotifier notifier) {
+  Widget _buildBottomActions(
+      ThemeData theme, WizardState state, WizardNotifier notifier) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
       decoration: BoxDecoration(
         color: theme.cardColor,
-        border: Border(top: BorderSide(color: theme.dividerColor.withAlpha(20))),
+        border:
+            Border(top: BorderSide(color: theme.dividerColor.withAlpha(20))),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -104,7 +107,11 @@ class _AddCurriculumWizardState extends ConsumerState<AddCurriculumWizard> {
             ),
             onPressed: state.isSubmitting ? null : () => _submit(notifier),
             child: state.isSubmitting
-                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                        strokeWidth: 2, color: Colors.white))
                 : const Text('Create Curriculum'),
           ),
         ],
@@ -113,13 +120,16 @@ class _AddCurriculumWizardState extends ConsumerState<AddCurriculumWizard> {
   }
 
   void _submit(WizardNotifier notifier) async {
-    
-    
     notifier.setSubmitting(true);
     try {
       final repo = ref.read(academicsRepositoryProvider);
-      await repo.addCurriculum(CurriculumModel(id: "CUR-NEW", name: "New Curriculum", description: "", supportedGrades: [], subjectCount: 0));
-      
+      await repo.addCurriculum(CurriculumModel(
+          id: "CUR-NEW",
+          name: "New Curriculum",
+          description: "",
+          supportedGrades: [],
+          subjectCount: 0));
+
       // Invalidate providers to refresh data
       ref.invalidate(academicYearsProvider);
       ref.invalidate(academicTermsProvider);
@@ -129,14 +139,19 @@ class _AddCurriculumWizardState extends ConsumerState<AddCurriculumWizard> {
       ref.invalidate(gradingScalesProvider);
       ref.invalidate(gradeLevelsProvider);
       ref.invalidate(academicSummaryProvider);
-      
+
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Curriculum created successfully.'), backgroundColor: Colors.green));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Curriculum created successfully.'),
+            backgroundColor: Colors.green));
         context.pop(); // return to selection
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Failed to create Curriculum. Your data is preserved.'), backgroundColor: Colors.red));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content:
+                Text('Failed to create Curriculum. Your data is preserved.'),
+            backgroundColor: Colors.red));
       }
     } finally {
       notifier.setSubmitting(false);
@@ -149,7 +164,8 @@ class _AddCurriculumWizardState extends ConsumerState<AddCurriculumWizard> {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            const Text('Please fill out the form fields for Curriculum.', style: TextStyle(color: Colors.grey)),
+            const Text('Please fill out the form fields for Curriculum.',
+                style: TextStyle(color: Colors.grey)),
             const SizedBox(height: 24),
             // Example generic text field to fulfill basic UI
             TextField(

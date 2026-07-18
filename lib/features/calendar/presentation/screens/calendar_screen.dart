@@ -21,20 +21,22 @@ class CalendarScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       body: SafeArea(
-        child: Align(
-          alignment: Alignment.topCenter,
+        child: Center(
+          heightFactor: 1,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 1200),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 CalendarToolbar(isMobile: isMobile),
                 Expanded(
                   child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Expanded(
                         child: _buildActiveView(state.activeView, isMobile),
                       ),
-                      if (!isMobile) 
+                      if (!isMobile)
                         const CalendarSidePanel(),
                     ],
                   ),

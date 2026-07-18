@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../data/models/student_model.dart';
-import '../../../../../core/theme/app_theme.dart';
 
 class CommunicationTab extends StatelessWidget {
   final StudentDetails details;
@@ -12,7 +11,9 @@ class CommunicationTab extends StatelessWidget {
     final communications = details.communications;
 
     if (communications.isEmpty) {
-      return Center(child: Text('No communication history found.', style: theme.textTheme.bodyLarge));
+      return Center(
+          child: Text('No communication history found.',
+              style: theme.textTheme.bodyLarge));
     }
 
     return ListView.builder(
@@ -46,8 +47,11 @@ class CommunicationTab extends StatelessWidget {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(comm.subject, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-                            Text('From: ${comm.sender} · To: ${comm.recipient}', style: theme.textTheme.bodySmall),
+                            Text(comm.subject,
+                                style: theme.textTheme.titleMedium
+                                    ?.copyWith(fontWeight: FontWeight.bold)),
+                            Text('From: ${comm.sender} · To: ${comm.recipient}',
+                                style: theme.textTheme.bodySmall),
                           ],
                         ),
                       ],

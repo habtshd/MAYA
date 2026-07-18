@@ -20,15 +20,21 @@ class _GradeEntryScreenState extends ConsumerState<GradeEntryScreen> {
     final theme = Theme.of(context);
     final state = ref.watch(gradesProvider);
     final notifier = ref.read(gradesProvider.notifier);
-    
-    final assessments = state.assessments.where((a) => a.classId == _selectedClass).toList();
-    final gradesToEdit = state.grades.where((g) => g.classId == _selectedClass && g.assessmentId == _selectedAssessment).toList();
+
+    final assessments =
+        state.assessments.where((a) => a.classId == _selectedClass).toList();
+    final gradesToEdit = state.grades
+        .where((g) =>
+            g.classId == _selectedClass &&
+            g.assessmentId == _selectedAssessment)
+        .toList();
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text('Enter Grades'),
-        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
+        leading: IconButton(
+            icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
       ),
       body: Center(
         child: ConstrainedBox(
@@ -49,12 +55,18 @@ class _GradeEntryScreenState extends ConsumerState<GradeEntryScreen> {
                     children: [
                       Expanded(
                         child: DropdownButtonFormField<String>(
-                          decoration: const InputDecoration(labelText: 'Class', border: OutlineInputBorder()),
-                          value: _selectedClass,
-                          items: ['Grade 9 - A', 'Grade 10 - A', 'Grade 11 - B'].map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
+                          decoration: const InputDecoration(
+                              labelText: 'Class', border: OutlineInputBorder()),
+                          initialValue: _selectedClass,
+                          items: ['Grade 9 - A', 'Grade 10 - A', 'Grade 11 - B']
+                              .map((c) =>
+                                  DropdownMenuItem(value: c, child: Text(c)))
+                              .toList(),
                           onChanged: (val) => setState(() {
                             _selectedClass = val!;
-                            final nextAssessments = state.assessments.where((a) => a.classId == _selectedClass).toList();
+                            final nextAssessments = state.assessments
+                                .where((a) => a.classId == _selectedClass)
+                                .toList();
                             if (nextAssessments.isNotEmpty) {
                               _selectedAssessment = nextAssessments.first.id;
                             } else {
@@ -66,10 +78,18 @@ class _GradeEntryScreenState extends ConsumerState<GradeEntryScreen> {
                       const SizedBox(width: 16),
                       Expanded(
                         child: DropdownButtonFormField<String>(
-                          decoration: const InputDecoration(labelText: 'Assessment', border: OutlineInputBorder()),
-                          value: assessments.isNotEmpty ? _selectedAssessment : null,
-                          items: assessments.map((a) => DropdownMenuItem(value: a.id, child: Text(a.name))).toList(),
-                          onChanged: (val) => setState(() => _selectedAssessment = val!),
+                          decoration: const InputDecoration(
+                              labelText: 'Assessment',
+                              border: OutlineInputBorder()),
+                          initialValue: assessments.isNotEmpty
+                              ? _selectedAssessment
+                              : null,
+                          items: assessments
+                              .map((a) => DropdownMenuItem(
+                                  value: a.id, child: Text(a.name)))
+                              .toList(),
+                          onChanged: (val) =>
+                              setState(() => _selectedAssessment = val!),
                         ),
                       ),
                     ],
@@ -78,7 +98,8 @@ class _GradeEntryScreenState extends ConsumerState<GradeEntryScreen> {
                 const SizedBox(height: 24),
                 Expanded(
                   child: gradesToEdit.isEmpty
-                      ? const Center(child: Text('No students found for this assessment.'))
+                      ? const Center(
+                          child: Text('No students found for this assessment.'))
                       : ListView.builder(
                           itemCount: gradesToEdit.length,
                           itemBuilder: (context, index) {
@@ -89,44 +110,57 @@ class _GradeEntryScreenState extends ConsumerState<GradeEntryScreen> {
                               decoration: BoxDecoration(
                                 color: theme.cardColor,
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: theme.dividerColor.withAlpha(25)),
+                                border: Border.all(
+                                    color: theme.dividerColor.withAlpha(25)),
                               ),
                               child: Row(
                                 children: [
                                   CircleAvatar(
                                     radius: 20,
                                     backgroundColor: Colors.blue.withAlpha(50),
-                                    child: Text(grade.studentName.substring(0, 1), style: const TextStyle(color: Colors.blue)),
+                                    child: Text(
+                                        grade.studentName.substring(0, 1),
+                                        style: const TextStyle(
+                                            color: Colors.blue)),
                                   ),
                                   const SizedBox(width: 16),
                                   Expanded(
                                     flex: 2,
-                                    child: Text(grade.studentName, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                                    child: Text(grade.studentName,
+                                        style: const TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 16)),
                                   ),
                                   Expanded(
                                     flex: 1,
                                     child: TextFormField(
                                       initialValue: grade.score.toString(),
                                       decoration: InputDecoration(
-                                        labelText: 'Score (Max ${grade.maxScore})',
+                                        labelText:
+                                            'Score (Max ${grade.maxScore})',
                                         border: const OutlineInputBorder(),
                                         isDense: true,
                                       ),
                                       keyboardType: TextInputType.number,
                                       onFieldSubmitted: (val) {
                                         final score = double.tryParse(val) ?? 0;
-                                        notifier.updateGrade(grade.id, score, 'Draft', grade.feedback);
+                                        notifier.updateGrade(grade.id, score,
+                                            'Draft', grade.feedback);
                                       },
                                     ),
                                   ),
                                   const SizedBox(width: 16),
                                   Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 16, vertical: 8),
                                     decoration: BoxDecoration(
                                       color: Colors.grey.withAlpha(20),
                                       borderRadius: BorderRadius.circular(8),
                                     ),
-                                    child: Text('${grade.percentage.toStringAsFixed(1)}% - ${grade.letterGrade}', style: const TextStyle(fontWeight: FontWeight.bold)),
+                                    child: Text(
+                                        '${grade.percentage.toStringAsFixed(1)}% - ${grade.letterGrade}',
+                                        style: const TextStyle(
+                                            fontWeight: FontWeight.bold)),
                                   ),
                                 ],
                               ),
@@ -138,19 +172,24 @@ class _GradeEntryScreenState extends ConsumerState<GradeEntryScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    TextButton(onPressed: () => context.pop(), child: const Text('Cancel')),
+                    TextButton(
+                        onPressed: () => context.pop(),
+                        child: const Text('Cancel')),
                     const SizedBox(width: 16),
                     ElevatedButton(
                       onPressed: () {
                         // In a real app, this would iterate over unsaved controller states.
                         // Here, optimistic updates happen on field submission.
-                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Grades saved as Draft.')));
+                        ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                                content: Text('Grades saved as Draft.')));
                         context.pop();
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppTheme.primaryColor,
                         foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 32, vertical: 16),
                       ),
                       child: const Text('Save & Publish'),
                     ),

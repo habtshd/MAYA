@@ -9,10 +9,12 @@ class CreateAssignmentScreen extends ConsumerStatefulWidget {
   const CreateAssignmentScreen({super.key});
 
   @override
-  ConsumerState<CreateAssignmentScreen> createState() => _CreateAssignmentScreenState();
+  ConsumerState<CreateAssignmentScreen> createState() =>
+      _CreateAssignmentScreenState();
 }
 
-class _CreateAssignmentScreenState extends ConsumerState<CreateAssignmentScreen> {
+class _CreateAssignmentScreenState
+    extends ConsumerState<CreateAssignmentScreen> {
   final _formKey = GlobalKey<FormState>();
   String _title = '';
   String _description = '';
@@ -29,7 +31,8 @@ class _CreateAssignmentScreenState extends ConsumerState<CreateAssignmentScreen>
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text('Create Assignment'),
-        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
+        leading: IconButton(
+            icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
       ),
       body: Center(
         child: ConstrainedBox(
@@ -40,40 +43,74 @@ class _CreateAssignmentScreenState extends ConsumerState<CreateAssignmentScreen>
               key: _formKey,
               child: ListView(
                 children: [
-                  Text('Basic Details', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                  Text('Basic Details',
+                      style: theme.textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 16),
                   TextFormField(
-                    decoration: const InputDecoration(labelText: 'Assignment Title', border: OutlineInputBorder()),
-                    validator: (value) => value == null || value.isEmpty ? 'Title is required' : null,
+                    decoration: const InputDecoration(
+                        labelText: 'Assignment Title',
+                        border: OutlineInputBorder()),
+                    validator: (value) => value == null || value.isEmpty
+                        ? 'Title is required'
+                        : null,
                     onSaved: (val) => _title = val ?? '',
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
-                    decoration: const InputDecoration(labelText: 'Instructions', border: OutlineInputBorder()),
+                    decoration: const InputDecoration(
+                        labelText: 'Instructions',
+                        border: OutlineInputBorder()),
                     maxLines: 4,
-                    validator: (value) => value == null || value.isEmpty ? 'Instructions are required' : null,
+                    validator: (value) => value == null || value.isEmpty
+                        ? 'Instructions are required'
+                        : null,
                     onSaved: (val) => _description = val ?? '',
                   ),
                   const SizedBox(height: 32),
-                  Text('Settings', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                  Text('Settings',
+                      style: theme.textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 16),
                   Row(
                     children: [
                       Expanded(
                         child: DropdownButtonFormField<String>(
-                          decoration: const InputDecoration(labelText: 'Subject', border: OutlineInputBorder()),
-                          value: _subject,
-                          items: ['Mathematics', 'Science', 'History', 'English'].map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
+                          decoration: const InputDecoration(
+                              labelText: 'Subject',
+                              border: OutlineInputBorder()),
+                          initialValue: _subject,
+                          items: [
+                            'Mathematics',
+                            'Science',
+                            'History',
+                            'English'
+                          ]
+                              .map((s) =>
+                                  DropdownMenuItem(value: s, child: Text(s)))
+                              .toList(),
                           onChanged: (val) => setState(() => _subject = val!),
                         ),
                       ),
                       const SizedBox(width: 16),
                       Expanded(
                         child: DropdownButtonFormField<String>(
-                          decoration: const InputDecoration(labelText: 'Assign To', border: OutlineInputBorder()),
-                          value: _assignedTo,
-                          items: ['Grade 9', 'Grade 10', 'Grade 11', 'Grade 12', 'Group B'].map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
-                          onChanged: (val) => setState(() => _assignedTo = val!),
+                          decoration: const InputDecoration(
+                              labelText: 'Assign To',
+                              border: OutlineInputBorder()),
+                          initialValue: _assignedTo,
+                          items: [
+                            'Grade 9',
+                            'Grade 10',
+                            'Grade 11',
+                            'Grade 12',
+                            'Group B'
+                          ]
+                              .map((s) =>
+                                  DropdownMenuItem(value: s, child: Text(s)))
+                              .toList(),
+                          onChanged: (val) =>
+                              setState(() => _assignedTo = val!),
                         ),
                       ),
                     ],
@@ -83,9 +120,14 @@ class _CreateAssignmentScreenState extends ConsumerState<CreateAssignmentScreen>
                     children: [
                       Expanded(
                         child: DropdownButtonFormField<String>(
-                          decoration: const InputDecoration(labelText: 'Priority', border: OutlineInputBorder()),
-                          value: _priority,
-                          items: ['High', 'Medium', 'Low'].map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
+                          decoration: const InputDecoration(
+                              labelText: 'Priority',
+                              border: OutlineInputBorder()),
+                          initialValue: _priority,
+                          items: ['High', 'Medium', 'Low']
+                              .map((s) =>
+                                  DropdownMenuItem(value: s, child: Text(s)))
+                              .toList(),
                           onChanged: (val) => setState(() => _priority = val!),
                         ),
                       ),
@@ -93,12 +135,20 @@ class _CreateAssignmentScreenState extends ConsumerState<CreateAssignmentScreen>
                       Expanded(
                         child: InkWell(
                           onTap: () async {
-                            final date = await showDatePicker(context: context, initialDate: _dueDate, firstDate: DateTime.now(), lastDate: DateTime.now().add(const Duration(days: 365)));
+                            final date = await showDatePicker(
+                                context: context,
+                                initialDate: _dueDate,
+                                firstDate: DateTime.now(),
+                                lastDate: DateTime.now()
+                                    .add(const Duration(days: 365)));
                             if (date != null) setState(() => _dueDate = date);
                           },
                           child: InputDecorator(
-                            decoration: const InputDecoration(labelText: 'Due Date', border: OutlineInputBorder()),
-                            child: Text('${_dueDate.month}/${_dueDate.day}/${_dueDate.year}'),
+                            decoration: const InputDecoration(
+                                labelText: 'Due Date',
+                                border: OutlineInputBorder()),
+                            child: Text(
+                                '${_dueDate.month}/${_dueDate.day}/${_dueDate.year}'),
                           ),
                         ),
                       ),
@@ -108,7 +158,9 @@ class _CreateAssignmentScreenState extends ConsumerState<CreateAssignmentScreen>
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      TextButton(onPressed: () => context.pop(), child: const Text('Cancel')),
+                      TextButton(
+                          onPressed: () => context.pop(),
+                          child: const Text('Cancel')),
                       const SizedBox(width: 16),
                       ElevatedButton(
                         onPressed: () {
@@ -124,18 +176,24 @@ class _CreateAssignmentScreenState extends ConsumerState<CreateAssignmentScreen>
                               dueDate: _dueDate,
                               priority: _priority,
                               status: 'Assigned',
-                              totalSubmissionsExpected: 30, // Mock value based on class size
+                              totalSubmissionsExpected:
+                                  30, // Mock value based on class size
                               submissionsReceived: 0,
                             );
-                            ref.read(assignmentsProvider.notifier).createAssignment(newAssignment);
-                            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Assignment Created!')));
+                            ref
+                                .read(assignmentsProvider.notifier)
+                                .createAssignment(newAssignment);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                    content: Text('Assignment Created!')));
                             context.pop();
                           }
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppTheme.primaryColor,
                           foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 32, vertical: 16),
                         ),
                         child: const Text('Publish Assignment'),
                       ),

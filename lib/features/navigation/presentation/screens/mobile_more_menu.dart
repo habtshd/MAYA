@@ -62,6 +62,8 @@ class MobileMoreMenuScreen extends StatelessWidget {
           const Divider(height: 1),
           _buildSectionHeader(context, 'INSIGHTS & SYSTEM'),
           _buildMenuItem(context, icon: Icons.bar_chart_outlined, title: 'Reports', route: '/reports'),
+          _buildMenuItem(context, icon: Icons.folder_outlined, title: 'Documents', route: '/documents'),
+          _buildMenuItem(context, icon: Icons.support_agent_outlined, title: 'Student Support', route: '/support'),
           _buildMenuItem(context, icon: Icons.settings_outlined, title: 'Settings', route: '/settings'),
 
           const Divider(height: 1),

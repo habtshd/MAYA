@@ -17,11 +17,14 @@ class Step2Family extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Who supports this student?', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+        Text('Who supports this student?',
+            style: theme.textTheme.headlineMedium
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        Text('Add parents, guardians, and emergency contacts.', style: theme.textTheme.titleMedium?.copyWith(color: theme.textTheme.bodyMedium?.color)),
+        Text('Add parents, guardians, and emergency contacts.',
+            style: theme.textTheme.titleMedium
+                ?.copyWith(color: theme.textTheme.bodyMedium?.color)),
         const SizedBox(height: 48),
-        
         if (state.validationErrors.containsKey('guardians'))
           Container(
             padding: const EdgeInsets.all(12),
@@ -35,11 +38,11 @@ class Step2Family extends ConsumerWidget {
               children: [
                 const Icon(Icons.error_outline, color: Colors.red, size: 20),
                 const SizedBox(width: 8),
-                Text(state.validationErrors['guardians']!, style: const TextStyle(color: Colors.red)),
+                Text(state.validationErrors['guardians']!,
+                    style: const TextStyle(color: Colors.red)),
               ],
             ),
           ),
-
         if (guardians.isEmpty)
           _buildEmptyState(context, notifier, theme, guardians)
         else
@@ -55,16 +58,19 @@ class Step2Family extends ConsumerWidget {
             itemCount: guardians.length + 1,
             itemBuilder: (context, index) {
               if (index == guardians.length) {
-                return _buildAddGuardianCard(context, notifier, theme, guardians);
+                return _buildAddGuardianCard(
+                    context, notifier, theme, guardians);
               }
-              return _buildGuardianCard(context, guardians[index], index, notifier, theme);
+              return _buildGuardianCard(
+                  context, guardians[index], index, notifier, theme);
             },
           ),
       ],
     );
   }
 
-  Widget _buildEmptyState(BuildContext context, AddStudentNotifier notifier, ThemeData theme, List<Guardian> guardians) {
+  Widget _buildEmptyState(BuildContext context, AddStudentNotifier notifier,
+      ThemeData theme, List<Guardian> guardians) {
     return Center(
       child: Container(
         width: double.infinity,
@@ -74,7 +80,10 @@ class Step2Family extends ConsumerWidget {
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: theme.dividerColor.withAlpha(25)),
           boxShadow: [
-            BoxShadow(color: Colors.black.withAlpha(5), blurRadius: 10, offset: const Offset(0, 4)),
+            BoxShadow(
+                color: Colors.black.withAlpha(5),
+                blurRadius: 10,
+                offset: const Offset(0, 4)),
           ],
         ),
         child: Column(
@@ -86,7 +95,8 @@ class Step2Family extends ConsumerWidget {
             ElevatedButton.icon(
               icon: const Icon(Icons.add),
               label: const Text('Add Guardian'),
-              onPressed: () => _showAddGuardianModal(context, notifier, guardians),
+              onPressed: () =>
+                  _showAddGuardianModal(context, notifier, guardians),
             ),
           ],
         ),
@@ -94,7 +104,8 @@ class Step2Family extends ConsumerWidget {
     );
   }
 
-  Widget _buildAddGuardianCard(BuildContext context, AddStudentNotifier notifier, ThemeData theme, List<Guardian> guardians) {
+  Widget _buildAddGuardianCard(BuildContext context,
+      AddStudentNotifier notifier, ThemeData theme, List<Guardian> guardians) {
     return InkWell(
       onTap: () => _showAddGuardianModal(context, notifier, guardians),
       borderRadius: BorderRadius.circular(16),
@@ -102,28 +113,37 @@ class Step2Family extends ConsumerWidget {
         decoration: BoxDecoration(
           color: theme.cardColor.withAlpha(150),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: theme.primaryColor.withAlpha(50), width: 2, style: BorderStyle.solid),
+          border: Border.all(
+              color: theme.primaryColor.withAlpha(50),
+              width: 2,
+              style: BorderStyle.solid),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.add_circle_outline, size: 48, color: theme.primaryColor),
             const SizedBox(height: 12),
-            Text('Add Guardian', style: TextStyle(color: theme.primaryColor, fontWeight: FontWeight.bold)),
+            Text('Add Guardian',
+                style: TextStyle(
+                    color: theme.primaryColor, fontWeight: FontWeight.bold)),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildGuardianCard(BuildContext context, Guardian g, int index, AddStudentNotifier notifier, ThemeData theme) {
+  Widget _buildGuardianCard(BuildContext context, Guardian g, int index,
+      AddStudentNotifier notifier, ThemeData theme) {
     return Container(
       decoration: BoxDecoration(
         color: theme.cardColor,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: theme.dividerColor.withAlpha(25)),
         boxShadow: [
-          BoxShadow(color: Colors.black.withAlpha(5), blurRadius: 10, offset: const Offset(0, 4)),
+          BoxShadow(
+              color: Colors.black.withAlpha(5),
+              blurRadius: 10,
+              offset: const Offset(0, 4)),
         ],
       ),
       child: Column(
@@ -136,15 +156,20 @@ class Step2Family extends ConsumerWidget {
               children: [
                 CircleAvatar(
                   backgroundColor: AppTheme.primaryColor.withAlpha(25),
-                  child: Text(g.name.isNotEmpty ? g.name[0] : '?', style: TextStyle(color: AppTheme.primaryColor)),
+                  child: Text(g.name.isNotEmpty ? g.name[0] : '?',
+                      style: const TextStyle(color: AppTheme.primaryColor)),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(g.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                      Text('${g.relation} ${g.isPrimary ? '• Primary Guardian' : ''}', style: theme.textTheme.bodySmall),
+                      Text(g.name,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.bold, fontSize: 16)),
+                      Text(
+                          '${g.relation} ${g.isPrimary ? '• Primary Guardian' : ''}',
+                          style: theme.textTheme.bodySmall),
                     ],
                   ),
                 ),
@@ -158,7 +183,8 @@ class Step2Family extends ConsumerWidget {
               children: [
                 Row(
                   children: [
-                    Icon(Icons.phone, size: 16, color: theme.textTheme.bodySmall?.color),
+                    Icon(Icons.phone,
+                        size: 16, color: theme.textTheme.bodySmall?.color),
                     const SizedBox(width: 8),
                     Text(g.phone, style: theme.textTheme.bodyMedium),
                   ],
@@ -166,18 +192,27 @@ class Step2Family extends ConsumerWidget {
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    Icon(Icons.email, size: 16, color: theme.textTheme.bodySmall?.color),
+                    Icon(Icons.email,
+                        size: 16, color: theme.textTheme.bodySmall?.color),
                     const SizedBox(width: 8),
-                    Expanded(child: Text(g.email.isEmpty ? 'No email provided' : g.email, style: theme.textTheme.bodyMedium, overflow: TextOverflow.ellipsis)),
+                    Expanded(
+                        child: Text(
+                            g.email.isEmpty ? 'No email provided' : g.email,
+                            style: theme.textTheme.bodyMedium,
+                            overflow: TextOverflow.ellipsis)),
                   ],
                 ),
                 if (g.isEmergencyContact) ...[
                   const SizedBox(height: 8),
-                  Row(
+                  const Row(
                     children: [
-                      const Icon(Icons.warning, size: 16, color: Colors.redAccent),
-                      const SizedBox(width: 8),
-                      const Text('Emergency Contact', style: TextStyle(color: Colors.redAccent, fontWeight: FontWeight.w500, fontSize: 12)),
+                      Icon(Icons.warning, size: 16, color: Colors.redAccent),
+                      SizedBox(width: 8),
+                      Text('Emergency Contact',
+                          style: TextStyle(
+                              color: Colors.redAccent,
+                              fontWeight: FontWeight.w500,
+                              fontSize: 12)),
                     ],
                   ),
                 ]
@@ -198,10 +233,12 @@ class Step2Family extends ConsumerWidget {
                 TextButton(
                   onPressed: () {
                     final current = notifier.state.draft.student.guardians;
-                    final updated = List<Guardian>.from(current)..removeAt(index);
+                    final updated = List<Guardian>.from(current)
+                      ..removeAt(index);
                     notifier.updateStudentField(guardians: updated);
                   },
-                  child: const Text('Remove', style: TextStyle(color: Colors.red)),
+                  child:
+                      const Text('Remove', style: TextStyle(color: Colors.red)),
                 ),
               ],
             ),
@@ -211,10 +248,12 @@ class Step2Family extends ConsumerWidget {
     );
   }
 
-  void _showAddGuardianModal(BuildContext context, AddStudentNotifier notifier, List<Guardian> currentGuardians) {
+  void _showAddGuardianModal(BuildContext context, AddStudentNotifier notifier,
+      List<Guardian> currentGuardians) {
     showDialog(
       context: context,
-      builder: (context) => _AddGuardianDialog(notifier: notifier, currentGuardians: currentGuardians),
+      builder: (context) => _AddGuardianDialog(
+          notifier: notifier, currentGuardians: currentGuardians),
     );
   }
 }
@@ -222,7 +261,8 @@ class Step2Family extends ConsumerWidget {
 class _AddGuardianDialog extends StatefulWidget {
   final AddStudentNotifier notifier;
   final List<Guardian> currentGuardians;
-  const _AddGuardianDialog({required this.notifier, required this.currentGuardians});
+  const _AddGuardianDialog(
+      {required this.notifier, required this.currentGuardians});
 
   @override
   State<_AddGuardianDialog> createState() => _AddGuardianDialogState();
@@ -240,7 +280,7 @@ class _AddGuardianDialogState extends State<_AddGuardianDialog> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    
+
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
@@ -252,24 +292,30 @@ class _AddGuardianDialogState extends State<_AddGuardianDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Add Guardian', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+              Text('Add Guardian',
+                  style: theme.textTheme.headlineSmall
+                      ?.copyWith(fontWeight: FontWeight.bold)),
               const SizedBox(height: 24),
               TextFormField(
                 decoration: InputDecoration(
                   labelText: 'Full Name',
                   filled: true,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none),
                 ),
                 validator: (v) => v == null || v.isEmpty ? 'Required' : null,
                 onSaved: (v) => name = v!,
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
-                value: relation,
+                initialValue: relation,
                 decoration: InputDecoration(
                   labelText: 'Relationship',
                   filled: true,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none),
                 ),
                 items: const [
                   DropdownMenuItem(value: 'Mother', child: Text('Mother')),
@@ -287,9 +333,12 @@ class _AddGuardianDialogState extends State<_AddGuardianDialog> {
                       decoration: InputDecoration(
                         labelText: 'Phone',
                         filled: true,
-                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                        border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide.none),
                       ),
-                      validator: (v) => v == null || v.isEmpty ? 'Required' : null,
+                      validator: (v) =>
+                          v == null || v.isEmpty ? 'Required' : null,
                       onSaved: (v) => phone = v!,
                     ),
                   ),
@@ -299,7 +348,9 @@ class _AddGuardianDialogState extends State<_AddGuardianDialog> {
                       decoration: InputDecoration(
                         labelText: 'Email',
                         filled: true,
-                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                        border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide.none),
                       ),
                       onSaved: (v) => email = v ?? '',
                     ),
@@ -307,7 +358,9 @@ class _AddGuardianDialogState extends State<_AddGuardianDialog> {
                 ],
               ),
               const SizedBox(height: 24),
-              Text('Permissions & Access', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+              Text('Permissions & Access',
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
               SwitchListTile(
                 title: const Text('Primary Guardian'),
@@ -345,7 +398,8 @@ class _AddGuardianDialogState extends State<_AddGuardianDialog> {
                           isEmergencyContact: isEmergencyContact,
                         );
                         final current = widget.currentGuardians;
-                        widget.notifier.updateStudentField(guardians: [...current, g]);
+                        widget.notifier
+                            .updateStudentField(guardians: [...current, g]);
                         Navigator.of(context).pop();
                       }
                     },

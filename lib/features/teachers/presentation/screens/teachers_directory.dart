@@ -78,8 +78,8 @@ class _TeachersDirectoryScreenState
                       const EdgeInsets.only(left: 24, right: 24, bottom: 24),
                   sliver: SliverList(
                     delegate: SliverChildBuilderDelegate(
-                      (context, index) => _buildTeacherCard(
-                          teachers[index], theme, context),
+                      (context, index) =>
+                          _buildTeacherCard(teachers[index], theme, context),
                       childCount: teachers.length,
                     ),
                   ),
@@ -130,9 +130,10 @@ class _TeachersDirectoryScreenState
                 style: theme.textTheme.headlineMedium
                     ?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 4),
-            Text('Manage and view the teaching team at Maya International School.',
-                style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.textTheme.bodySmall?.color)),
+            Text(
+                'Manage and view the teaching team at Maya International School.',
+                style: theme.textTheme.bodyMedium
+                    ?.copyWith(color: theme.textTheme.bodySmall?.color)),
           ],
         ),
         if (!isMobile)
@@ -178,19 +179,19 @@ class _TeachersDirectoryScreenState
   Widget _buildSummaryCards(WidgetRef ref, ThemeData theme, bool isMobile) {
     return ref.watch(teachersProvider).when(
           data: (teachers) {
-            final departments = teachers.map((t) => t.department).toSet().length;
-            final subjects = teachers
-                .expand((t) => t.subjectsTaught)
-                .toSet()
-                .length;
-            final classes = teachers
-                .fold(0, (sum, t) => sum + t.assignedClassesCount);
+            final departments =
+                teachers.map((t) => t.department).toSet().length;
+            final subjects =
+                teachers.expand((t) => t.subjectsTaught).toSet().length;
+            final classes =
+                teachers.fold(0, (sum, t) => sum + t.assignedClassesCount);
 
             return Wrap(
               spacing: 16,
               runSpacing: 16,
               children: [
-                _summaryCard('Total Teachers', '${teachers.length}', theme, isMobile),
+                _summaryCard(
+                    'Total Teachers', '${teachers.length}', theme, isMobile),
                 _summaryCard('Departments', '$departments', theme, isMobile),
                 _summaryCard('Subjects', '$subjects', theme, isMobile),
                 _summaryCard('Classes', '$classes', theme, isMobile),
@@ -202,7 +203,8 @@ class _TeachersDirectoryScreenState
         );
   }
 
-  Widget _summaryCard(String title, String value, ThemeData theme, bool isMobile) {
+  Widget _summaryCard(
+      String title, String value, ThemeData theme, bool isMobile) {
     final width = isMobile ? 160.0 : 200.0;
     return Container(
       width: width,
@@ -314,8 +316,8 @@ class _TeachersDirectoryScreenState
           () => notifier.setDepartment(null), theme));
     }
     if (filterState.subject != null) {
-      chips.add(_filterChip(
-          'Subject: ${filterState.subject}', () => notifier.setSubject(null), theme));
+      chips.add(_filterChip('Subject: ${filterState.subject}',
+          () => notifier.setSubject(null), theme));
     }
     if (filterState.gradeLevel != null) {
       chips.add(_filterChip('Grade: ${filterState.gradeLevel}',
@@ -344,7 +346,7 @@ class _TeachersDirectoryScreenState
         onDeleted: onDeleted,
         backgroundColor: AppTheme.primaryColor.withAlpha(15),
         deleteIconColor: AppTheme.primaryColor,
-        labelStyle: TextStyle(color: AppTheme.primaryColor),
+        labelStyle: const TextStyle(color: AppTheme.primaryColor),
         side: BorderSide.none,
       ),
     );
@@ -357,20 +359,20 @@ class _TeachersDirectoryScreenState
       ThemeData theme,
       bool isTablet) {
     return Center(
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: 1400),
-        decoration: BoxDecoration(
-          color: theme.cardColor,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: theme.dividerColor.withAlpha(25)),
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minWidth: 1200),
-              child: DataTable(
+        child: Container(
+      constraints: const BoxConstraints(maxWidth: 1400),
+      decoration: BoxDecoration(
+        color: theme.cardColor,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: theme.dividerColor.withAlpha(25)),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 1200),
+            child: DataTable(
               headingRowColor:
                   WidgetStateProperty.all(theme.scaffoldBackgroundColor),
               dataRowMinHeight: 70,
@@ -416,9 +418,10 @@ class _TeachersDirectoryScreenState
                           children: [
                             CircleAvatar(
                               radius: 20,
-                              backgroundColor: AppTheme.primaryColor.withAlpha(25),
+                              backgroundColor:
+                                  AppTheme.primaryColor.withAlpha(25),
                               child: Text(teacher.initials,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                       color: AppTheme.primaryColor,
                                       fontWeight: FontWeight.bold,
                                       fontSize: 14)),
@@ -463,8 +466,8 @@ class _TeachersDirectoryScreenState
                               : 'None'),
                           if (teacher.subjectsTaught.length > 1)
                             Text('+${teacher.subjectsTaught.length - 1} more',
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                    color: AppTheme.primaryColor)),
+                                style: theme.textTheme.bodySmall
+                                    ?.copyWith(color: AppTheme.primaryColor)),
                         ],
                       ),
                     ),
@@ -506,7 +509,8 @@ class _TeachersDirectoryScreenState
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           TextButton(
-                            onPressed: () => context.go('/teachers/${teacher.id}'),
+                            onPressed: () =>
+                                context.go('/teachers/${teacher.id}'),
                             child: const Text('View'),
                           ),
                           IconButton(
@@ -542,7 +546,8 @@ class _TeachersDirectoryScreenState
     }
   }
 
-  Widget _buildTeacherCard(Teacher teacher, ThemeData theme, BuildContext context) {
+  Widget _buildTeacherCard(
+      Teacher teacher, ThemeData theme, BuildContext context) {
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
       elevation: 0,
@@ -561,7 +566,7 @@ class _TeachersDirectoryScreenState
                   radius: 24,
                   backgroundColor: AppTheme.primaryColor.withAlpha(25),
                   child: Text(teacher.initials,
-                      style: TextStyle(
+                      style: const TextStyle(
                           color: AppTheme.primaryColor,
                           fontWeight: FontWeight.bold,
                           fontSize: 18)),
@@ -632,9 +637,11 @@ class _TeachersDirectoryScreenState
                 Row(
                   children: [
                     IconButton(
-                        icon: const Icon(Icons.email_outlined), onPressed: () {}),
+                        icon: const Icon(Icons.email_outlined),
+                        onPressed: () {}),
                     IconButton(
-                        icon: const Icon(Icons.phone_outlined), onPressed: () {}),
+                        icon: const Icon(Icons.phone_outlined),
+                        onPressed: () {}),
                   ],
                 ),
                 TextButton(
@@ -693,7 +700,7 @@ class _TeachersDirectoryScreenState
   }
 
   Widget _buildLoadingState(ThemeData theme, bool isMobile) {
-    return Center(
+    return const Center(
       child: CircularProgressIndicator(color: AppTheme.primaryColor),
     );
   }
@@ -731,7 +738,7 @@ class _TeachersDirectoryScreenState
             mainAxisSize: MainAxisSize.min,
             children: [
               DropdownButtonFormField<String>(
-                value: filterState.department,
+                initialValue: filterState.department,
                 decoration: const InputDecoration(labelText: 'Department'),
                 items: ['Mathematics', 'Science', 'English', 'History']
                     .map((d) => DropdownMenuItem(value: d, child: Text(d)))

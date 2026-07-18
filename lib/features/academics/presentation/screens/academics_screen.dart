@@ -17,7 +17,8 @@ class AcademicsScreen extends ConsumerStatefulWidget {
   ConsumerState<AcademicsScreen> createState() => _AcademicsScreenState();
 }
 
-class _AcademicsScreenState extends ConsumerState<AcademicsScreen> with SingleTickerProviderStateMixin {
+class _AcademicsScreenState extends ConsumerState<AcademicsScreen>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
   @override
@@ -84,13 +85,13 @@ class _AcademicsScreenState extends ConsumerState<AcademicsScreen> with SingleTi
               Expanded(
                 child: TabBarView(
                   controller: _tabController,
-                  children: [
-                    const AcademicsOverviewTab(),
-                    const AcademicsCurriculumTab(),
-                    const AcademicsSubjectsTab(),
-                    const AcademicsAssessmentsTab(),
-                    const AcademicsGradingTab(),
-                    const AcademicsPerformanceTab(),
+                  children: const [
+                    AcademicsOverviewTab(),
+                    AcademicsCurriculumTab(),
+                    AcademicsSubjectsTab(),
+                    AcademicsAssessmentsTab(),
+                    AcademicsGradingTab(),
+                    AcademicsPerformanceTab(),
                   ],
                 ),
               ),
@@ -108,7 +109,9 @@ class _AcademicsScreenState extends ConsumerState<AcademicsScreen> with SingleTi
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Academics', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+            Text('Academics',
+                style: theme.textTheme.headlineMedium
+                    ?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 4),
             Text(
               'Manage academic structure and performance',
@@ -154,20 +157,34 @@ class _AcademicsScreenState extends ConsumerState<AcademicsScreen> with SingleTi
             children: [
               const Icon(Icons.calendar_today, size: 16, color: Colors.grey),
               const SizedBox(width: 8),
-              const Text('Academic Year', style: TextStyle(color: Colors.grey, fontSize: 12)),
+              const Text('Academic Year',
+                  style: TextStyle(color: Colors.grey, fontSize: 12)),
               const SizedBox(width: 12),
               yearsAsync.when(
                 data: (years) => DropdownButtonHideUnderline(
                   child: DropdownButton<String>(
                     value: selectedYear,
                     hint: const Text('Select Year'),
-                    items: years.map((y) => DropdownMenuItem(value: y.id, child: Text(y.name, style: const TextStyle(fontWeight: FontWeight.bold)))).toList(),
+                    items: years
+                        .map((y) => DropdownMenuItem(
+                            value: y.id,
+                            child: Text(y.name,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold))))
+                        .toList(),
                     onChanged: (val) {
                       ref.read(selectedYearIdProvider.notifier).state = val;
                     },
                   ),
                 ),
-                loading: () => const SizedBox(width: 100, height: 48, child: Center(child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)))),
+                loading: () => const SizedBox(
+                    width: 100,
+                    height: 48,
+                    child: Center(
+                        child: SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2)))),
                 error: (_, __) => const Text('Error loading years'),
               ),
             ],
@@ -184,22 +201,37 @@ class _AcademicsScreenState extends ConsumerState<AcademicsScreen> with SingleTi
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.view_timeline_outlined, size: 16, color: Colors.grey),
+              const Icon(Icons.view_timeline_outlined,
+                  size: 16, color: Colors.grey),
               const SizedBox(width: 8),
-              const Text('Term', style: TextStyle(color: Colors.grey, fontSize: 12)),
+              const Text('Term',
+                  style: TextStyle(color: Colors.grey, fontSize: 12)),
               const SizedBox(width: 12),
               termsAsync.when(
                 data: (terms) => DropdownButtonHideUnderline(
                   child: DropdownButton<String>(
                     value: selectedTerm,
                     hint: const Text('Select Term'),
-                    items: terms.map((t) => DropdownMenuItem(value: t.id, child: Text(t.name, style: const TextStyle(fontWeight: FontWeight.bold)))).toList(),
+                    items: terms
+                        .map((t) => DropdownMenuItem(
+                            value: t.id,
+                            child: Text(t.name,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold))))
+                        .toList(),
                     onChanged: (val) {
                       ref.read(selectedTermIdProvider.notifier).state = val;
                     },
                   ),
                 ),
-                loading: () => const SizedBox(width: 100, height: 48, child: Center(child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)))),
+                loading: () => const SizedBox(
+                    width: 100,
+                    height: 48,
+                    child: Center(
+                        child: SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2)))),
                 error: (_, __) => const Text('Error loading terms'),
               ),
             ],
@@ -215,27 +247,45 @@ class _AcademicsScreenState extends ConsumerState<AcademicsScreen> with SingleTi
     return summaryAsync.when(
       data: (summary) {
         final cards = [
-          _buildSummaryMetric('Classes', summary.classesCount.toString(), theme),
-          _buildSummaryMetric('Grade Levels', summary.gradesCount.toString(), theme),
-          _buildSummaryMetric('Subjects', summary.subjectsCount.toString(), theme),
-          _buildSummaryMetric('Academic Terms', summary.termsCount.toString(), theme),
+          _buildSummaryMetric(
+              'Classes', summary.classesCount.toString(), theme),
+          _buildSummaryMetric(
+              'Grade Levels', summary.gradesCount.toString(), theme),
+          _buildSummaryMetric(
+              'Subjects', summary.subjectsCount.toString(), theme),
+          _buildSummaryMetric(
+              'Academic Terms', summary.termsCount.toString(), theme),
         ];
 
         if (isMobile) {
           return Column(
             children: [
-              Row(children: [Expanded(child: cards[0]), const SizedBox(width: 16), Expanded(child: cards[1])]),
+              Row(children: [
+                Expanded(child: cards[0]),
+                const SizedBox(width: 16),
+                Expanded(child: cards[1])
+              ]),
               const SizedBox(height: 16),
-              Row(children: [Expanded(child: cards[2]), const SizedBox(width: 16), Expanded(child: cards[3])]),
+              Row(children: [
+                Expanded(child: cards[2]),
+                const SizedBox(width: 16),
+                Expanded(child: cards[3])
+              ]),
             ],
           );
         }
 
         return Row(
-          children: cards.map((c) => Expanded(child: Padding(padding: const EdgeInsets.only(right: 16), child: c))).toList(),
+          children: cards
+              .map((c) => Expanded(
+                  child: Padding(
+                      padding: const EdgeInsets.only(right: 16), child: c)))
+              .toList(),
         );
       },
-      loading: () => const Center(child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator())),
+      loading: () => const Center(
+          child: Padding(
+              padding: EdgeInsets.all(24), child: CircularProgressIndicator())),
       error: (e, _) => Center(child: Text('Error: $e')),
     );
   }
@@ -251,9 +301,12 @@ class _AcademicsScreenState extends ConsumerState<AcademicsScreen> with SingleTi
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(value, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+          Text(value,
+              style: theme.textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 4),
-          Text(title, style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+          Text(title,
+              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
         ],
       ),
     );

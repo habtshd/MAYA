@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/core/theme/app_theme.dart';
 import '../providers/notification_provider.dart';
 
 class NotificationBell extends ConsumerWidget {
@@ -37,7 +36,10 @@ class NotificationBell extends ConsumerWidget {
                 ),
                 child: Text(
                   unread > 99 ? '99+' : unread.toString(),
-                  style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 9,
+                      fontWeight: FontWeight.bold),
                 ),
               ),
             ),
@@ -62,18 +64,45 @@ class _NotificationListModal extends ConsumerWidget {
   // Helper to categorize notification visual styling
   ({IconData icon, Color color}) _getStyle(String title, String body) {
     final text = '${title.toLowerCase()} ${body.toLowerCase()}';
-    if (text.contains('payment') || text.contains('tuition') || text.contains('fee') || text.contains('\$')) {
-      return (icon: Icons.payments_outlined, color: const Color(0xFFDB8750)); // Maya Orange #DB8750
-    } else if (text.contains('attendance') || text.contains('absent') || text.contains('flagged')) {
+    if (text.contains('payment') ||
+        text.contains('tuition') ||
+        text.contains('fee') ||
+        text.contains('\$')) {
+      return (
+        icon: Icons.payments_outlined,
+        color: const Color(0xFFDB8750)
+      ); // Maya Orange #DB8750
+    } else if (text.contains('attendance') ||
+        text.contains('absent') ||
+        text.contains('flagged')) {
       return (icon: Icons.check_circle_outline_rounded, color: Colors.green);
-    } else if (text.contains('grade') || text.contains('result') || text.contains('academic') || text.contains('science')) {
-      return (icon: Icons.workspace_premium_outlined, color: const Color(0xFF3B82F6)); // Modern Blue
-    } else if (text.contains('support') || text.contains('iep') || text.contains('counsellor')) {
-      return (icon: Icons.support_agent_outlined, color: const Color(0xFF10B981)); // Teal Green
-    } else if (text.contains('announcement') || text.contains('event') || text.contains('concert')) {
-      return (icon: Icons.campaign_outlined, color: const Color(0xFF803B83)); // Maya Purple
+    } else if (text.contains('grade') ||
+        text.contains('result') ||
+        text.contains('academic') ||
+        text.contains('science')) {
+      return (
+        icon: Icons.workspace_premium_outlined,
+        color: const Color(0xFF3B82F6)
+      ); // Modern Blue
+    } else if (text.contains('support') ||
+        text.contains('iep') ||
+        text.contains('counsellor')) {
+      return (
+        icon: Icons.support_agent_outlined,
+        color: const Color(0xFF10B981)
+      ); // Teal Green
+    } else if (text.contains('announcement') ||
+        text.contains('event') ||
+        text.contains('concert')) {
+      return (
+        icon: Icons.campaign_outlined,
+        color: const Color(0xFF803B83)
+      ); // Maya Purple
     }
-    return (icon: Icons.notifications_active_outlined, color: const Color(0xFFDB8750));
+    return (
+      icon: Icons.notifications_active_outlined,
+      color: const Color(0xFFDB8750)
+    );
   }
 
   @override
@@ -125,10 +154,12 @@ class _NotificationListModal extends ConsumerWidget {
                         Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFDB8750).withValues(alpha: 0.15),
+                            color:
+                                const Color(0xFFDB8750).withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: const Icon(Icons.notifications_active_outlined, color: Color(0xFFDB8750), size: 20),
+                          child: const Icon(Icons.notifications_active_outlined,
+                              color: Color(0xFFDB8750), size: 20),
                         ),
                         const SizedBox(width: 12),
                         Column(
@@ -146,17 +177,24 @@ class _NotificationListModal extends ConsumerWidget {
                             Row(
                               children: [
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 8, vertical: 2),
                                   decoration: BoxDecoration(
                                     color: state.unreadCount > 0
-                                        ? const Color(0xFFDB8750).withValues(alpha: 0.15)
-                                        : theme.dividerColor.withValues(alpha: 0.1),
+                                        ? const Color(0xFFDB8750)
+                                            .withValues(alpha: 0.15)
+                                        : theme.dividerColor
+                                            .withValues(alpha: 0.1),
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Text(
-                                    state.unreadCount > 0 ? '${state.unreadCount} unread' : 'All caught up',
+                                    state.unreadCount > 0
+                                        ? '${state.unreadCount} unread'
+                                        : 'All caught up',
                                     style: TextStyle(
-                                      color: state.unreadCount > 0 ? const Color(0xFFDB8750) : theme.textTheme.bodySmall?.color,
+                                      color: state.unreadCount > 0
+                                          ? const Color(0xFFDB8750)
+                                          : theme.textTheme.bodySmall?.color,
                                       fontSize: 11,
                                       fontWeight: FontWeight.w600,
                                     ),
@@ -171,23 +209,41 @@ class _NotificationListModal extends ConsumerWidget {
                     Row(
                       children: [
                         TextButton.icon(
-                          onPressed: () => ref.read(notificationProvider.notifier).simulatePushNotification(),
-                          icon: const Icon(Icons.send_outlined, size: 14, color: Color(0xFFDB8750)),
-                          label: const Text('Test Push', style: TextStyle(color: Color(0xFFDB8750), fontSize: 12, fontWeight: FontWeight.w600)),
+                          onPressed: () => ref
+                              .read(notificationProvider.notifier)
+                              .simulatePushNotification(),
+                          icon: const Icon(Icons.send_outlined,
+                              size: 14, color: Color(0xFFDB8750)),
+                          label: const Text('Test Push',
+                              style: TextStyle(
+                                  color: Color(0xFFDB8750),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600)),
                           style: TextButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 6),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8)),
                           ),
                         ),
                         if (state.unreadCount > 0) ...[
                           const SizedBox(width: 4),
                           TextButton.icon(
-                            onPressed: () => ref.read(notificationProvider.notifier).markAllAsRead(),
-                            icon: const Icon(Icons.done_all_rounded, size: 14, color: Colors.grey),
-                            label: const Text('Mark all read', style: TextStyle(color: Colors.grey, fontSize: 12, fontWeight: FontWeight.w600)),
+                            onPressed: () => ref
+                                .read(notificationProvider.notifier)
+                                .markAllAsRead(),
+                            icon: const Icon(Icons.done_all_rounded,
+                                size: 14, color: Colors.grey),
+                            label: const Text('Mark all read',
+                                style: TextStyle(
+                                    color: Colors.grey,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600)),
                             style: TextButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 6),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8)),
                             ),
                           ),
                         ],
@@ -196,7 +252,8 @@ class _NotificationListModal extends ConsumerWidget {
                   ],
                 ),
               ),
-              Divider(height: 1, color: theme.dividerColor.withValues(alpha: 0.12)),
+              Divider(
+                  height: 1, color: theme.dividerColor.withValues(alpha: 0.12)),
 
               // Notification Cards List
               Expanded(
@@ -207,17 +264,25 @@ class _NotificationListModal extends ConsumerWidget {
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(Icons.notifications_off_outlined, size: 48, color: theme.dividerColor.withValues(alpha: 0.4)),
+                                Icon(Icons.notifications_off_outlined,
+                                    size: 48,
+                                    color: theme.dividerColor
+                                        .withValues(alpha: 0.4)),
                                 const SizedBox(height: 12),
-                                Text('No notifications right now', style: TextStyle(color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.6))),
+                                Text('No notifications right now',
+                                    style: TextStyle(
+                                        color: theme.textTheme.bodyMedium?.color
+                                            ?.withValues(alpha: 0.6))),
                               ],
                             ),
                           )
                         : ListView.separated(
                             controller: scrollController,
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 14),
                             itemCount: state.notifications.length,
-                            separatorBuilder: (context, index) => const SizedBox(height: 10),
+                            separatorBuilder: (context, index) =>
+                                const SizedBox(height: 10),
                             itemBuilder: (context, index) {
                               final n = state.notifications[index];
                               final style = _getStyle(n.title, n.body);
@@ -233,7 +298,8 @@ class _NotificationListModal extends ConsumerWidget {
                                   border: Border.all(
                                     color: n.unread
                                         ? style.color.withValues(alpha: 0.35)
-                                        : theme.dividerColor.withValues(alpha: 0.12),
+                                        : theme.dividerColor
+                                            .withValues(alpha: 0.12),
                                     width: n.unread ? 1.2 : 1.0,
                                   ),
                                 ),
@@ -245,28 +311,35 @@ class _NotificationListModal extends ConsumerWidget {
                                       width: 40,
                                       height: 40,
                                       decoration: BoxDecoration(
-                                        color: style.color.withValues(alpha: 0.15),
+                                        color:
+                                            style.color.withValues(alpha: 0.15),
                                         borderRadius: BorderRadius.circular(10),
                                       ),
-                                      child: Icon(style.icon, color: style.color, size: 20),
+                                      child: Icon(style.icon,
+                                          color: style.color, size: 20),
                                     ),
                                     const SizedBox(width: 14),
 
                                     // Content Section
                                     Expanded(
                                       child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Row(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
                                             children: [
                                               Expanded(
                                                 child: Text(
                                                   n.title,
                                                   style: TextStyle(
-                                                    fontWeight: n.unread ? FontWeight.bold : FontWeight.w600,
+                                                    fontWeight: n.unread
+                                                        ? FontWeight.bold
+                                                        : FontWeight.w600,
                                                     fontSize: 14,
-                                                    color: theme.textTheme.titleMedium?.color,
+                                                    color: theme.textTheme
+                                                        .titleMedium?.color,
                                                   ),
                                                 ),
                                               ),
@@ -288,8 +361,15 @@ class _NotificationListModal extends ConsumerWidget {
                                                     n.time,
                                                     style: TextStyle(
                                                       fontSize: 11,
-                                                      color: n.unread ? style.color : theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6),
-                                                      fontWeight: n.unread ? FontWeight.w600 : FontWeight.normal,
+                                                      color: n.unread
+                                                          ? style.color
+                                                          : theme.textTheme
+                                                              .bodySmall?.color
+                                                              ?.withValues(
+                                                                  alpha: 0.6),
+                                                      fontWeight: n.unread
+                                                          ? FontWeight.w600
+                                                          : FontWeight.normal,
                                                     ),
                                                   ),
                                                 ],
@@ -301,7 +381,12 @@ class _NotificationListModal extends ConsumerWidget {
                                             n.body,
                                             style: TextStyle(
                                               fontSize: 12.5,
-                                              color: theme.textTheme.bodyMedium?.color?.withValues(alpha: n.unread ? 0.9 : 0.65),
+                                              color: theme
+                                                  .textTheme.bodyMedium?.color
+                                                  ?.withValues(
+                                                      alpha: n.unread
+                                                          ? 0.9
+                                                          : 0.65),
                                               height: 1.3,
                                             ),
                                           ),

@@ -15,8 +15,6 @@ class AddSubjectWizard extends ConsumerStatefulWidget {
 }
 
 class _AddSubjectWizardState extends ConsumerState<AddSubjectWizard> {
-  
-
   @override
   void initState() {
     super.initState();
@@ -39,7 +37,7 @@ class _AddSubjectWizardState extends ConsumerState<AddSubjectWizard> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text('Add Subject'),
+        title: const Text('Add Subject'),
         leading: IconButton(
           icon: const Icon(Icons.close),
           onPressed: () => context.pop(),
@@ -74,7 +72,9 @@ class _AddSubjectWizardState extends ConsumerState<AddSubjectWizard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Subject Details', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+        Text('Subject Details',
+            style: theme.textTheme.headlineSmall
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 24),
         // Simplified single step for Subject
         _formFields(theme),
@@ -82,12 +82,14 @@ class _AddSubjectWizardState extends ConsumerState<AddSubjectWizard> {
     );
   }
 
-  Widget _buildBottomActions(ThemeData theme, WizardState state, WizardNotifier notifier) {
+  Widget _buildBottomActions(
+      ThemeData theme, WizardState state, WizardNotifier notifier) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
       decoration: BoxDecoration(
         color: theme.cardColor,
-        border: Border(top: BorderSide(color: theme.dividerColor.withAlpha(20))),
+        border:
+            Border(top: BorderSide(color: theme.dividerColor.withAlpha(20))),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -104,7 +106,11 @@ class _AddSubjectWizardState extends ConsumerState<AddSubjectWizard> {
             ),
             onPressed: state.isSubmitting ? null : () => _submit(notifier),
             child: state.isSubmitting
-                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                        strokeWidth: 2, color: Colors.white))
                 : const Text('Create Subject'),
           ),
         ],
@@ -113,13 +119,19 @@ class _AddSubjectWizardState extends ConsumerState<AddSubjectWizard> {
   }
 
   void _submit(WizardNotifier notifier) async {
-    
-    
     notifier.setSubmitting(true);
     try {
       final repo = ref.read(academicsRepositoryProvider);
-      await repo.addSubject(AcademicSubject(id: "SUB-NEW", code: "S", name: "New Subject", department: "", gradeLevels: [], teacherCount: 0, classCount: 0, assessmentType: "Mixed"));
-      
+      await repo.addSubject(AcademicSubject(
+          id: "SUB-NEW",
+          code: "S",
+          name: "New Subject",
+          department: "",
+          gradeLevels: [],
+          teacherCount: 0,
+          classCount: 0,
+          assessmentType: "Mixed"));
+
       // Invalidate providers to refresh data
       ref.invalidate(academicYearsProvider);
       ref.invalidate(academicTermsProvider);
@@ -129,14 +141,18 @@ class _AddSubjectWizardState extends ConsumerState<AddSubjectWizard> {
       ref.invalidate(gradingScalesProvider);
       ref.invalidate(gradeLevelsProvider);
       ref.invalidate(academicSummaryProvider);
-      
+
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Subject created successfully.'), backgroundColor: Colors.green));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Subject created successfully.'),
+            backgroundColor: Colors.green));
         context.pop(); // return to selection
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Failed to create Subject. Your data is preserved.'), backgroundColor: Colors.red));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Failed to create Subject. Your data is preserved.'),
+            backgroundColor: Colors.red));
       }
     } finally {
       notifier.setSubmitting(false);
@@ -149,7 +165,8 @@ class _AddSubjectWizardState extends ConsumerState<AddSubjectWizard> {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            const Text('Please fill out the form fields for Subject.', style: TextStyle(color: Colors.grey)),
+            const Text('Please fill out the form fields for Subject.',
+                style: TextStyle(color: Colors.grey)),
             const SizedBox(height: 24),
             // Example generic text field to fulfill basic UI
             TextField(

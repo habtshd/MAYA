@@ -7,7 +7,8 @@ class AnnouncementsRepository {
     Announcement(
       id: 'A-001',
       title: 'School Closure due to Severe Weather',
-      content: 'Please be advised that the school will be closed tomorrow due to the expected snowstorm. All classes and extracurricular activities are canceled.',
+      content:
+          'Please be advised that the school will be closed tomorrow due to the expected snowstorm. All classes and extracurricular activities are canceled.',
       author: 'Admin User',
       authorRole: 'Super Admin',
       audience: 'Everyone',
@@ -21,7 +22,8 @@ class AnnouncementsRepository {
     Announcement(
       id: 'A-002',
       title: 'New Syllabus Uploaded for Grade 10',
-      content: 'The new syllabus for the upcoming semester has been uploaded. Teachers, please review the document in the shared drive.',
+      content:
+          'The new syllabus for the upcoming semester has been uploaded. Teachers, please review the document in the shared drive.',
       author: 'Curriculum Head',
       authorRole: 'Admin',
       audience: 'Teachers',
@@ -35,7 +37,8 @@ class AnnouncementsRepository {
     Announcement(
       id: 'A-003',
       title: 'Annual Science Fair Registration',
-      content: 'Registration for the Annual Science Fair is now open! Please encourage your students to sign up before the deadline next Friday.',
+      content:
+          'Registration for the Annual Science Fair is now open! Please encourage your students to sign up before the deadline next Friday.',
       author: 'Science Dept',
       authorRole: 'Teacher',
       audience: 'Students',
@@ -46,7 +49,7 @@ class AnnouncementsRepository {
       readCount: 0,
       engagementCount: 0,
     ),
-    Announcement(
+    const Announcement(
       id: 'A-004',
       title: 'Draft: End of Year Party',
       content: 'Details for the end of year party...',
@@ -65,11 +68,14 @@ class AnnouncementsRepository {
 
   Future<AnnouncementAnalytics> getAnalytics() async {
     await Future.delayed(const Duration(milliseconds: 300));
-    
-    int published = _mockAnnouncements.where((a) => a.status == 'Published').length;
-    int scheduled = _mockAnnouncements.where((a) => a.status == 'Scheduled').length;
+
+    int published =
+        _mockAnnouncements.where((a) => a.status == 'Published').length;
+    int scheduled =
+        _mockAnnouncements.where((a) => a.status == 'Scheduled').length;
     int drafts = _mockAnnouncements.where((a) => a.status == 'Draft').length;
-    int archived = _mockAnnouncements.where((a) => a.status == 'Archived').length;
+    int archived =
+        _mockAnnouncements.where((a) => a.status == 'Archived').length;
 
     return AnnouncementAnalytics(
       totalAnnouncements: _mockAnnouncements.length,
@@ -97,7 +103,8 @@ class AnnouncementsRepository {
     await Future.delayed(const Duration(milliseconds: 500));
     final index = _mockAnnouncements.indexWhere((a) => a.id == id);
     if (index != -1) {
-      _mockAnnouncements[index] = _mockAnnouncements[index].copyWith(status: status);
+      _mockAnnouncements[index] =
+          _mockAnnouncements[index].copyWith(status: status);
     }
   }
 
@@ -107,6 +114,7 @@ class AnnouncementsRepository {
   }
 }
 
-final announcementsRepositoryProvider = Provider<AnnouncementsRepository>((ref) {
+final announcementsRepositoryProvider =
+    Provider<AnnouncementsRepository>((ref) {
   return AnnouncementsRepository();
 });

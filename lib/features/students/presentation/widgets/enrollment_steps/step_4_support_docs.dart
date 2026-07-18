@@ -16,16 +16,23 @@ class Step4SupportDocs extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Support & Documents', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+        Text('Support & Documents',
+            style: theme.textTheme.headlineMedium
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        Text('Additional requirements and required paperwork.', style: theme.textTheme.titleMedium?.copyWith(color: theme.textTheme.bodyMedium?.color)),
+        Text('Additional requirements and required paperwork.',
+            style: theme.textTheme.titleMedium
+                ?.copyWith(color: theme.textTheme.bodyMedium?.color)),
         const SizedBox(height: 48),
 
-        Text('Student Support', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+        Text('Student Support',
+            style: theme.textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 16),
-        Text('Does this student require additional support?', style: theme.textTheme.bodyLarge),
+        Text('Does this student require additional support?',
+            style: theme.textTheme.bodyLarge),
         const SizedBox(height: 24),
-        
+
         Wrap(
           spacing: 12,
           runSpacing: 12,
@@ -33,30 +40,34 @@ class Step4SupportDocs extends ConsumerWidget {
             _SupportOptionCard(
               label: 'No additional support identified',
               isSelected: !support.hasActivePlan,
-              onTap: () => notifier.updateSupportRecord(support.copyWith(hasActivePlan: false, type: '')),
+              onTap: () => notifier.updateSupportRecord(
+                  support.copyWith(hasActivePlan: false, type: '')),
               theme: theme,
             ),
             _SupportOptionCard(
               label: 'Learning support',
               isSelected: support.hasActivePlan && support.type == 'Learning',
-              onTap: () => notifier.updateSupportRecord(support.copyWith(hasActivePlan: true, type: 'Learning')),
+              onTap: () => notifier.updateSupportRecord(
+                  support.copyWith(hasActivePlan: true, type: 'Learning')),
               theme: theme,
             ),
             _SupportOptionCard(
               label: 'Language support',
               isSelected: support.hasActivePlan && support.type == 'Language',
-              onTap: () => notifier.updateSupportRecord(support.copyWith(hasActivePlan: true, type: 'Language')),
+              onTap: () => notifier.updateSupportRecord(
+                  support.copyWith(hasActivePlan: true, type: 'Language')),
               theme: theme,
             ),
             _SupportOptionCard(
               label: 'Therapy or specialist',
               isSelected: support.hasActivePlan && support.type == 'Therapy',
-              onTap: () => notifier.updateSupportRecord(support.copyWith(hasActivePlan: true, type: 'Therapy')),
+              onTap: () => notifier.updateSupportRecord(
+                  support.copyWith(hasActivePlan: true, type: 'Therapy')),
               theme: theme,
             ),
           ],
         ),
-        
+
         // Progressive disclosure of support details
         if (support.hasActivePlan) ...[
           const SizedBox(height: 24),
@@ -72,9 +83,13 @@ class Step4SupportDocs extends ConsumerWidget {
               children: [
                 Row(
                   children: [
-                    Icon(Icons.assignment_ind, color: AppTheme.primaryColor),
+                    const Icon(Icons.assignment_ind,
+                        color: AppTheme.primaryColor),
                     const SizedBox(width: 8),
-                    Text('${support.type} Support Details', style: TextStyle(fontWeight: FontWeight.bold, color: AppTheme.primaryColor)),
+                    Text('${support.type} Support Details',
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: AppTheme.primaryColor)),
                   ],
                 ),
                 const SizedBox(height: 16),
@@ -84,9 +99,12 @@ class Step4SupportDocs extends ConsumerWidget {
                     labelText: 'Plan Review Date (Optional)',
                     filled: true,
                     fillColor: theme.cardColor,
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                    border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none),
                   ),
-                  onChanged: (v) => notifier.updateSupportRecord(support.copyWith(nextReviewDate: v)),
+                  onChanged: (v) => notifier
+                      .updateSupportRecord(support.copyWith(nextReviewDate: v)),
                 ),
               ],
             ),
@@ -94,7 +112,9 @@ class Step4SupportDocs extends ConsumerWidget {
         ],
 
         const SizedBox(height: 48),
-        Text('Documents', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+        Text('Documents',
+            style: theme.textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 24),
 
         _DocumentUploadCard(
@@ -147,10 +167,14 @@ class _SupportOptionCard extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
         decoration: BoxDecoration(
-          color: isSelected ? AppTheme.primaryColor.withAlpha(20) : theme.cardColor,
+          color: isSelected
+              ? AppTheme.primaryColor.withAlpha(20)
+              : theme.cardColor,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? AppTheme.primaryColor : theme.dividerColor.withAlpha(25),
+            color: isSelected
+                ? AppTheme.primaryColor
+                : theme.dividerColor.withAlpha(25),
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -158,7 +182,9 @@ class _SupportOptionCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              isSelected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+              isSelected
+                  ? Icons.radio_button_checked
+                  : Icons.radio_button_unchecked,
               color: isSelected ? AppTheme.primaryColor : theme.dividerColor,
               size: 20,
             ),
@@ -167,7 +193,9 @@ class _SupportOptionCard extends StatelessWidget {
               label,
               style: TextStyle(
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                color: isSelected ? AppTheme.primaryColor : theme.textTheme.bodyLarge?.color,
+                color: isSelected
+                    ? AppTheme.primaryColor
+                    : theme.textTheme.bodyLarge?.color,
               ),
             ),
           ],
@@ -200,7 +228,9 @@ class _DocumentUploadCard extends StatelessWidget {
         color: theme.cardColor,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: isUploaded ? Colors.green.withAlpha(50) : theme.dividerColor.withAlpha(25),
+          color: isUploaded
+              ? Colors.green.withAlpha(50)
+              : theme.dividerColor.withAlpha(25),
           width: isUploaded ? 2 : 1,
         ),
       ),
@@ -209,17 +239,22 @@ class _DocumentUploadCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: isUploaded ? Colors.green.withAlpha(25) : theme.primaryColor.withAlpha(15),
+              color: isUploaded
+                  ? Colors.green.withAlpha(25)
+                  : theme.primaryColor.withAlpha(15),
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, color: isUploaded ? Colors.green : theme.primaryColor),
+            child: Icon(icon,
+                color: isUploaded ? Colors.green : theme.primaryColor),
           ),
           const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                Text(title,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: 16)),
                 Text(subtitle, style: theme.textTheme.bodySmall),
               ],
             ),
@@ -229,7 +264,9 @@ class _DocumentUploadCard extends StatelessWidget {
               children: [
                 Icon(Icons.check_circle, color: Colors.green, size: 20),
                 SizedBox(width: 8),
-                Text('Uploaded', style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold)),
+                Text('Uploaded',
+                    style: TextStyle(
+                        color: Colors.green, fontWeight: FontWeight.bold)),
               ],
             )
           else
@@ -238,7 +275,8 @@ class _DocumentUploadCard extends StatelessWidget {
               label: const Text('Upload'),
               onPressed: () {},
               style: OutlinedButton.styleFrom(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30)),
               ),
             ),
         ],

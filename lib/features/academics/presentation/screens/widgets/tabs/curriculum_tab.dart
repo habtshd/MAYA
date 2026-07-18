@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../../../core/theme/app_theme.dart';
 import '../../../providers/academics_provider.dart';
 
 class AcademicsCurriculumTab extends ConsumerWidget {
@@ -15,11 +14,14 @@ class AcademicsCurriculumTab extends ConsumerWidget {
       padding: const EdgeInsets.all(24),
       child: curriculaAsync.when(
         data: (curricula) {
-          if (curricula.isEmpty) return const Center(child: Text('No curriculum data available.'));
+          if (curricula.isEmpty)
+            return const Center(child: Text('No curriculum data available.'));
           return Wrap(
             spacing: 24,
             runSpacing: 24,
-            children: curricula.map((c) => _buildDetailedCurriculumCard(c, theme)).toList(),
+            children: curricula
+                .map((c) => _buildDetailedCurriculumCard(c, theme))
+                .toList(),
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -43,14 +45,20 @@ class AcademicsCurriculumTab extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(curriculum.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
-              IconButton(icon: const Icon(Icons.edit_outlined, size: 20), onPressed: () {}),
+              Text(curriculum.name,
+                  style: const TextStyle(
+                      fontWeight: FontWeight.bold, fontSize: 20)),
+              IconButton(
+                  icon: const Icon(Icons.edit_outlined, size: 20),
+                  onPressed: () {}),
             ],
           ),
           const SizedBox(height: 12),
-          Text(curriculum.description, style: const TextStyle(color: Colors.grey, height: 1.5)),
+          Text(curriculum.description,
+              style: const TextStyle(color: Colors.grey, height: 1.5)),
           const SizedBox(height: 24),
-          _buildRowDetail('Grades Supported', '${curriculum.supportedGrades.first} – ${curriculum.supportedGrades.last}'),
+          _buildRowDetail('Grades Supported',
+              '${curriculum.supportedGrades.first} – ${curriculum.supportedGrades.last}'),
           const SizedBox(height: 12),
           _buildRowDetail('Total Subjects', '${curriculum.subjectCount}'),
           const SizedBox(height: 24),

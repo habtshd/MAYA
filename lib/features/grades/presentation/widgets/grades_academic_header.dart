@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../providers/grades_provider.dart';
 
 class GradesAcademicHeader extends ConsumerWidget {
@@ -17,9 +15,12 @@ class GradesAcademicHeader extends ConsumerWidget {
     final titleContent = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Academic Gradebook', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+        Text('Academic Gradebook',
+            style: theme.textTheme.headlineMedium
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        Text('Monitor student academic performance and enter assessment grades', style: theme.textTheme.bodyLarge?.copyWith(color: Colors.grey)),
+        Text('Monitor student academic performance and enter assessment grades',
+            style: theme.textTheme.bodyLarge?.copyWith(color: Colors.grey)),
       ],
     );
 
@@ -29,13 +30,22 @@ class GradesAcademicHeader extends ConsumerWidget {
       alignment: isMobile ? WrapAlignment.start : WrapAlignment.end,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        _buildDropdown(theme, state.yearFilter, ['All Years', '2023-2024', '2024-2025'], (val) {
+        _buildDropdown(
+            theme, state.yearFilter, ['All Years', '2023-2024', '2024-2025'],
+            (val) {
           if (val != null) notifier.setYearFilter(val);
         }),
-        _buildDropdown(theme, state.termFilter, ['All Terms', 'Term 1', 'Term 2', 'Term 3'], (val) {
+        _buildDropdown(theme, state.termFilter,
+            ['All Terms', 'Term 1', 'Term 2', 'Term 3'], (val) {
           if (val != null) notifier.setTermFilter(val);
         }),
-        _buildDropdown(theme, state.classFilter, ['All Classes', 'Grade 10-A', 'Grade 10-B', 'Grade 11-A', 'Grade 12-Science'], (val) {
+        _buildDropdown(theme, state.classFilter, [
+          'All Classes',
+          'Grade 10-A',
+          'Grade 10-B',
+          'Grade 11-A',
+          'Grade 12-Science'
+        ], (val) {
           if (val != null) notifier.setClassFilter(val);
         }),
         Container(
@@ -85,7 +95,8 @@ class GradesAcademicHeader extends ConsumerWidget {
     );
   }
 
-  Widget _buildDropdown(ThemeData theme, String value, List<String> items, Function(String?) onChanged) {
+  Widget _buildDropdown(ThemeData theme, String value, List<String> items,
+      Function(String?) onChanged) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(

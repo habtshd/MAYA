@@ -34,9 +34,11 @@ class PaymentsScreen extends ConsumerWidget {
                     : Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Expanded(
+                          Expanded(
                             flex: 6,
-                            child: PaymentsTransactionLedger(isMobile: false),
+                            child: SingleChildScrollView(
+                              child: PaymentsTransactionLedger(isMobile: false),
+                            ),
                           ),
                           const SizedBox(width: 24),
                           Expanded(

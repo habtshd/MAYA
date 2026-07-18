@@ -17,11 +17,15 @@ class Step5Review extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Review student enrollment', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+        Text('Review student enrollment',
+            style: theme.textTheme.headlineMedium
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        Text('Everything looks good? Review the information before creating the student record.', style: theme.textTheme.titleMedium?.copyWith(color: theme.textTheme.bodyMedium?.color)),
+        Text(
+            'Everything looks good? Review the information before creating the student record.',
+            style: theme.textTheme.titleMedium
+                ?.copyWith(color: theme.textTheme.bodyMedium?.color)),
         const SizedBox(height: 48),
-
         _buildSummarySection(
           context: context,
           theme: theme,
@@ -31,26 +35,31 @@ class Step5Review extends ConsumerWidget {
           content: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(s.fullName, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+              Text(s.fullName,
+                  style: const TextStyle(
+                      fontWeight: FontWeight.bold, fontSize: 16)),
               const SizedBox(height: 4),
-              Text('${s.gender.isNotEmpty ? s.gender : 'Gender not specified'} • DOB: ${s.dob.isNotEmpty ? s.dob : 'Not specified'}', style: theme.textTheme.bodyMedium),
+              Text(
+                  '${s.gender.isNotEmpty ? s.gender : 'Gender not specified'} • DOB: ${s.dob.isNotEmpty ? s.dob : 'Not specified'}',
+                  style: theme.textTheme.bodyMedium),
               const SizedBox(height: 4),
-              Text('Nationality: ${s.nationality.isNotEmpty ? s.nationality : 'Not specified'}', style: theme.textTheme.bodyMedium),
+              Text(
+                  'Nationality: ${s.nationality.isNotEmpty ? s.nationality : 'Not specified'}',
+                  style: theme.textTheme.bodyMedium),
             ],
           ),
         ),
         const SizedBox(height: 24),
-
         _buildSummarySection(
           context: context,
           theme: theme,
           title: 'FAMILY',
           stepIndex: 1,
           notifier: notifier,
-          content: Text('${s.guardians.length} guardian(s) added', style: const TextStyle(fontWeight: FontWeight.w500)),
+          content: Text('${s.guardians.length} guardian(s) added',
+              style: const TextStyle(fontWeight: FontWeight.w500)),
         ),
         const SizedBox(height: 24),
-
         _buildSummarySection(
           context: context,
           theme: theme,
@@ -60,16 +69,20 @@ class Step5Review extends ConsumerWidget {
           content: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('${s.grade.isNotEmpty ? s.grade : 'Grade Pending'} ${s.section.isNotEmpty ? s.section : ''}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+              Text(
+                  '${s.grade.isNotEmpty ? s.grade : 'Grade Pending'} ${s.section.isNotEmpty ? s.section : ''}',
+                  style: const TextStyle(
+                      fontWeight: FontWeight.bold, fontSize: 16)),
               const SizedBox(height: 4),
-              Text('Academic Year: ${s.academicYear.isNotEmpty ? s.academicYear : 'Not specified'}', style: theme.textTheme.bodyMedium),
+              Text(
+                  'Academic Year: ${s.academicYear.isNotEmpty ? s.academicYear : 'Not specified'}',
+                  style: theme.textTheme.bodyMedium),
               const SizedBox(height: 4),
               Text('New Student', style: theme.textTheme.bodyMedium),
             ],
           ),
         ),
         const SizedBox(height: 24),
-
         _buildSummarySection(
           context: context,
           theme: theme,
@@ -77,21 +90,22 @@ class Step5Review extends ConsumerWidget {
           stepIndex: 3,
           notifier: notifier,
           content: Text(
-            support.hasActivePlan ? '${support.type} support identified' : 'No additional support currently identified',
+            support.hasActivePlan
+                ? '${support.type} support identified'
+                : 'No additional support currently identified',
             style: const TextStyle(fontWeight: FontWeight.w500),
           ),
         ),
         const SizedBox(height: 24),
-
         _buildSummarySection(
           context: context,
           theme: theme,
           title: 'DOCUMENTS',
           stepIndex: 3, // Docs is on step 3 now
           notifier: notifier,
-          content: const Text('1 document uploaded', style: TextStyle(fontWeight: FontWeight.w500)),
+          content: const Text('1 document uploaded',
+              style: TextStyle(fontWeight: FontWeight.w500)),
         ),
-        
         const SizedBox(height: 48),
         Container(
           padding: const EdgeInsets.all(24),
@@ -101,12 +115,14 @@ class Step5Review extends ConsumerWidget {
           ),
           child: Row(
             children: [
-              Icon(Icons.info_outline, color: AppTheme.primaryColor),
+              const Icon(Icons.info_outline, color: AppTheme.primaryColor),
               const SizedBox(width: 16),
               Expanded(
                 child: Text(
                   'You\'re about to create a student record for ${s.fullName} in ${s.grade}${s.section} for the ${s.academicYear} academic year.',
-                  style: TextStyle(color: AppTheme.primaryColor, fontWeight: FontWeight.w500),
+                  style: const TextStyle(
+                      color: AppTheme.primaryColor,
+                      fontWeight: FontWeight.w500),
                 ),
               ),
             ],
@@ -139,7 +155,9 @@ class Step5Review extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: theme.textTheme.labelSmall?.copyWith(color: theme.dividerColor, letterSpacing: 1.5)),
+                Text(title,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                        color: theme.dividerColor, letterSpacing: 1.5)),
                 const SizedBox(height: 12),
                 content,
               ],

@@ -14,7 +14,7 @@ class ParentProfileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final parents = ref.watch(parentsProvider);
-    
+
     // Find the parent by ID
     final parentIndex = parents.indexWhere((p) => p.id == parentId);
     if (parentIndex == -1) {
@@ -26,7 +26,8 @@ class ParentProfileScreen extends ConsumerWidget {
             children: [
               const Icon(Icons.error_outline, size: 64, color: Colors.red),
               const SizedBox(height: 16),
-              Text('Could not find parent record.', style: theme.textTheme.titleLarge),
+              Text('Could not find parent record.',
+                  style: theme.textTheme.titleLarge),
               const SizedBox(height: 16),
               ElevatedButton(
                 onPressed: () => context.go('/parents'),
@@ -43,7 +44,8 @@ class ParentProfileScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text(parent.fullName, style: const TextStyle(fontWeight: FontWeight.bold)),
+        title: Text(parent.fullName,
+            style: const TextStyle(fontWeight: FontWeight.bold)),
         backgroundColor: theme.cardColor,
         elevation: 0,
         leading: IconButton(
@@ -51,7 +53,8 @@ class ParentProfileScreen extends ConsumerWidget {
           onPressed: () => context.go('/parents'),
         ),
         actions: [
-          IconButton(icon: const Icon(Icons.message_outlined), onPressed: () {}),
+          IconButton(
+              icon: const Icon(Icons.message_outlined), onPressed: () {}),
           IconButton(icon: const Icon(Icons.edit_outlined), onPressed: () {}),
           IconButton(icon: const Icon(Icons.more_vert), onPressed: () {}),
         ],
@@ -67,7 +70,9 @@ class ParentProfileScreen extends ConsumerWidget {
                 children: [
                   _buildProfileHeader(parent, theme),
                   const SizedBox(height: 32),
-                  Text('Connected Students', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                  Text('Connected Students',
+                      style: theme.textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 16),
                   _buildStudentsList(parent.connectedStudents, theme),
                 ],
@@ -97,36 +102,51 @@ class ParentProfileScreen extends ConsumerWidget {
                 radius: 48,
                 backgroundColor: AppTheme.primaryColor.withAlpha(25),
                 child: Text(parent.initials,
-                    style: TextStyle(fontSize: 32, color: AppTheme.primaryColor, fontWeight: FontWeight.bold)),
+                    style: const TextStyle(
+                        fontSize: 32,
+                        color: AppTheme.primaryColor,
+                        fontWeight: FontWeight.bold)),
               ),
               const SizedBox(width: 24),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(parent.fullName, style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+                    Text(parent.fullName,
+                        style: theme.textTheme.headlineMedium
+                            ?.copyWith(fontWeight: FontWeight.bold)),
                     const SizedBox(height: 8),
                     Row(
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 6),
                           decoration: BoxDecoration(
                             color: AppTheme.primaryColor.withAlpha(20),
                             borderRadius: BorderRadius.circular(20),
                           ),
-                          child: Text(parent.relation, style: TextStyle(color: AppTheme.primaryColor, fontWeight: FontWeight.bold)),
+                          child: Text(parent.relation,
+                              style: const TextStyle(
+                                  color: AppTheme.primaryColor,
+                                  fontWeight: FontWeight.bold)),
                         ),
                         const SizedBox(width: 12),
-                        Text('ID: ${parent.id}', style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+                        Text('ID: ${parent.id}',
+                            style: theme.textTheme.bodyMedium
+                                ?.copyWith(color: Colors.grey)),
                         if (parent.isEmergencyContact) ...[
                           const SizedBox(width: 12),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 6),
                             decoration: BoxDecoration(
                               color: Colors.red.withAlpha(20),
                               borderRadius: BorderRadius.circular(20),
                             ),
-                            child: const Text('Emergency Contact', style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
+                            child: const Text('Emergency Contact',
+                                style: TextStyle(
+                                    color: Colors.red,
+                                    fontWeight: FontWeight.bold)),
                           ),
                         ]
                       ],
@@ -141,9 +161,18 @@ class ParentProfileScreen extends ConsumerWidget {
           const SizedBox(height: 24),
           Row(
             children: [
-              _buildContactDetail('Phone', parent.phone.isNotEmpty ? parent.phone : 'Not Set', Icons.phone, theme),
-              _buildContactDetail('Email', parent.email.isNotEmpty ? parent.email : 'Not Set', Icons.email, theme),
-              _buildContactDetail('Preference', parent.communicationPreference, Icons.notifications, theme),
+              _buildContactDetail(
+                  'Phone',
+                  parent.phone.isNotEmpty ? parent.phone : 'Not Set',
+                  Icons.phone,
+                  theme),
+              _buildContactDetail(
+                  'Email',
+                  parent.email.isNotEmpty ? parent.email : 'Not Set',
+                  Icons.email,
+                  theme),
+              _buildContactDetail('Preference', parent.communicationPreference,
+                  Icons.notifications, theme),
             ],
           )
         ],
@@ -151,7 +180,8 @@ class ParentProfileScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildContactDetail(String label, String value, IconData icon, ThemeData theme) {
+  Widget _buildContactDetail(
+      String label, String value, IconData icon, ThemeData theme) {
     return Expanded(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -161,7 +191,9 @@ class ParentProfileScreen extends ConsumerWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label, style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey)),
+              Text(label,
+                  style:
+                      theme.textTheme.bodySmall?.copyWith(color: Colors.grey)),
               const SizedBox(height: 4),
               Text(value, style: const TextStyle(fontWeight: FontWeight.w500)),
             ],
@@ -199,7 +231,7 @@ class ParentProfileScreen extends ConsumerWidget {
                 CircleAvatar(
                   radius: 24,
                   backgroundColor: AppTheme.primaryColor.withAlpha(20),
-                  child: Icon(Icons.school, color: AppTheme.primaryColor),
+                  child: const Icon(Icons.school, color: AppTheme.primaryColor),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -207,12 +239,16 @@ class ParentProfileScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(student.fullName, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                      Text('${student.grade} • ${student.className}', style: theme.textTheme.bodySmall),
+                      Text(student.fullName,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.bold, fontSize: 16)),
+                      Text('${student.grade} • ${student.className}',
+                          style: theme.textTheme.bodySmall),
                     ],
                   ),
                 ),
-                const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
+                const Icon(Icons.arrow_forward_ios,
+                    size: 16, color: Colors.grey),
               ],
             ),
           ),

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../data/models/student_model.dart';
-import '../../../../../core/theme/app_theme.dart';
 
 class HealthTab extends StatelessWidget {
   final StudentDetails details;
@@ -18,13 +17,16 @@ class HealthTab extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (alerts.isNotEmpty) ...[
-            Text('Medical Alerts', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+            Text('Medical Alerts',
+                style: theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
             ...alerts.map((alert) => _buildAlertCard(alert, theme)),
             const SizedBox(height: 32),
           ],
-          
-          Text('General Health Information', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+          Text('General Health Information',
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
           Card(
             elevation: 0,
@@ -39,13 +41,33 @@ class HealthTab extends StatelessWidget {
                 children: [
                   _buildInfoRow('Blood Type', medical.bloodType, theme),
                   const Divider(height: 32),
-                  _buildInfoRow('Allergies', medical.allergies.isNotEmpty ? medical.allergies.join(', ') : 'None reported', theme),
+                  _buildInfoRow(
+                      'Allergies',
+                      medical.allergies.isNotEmpty
+                          ? medical.allergies.join(', ')
+                          : 'None reported',
+                      theme),
                   const Divider(height: 32),
-                  _buildInfoRow('Conditions', medical.conditions.isNotEmpty ? medical.conditions.join(', ') : 'None reported', theme),
+                  _buildInfoRow(
+                      'Conditions',
+                      medical.conditions.isNotEmpty
+                          ? medical.conditions.join(', ')
+                          : 'None reported',
+                      theme),
                   const Divider(height: 32),
-                  _buildInfoRow('Notes', medical.notes.isNotEmpty ? medical.notes : 'No additional notes', theme),
+                  _buildInfoRow(
+                      'Notes',
+                      medical.notes.isNotEmpty
+                          ? medical.notes
+                          : 'No additional notes',
+                      theme),
                   const Divider(height: 32),
-                  _buildInfoRow('Doctor Contact', medical.doctorContact.isNotEmpty ? medical.doctorContact : 'Not provided', theme),
+                  _buildInfoRow(
+                      'Doctor Contact',
+                      medical.doctorContact.isNotEmpty
+                          ? medical.doctorContact
+                          : 'Not provided',
+                      theme),
                 ],
               ),
             ),
@@ -58,7 +80,8 @@ class HealthTab extends StatelessWidget {
   Widget _buildAlertCard(MedicalAlert alert, ThemeData theme) {
     final isHigh = alert.severity.toLowerCase() == 'high';
     final isMedium = alert.severity.toLowerCase() == 'medium';
-    final color = isHigh ? Colors.red : (isMedium ? Colors.orange : Colors.blue);
+    final color =
+        isHigh ? Colors.red : (isMedium ? Colors.orange : Colors.blue);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -82,11 +105,20 @@ class HealthTab extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(alert.condition, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: color)),
+                      Text(alert.condition,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.bold, color: color)),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(color: color.withAlpha(25), borderRadius: BorderRadius.circular(8)),
-                        child: Text(alert.severity.toUpperCase(), style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: color)),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 4),
+                        decoration: BoxDecoration(
+                            color: color.withAlpha(25),
+                            borderRadius: BorderRadius.circular(8)),
+                        child: Text(alert.severity.toUpperCase(),
+                            style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                                color: color)),
                       ),
                     ],
                   ),
@@ -107,10 +139,14 @@ class HealthTab extends StatelessWidget {
       children: [
         SizedBox(
           width: 140,
-          child: Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: theme.textTheme.bodySmall?.color)),
+          child: Text(label,
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.textTheme.bodySmall?.color)),
         ),
         Expanded(
-          child: Text(value, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500)),
+          child: Text(value,
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(fontWeight: FontWeight.w500)),
         ),
       ],
     );
