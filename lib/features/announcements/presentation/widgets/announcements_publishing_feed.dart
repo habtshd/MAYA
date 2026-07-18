@@ -111,32 +111,37 @@ class AnnouncementsPublishingFeed extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                      decoration: BoxDecoration(color: theme.primaryColor.withAlpha(20), borderRadius: BorderRadius.circular(8)),
-                      child: Text(announcement.audience, style: TextStyle(color: theme.primaryColor, fontSize: 10, fontWeight: FontWeight.bold)),
-                    ),
-                    const SizedBox(width: 8),
-                    _buildStatusChip(announcement.status),
-                    const SizedBox(width: 8),
-                    if (announcement.priority != 'Normal')
+                Expanded(
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(color: Colors.red.withAlpha(20), borderRadius: BorderRadius.circular(8)),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.local_fire_department, color: Colors.red, size: 12),
-                            const SizedBox(width: 4),
-                            Text(announcement.priority, style: const TextStyle(color: Colors.red, fontSize: 10, fontWeight: FontWeight.bold)),
-                          ],
-                        ),
+                        decoration: BoxDecoration(color: theme.primaryColor.withAlpha(20), borderRadius: BorderRadius.circular(8)),
+                        child: Text(announcement.audience, style: TextStyle(color: theme.primaryColor, fontSize: 10, fontWeight: FontWeight.bold)),
                       ),
-                  ],
+                      _buildStatusChip(announcement.status),
+                      if (announcement.priority != 'Normal')
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          decoration: BoxDecoration(color: Colors.red.withAlpha(20), borderRadius: BorderRadius.circular(8)),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(Icons.local_fire_department, color: Colors.red, size: 12),
+                              const SizedBox(width: 4),
+                              Text(announcement.priority, style: const TextStyle(color: Colors.red, fontSize: 10, fontWeight: FontWeight.bold)),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
+                const SizedBox(width: 16),
                 Text(
                   announcement.publishedDate != null 
                       ? DateFormat('MMM d, yyyy').format(announcement.publishedDate!) 
@@ -162,15 +167,21 @@ class AnnouncementsPublishingFeed extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: [
-                    CircleAvatar(radius: 12, backgroundColor: Colors.grey.withAlpha(50), child: const Icon(Icons.person, size: 16, color: Colors.grey)),
-                    const SizedBox(width: 8),
-                    Text('${announcement.author} (${announcement.authorRole})', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
-                  ],
+                Expanded(
+                  child: Row(
+                    children: [
+                      CircleAvatar(radius: 12, backgroundColor: Colors.grey.withAlpha(50), child: const Icon(Icons.person, size: 16, color: Colors.grey)),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text('${announcement.author} (${announcement.authorRole})', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12), overflow: TextOverflow.ellipsis),
+                      ),
+                    ],
+                  ),
                 ),
-                if (isPublished)
+                if (isPublished) ...[
+                  const SizedBox(width: 16),
                   Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       const Icon(Icons.visibility_outlined, size: 16, color: Colors.grey),
                       const SizedBox(width: 4),
@@ -181,6 +192,7 @@ class AnnouncementsPublishingFeed extends ConsumerWidget {
                       Text('${announcement.engagementRate.toInt()}% Engaged', style: const TextStyle(color: Colors.grey, fontSize: 12, fontWeight: FontWeight.bold)),
                     ],
                   ),
+                ],
               ],
             ),
           ],
