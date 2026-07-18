@@ -312,14 +312,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               children: [
                 Row(
                   children: [
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: AppTheme.primaryColor.withValues(alpha: 0.15),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Image.asset('assets/images/mayaai_logo.png', width: 24, height: 24),
-                    ),
+                    Image.asset('assets/images/mayaai_logo.png', width: 64, height: 64),
                     const SizedBox(width: 16),
                     const Expanded(
                       child: Column(
