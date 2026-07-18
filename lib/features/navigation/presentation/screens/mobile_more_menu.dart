@@ -66,7 +66,7 @@ class MobileMoreMenuScreen extends StatelessWidget {
 
           const Divider(height: 1),
           _buildSectionHeader(context, 'MAYAAI'),
-          _buildMenuItem(context, customIcon: SizedBox(width: 24, height: 24, child: OverflowBox(maxWidth: 64, maxHeight: 64, child: Image.asset('assets/images/mayaai_logo.png', filterQuality: FilterQuality.high, isAntiAlias: true))), title: 'MayaAI', route: '/maya-ai'),
+          _buildMenuItem(context, customIcon: SizedBox(width: 24, height: 24, child: Center(child: Transform.scale(scale: 2.6, child: Image.asset('assets/images/mayaai_logo.png', width: 24, height: 24, filterQuality: FilterQuality.high, isAntiAlias: true)))), title: 'MayaAI', route: '/maya-ai'),
           
           const SizedBox(height: 32),
         ],
