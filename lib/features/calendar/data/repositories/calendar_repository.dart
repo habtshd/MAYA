@@ -1,0 +1,101 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../models/calendar_event_model.dart';
+
+class CalendarRepository {
+  // Mock data backend
+  List<CalendarEvent> _events = [];
+
+  CalendarRepository() {
+    _generateMockEvents();
+  }
+
+  void _generateMockEvents() {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    
+    _events = [
+      CalendarEvent(
+        id: 'evt_1',
+        title: 'Speech Therapy - Liam N.',
+        description: 'Weekly articulation session',
+        startTime: today.add(const Duration(hours: 9)),
+        endTime: today.add(const Duration(hours: 10)),
+        category: 'Therapy Session',
+        location: 'Room 102',
+        studentId: 'stu_1',
+        staffId: 'stf_1',
+        color: Colors.blue,
+      ),
+      CalendarEvent(
+        id: 'evt_2',
+        title: 'Staff Meeting',
+        description: 'Monthly department alignment',
+        startTime: today.add(const Duration(hours: 11)),
+        endTime: today.add(const Duration(hours: 12, minutes: 30)),
+        category: 'Meeting',
+        location: 'Conference Room A',
+        participants: ['All Staff'],
+        color: Colors.purple,
+      ),
+      CalendarEvent(
+        id: 'evt_3',
+        title: 'Parent Review - Sarah T.',
+        description: 'Quarterly IEP review',
+        startTime: today.add(const Duration(hours: 14)),
+        endTime: today.add(const Duration(hours: 15)),
+        category: 'Appointment',
+        studentId: 'stu_2',
+        color: Colors.orange,
+      ),
+      CalendarEvent(
+        id: 'evt_4',
+        title: 'Fall Festival',
+        description: 'Annual school festival',
+        startTime: today.add(const Duration(days: 2)),
+        endTime: today.add(const Duration(days: 2)),
+        isAllDay: true,
+        category: 'School Event',
+        color: Colors.teal,
+      ),
+      CalendarEvent(
+        id: 'evt_5',
+        title: 'Math Assignment Due',
+        startTime: today.subtract(const Duration(days: 1, hours: 15)),
+        endTime: today.subtract(const Duration(days: 1, hours: 15)),
+        category: 'Deadline',
+        color: Colors.red,
+      ),
+    ];
+  }
+
+  Future<List<CalendarEvent>> getEvents() async {
+    await Future.delayed(const Duration(milliseconds: 500));
+    return _events;
+  }
+
+  Future<CalendarEvent> createEvent(CalendarEvent event) async {
+    await Future.delayed(const Duration(milliseconds: 300));
+    final newEvent = event.copyWith(id: 'evt_${DateTime.now().millisecondsSinceEpoch}');
+    _events.add(newEvent);
+    return newEvent;
+  }
+
+  Future<CalendarEvent> updateEvent(CalendarEvent event) async {
+    await Future.delayed(const Duration(milliseconds: 300));
+    final index = _events.indexWhere((e) => e.id == event.id);
+    if (index != -1) {
+      _events[index] = event;
+    }
+    return event;
+  }
+
+  Future<void> deleteEvent(String id) async {
+    await Future.delayed(const Duration(milliseconds: 300));
+    _events.removeWhere((e) => e.id == id);
+  }
+}
+
+final calendarRepositoryProvider = Provider<CalendarRepository>((ref) {
+  return CalendarRepository();
+});

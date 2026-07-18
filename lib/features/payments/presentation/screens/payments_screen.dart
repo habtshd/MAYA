@@ -1,0 +1,57 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../widgets/payments_financial_header.dart';
+import '../widgets/payments_revenue_dashboard.dart';
+import '../widgets/payments_transaction_ledger.dart';
+
+class PaymentsScreen extends ConsumerWidget {
+  const PaymentsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final isMobile = MediaQuery.of(context).size.width < 1024; // Use tablet breakpoint for side-by-side
+
+    return Scaffold(
+      backgroundColor: theme.scaffoldBackgroundColor,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              PaymentsFinancialHeader(isMobile: isMobile),
+              const SizedBox(height: 24),
+              Expanded(
+                child: isMobile
+                    ? CustomScrollView(
+                        slivers: [
+                          SliverToBoxAdapter(child: PaymentsRevenueDashboard(isMobile: isMobile)),
+                          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+                          SliverToBoxAdapter(child: PaymentsTransactionLedger(isMobile: isMobile)),
+                        ],
+                      )
+                    : Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Expanded(
+                            flex: 6,
+                            child: PaymentsTransactionLedger(isMobile: false),
+                          ),
+                          const SizedBox(width: 24),
+                          Expanded(
+                            flex: 4,
+                            child: SingleChildScrollView(
+                              child: PaymentsRevenueDashboard(isMobile: false),
+                            ),
+                          ),
+                        ],
+                      ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

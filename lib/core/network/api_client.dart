@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../env/env.dart';
 import '../storage/secure_storage_service.dart';
 import '../utils/logger.dart';
+import 'mock_data.dart';
 
 final apiClientProvider = Provider<Dio>((ref) {
   final storage = ref.watch(secureStorageProvider);
@@ -272,50 +273,18 @@ final apiClientProvider = Provider<Dio>((ref) {
           Response(
             requestOptions: options,
             statusCode: 200,
-            data: [
-              {
-                "id": "S-1001", "firstName": "Amara", "lastName": "Osei", "fullName": "Amara Osei", "initials": "AO",
-                "grade": "6", "section": "A", "homeroom": "Rivera", "nationality": "🇬🇭 Ghana", "languages": ["English", "Twi"],
-                "gender": "F", "dob": "2015-04-12", "age": 11, "enrolled": "2021-09-01", "status": "active",
-                "attendanceRate": 98, "gpa": 3.8, "paymentStatus": "paid", "outstanding": 0, "supportPlan": false,
-                "guardians": [{"name": "Kwame Osei", "relation": "Father", "email": "osei@test.com", "phone": "+971501234567"}],
-                "email": "amara.osei@maya-school.org", "address": "12 Palm Grove"
-              },
-              {
-                "id": "S-1002", "firstName": "Kian", "lastName": "Tanaka", "fullName": "Kian Tanaka", "initials": "KT",
-                "grade": "6", "section": "B", "homeroom": "Chen", "nationality": "🇯🇵 Japan", "languages": ["English", "Japanese"],
-                "gender": "M", "dob": "2015-08-22", "age": 10, "enrolled": "2022-09-01", "status": "active",
-                "attendanceRate": 85, "gpa": 2.9, "paymentStatus": "pending", "outstanding": 3200, "supportPlan": true,
-                "guardians": [{"name": "Yuki Tanaka", "relation": "Mother", "email": "tanaka@test.com", "phone": "+971509876543"}],
-                "email": "kian.tanaka@maya-school.org", "address": "45 District 2"
-              }
-            ],
+            data: mockStudentsList,
           ),
         );
       }
 
       if (options.path.startsWith('/students/')) {
+        final id = options.path.split('/').last;
         return handler.resolve(
           Response(
             requestOptions: options,
             statusCode: 200,
-            data: {
-              "student": {
-                "id": "S-1001", "firstName": "Amara", "lastName": "Osei", "fullName": "Amara Osei", "initials": "AO",
-                "grade": "6", "section": "A", "homeroom": "Rivera", "nationality": "🇬🇭 Ghana", "languages": ["English", "Twi"],
-                "gender": "F", "dob": "2015-04-12", "age": 11, "enrolled": "2021-09-01", "status": "active",
-                "attendanceRate": 98, "gpa": 3.8, "paymentStatus": "paid", "outstanding": 0, "supportPlan": false,
-                "guardians": [{"name": "Kwame Osei", "relation": "Father", "email": "osei@test.com", "phone": "+971501234567"}],
-                "email": "amara.osei@maya-school.org", "address": "12 Palm Grove"
-              },
-              "grades": [
-                {"subject": "Mathematics", "score": 92, "letter": "A", "teacher": "Rivera"},
-                {"subject": "Science", "score": 88, "letter": "B", "teacher": "Chen"}
-              ],
-              "payments": [
-                {"label": "Term 1 tuition", "amount": 3200, "status": "paid", "date": "2025-09-05"}
-              ]
-            },
+            data: generateMockStudentDetails(id),
           ),
         );
       }

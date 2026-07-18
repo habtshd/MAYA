@@ -1,6 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../providers/student_provider.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../data/models/student_model.dart';
+
+import '../widgets/profile_tabs/overview_tab.dart';
+import '../widgets/profile_tabs/academic_tab.dart';
+import '../widgets/profile_tabs/attendance_tab.dart';
+import '../widgets/profile_tabs/behavior_tab.dart';
+import '../widgets/profile_tabs/support_tab.dart';
+import '../widgets/profile_tabs/health_tab.dart';
+import '../widgets/profile_tabs/sessions_tab.dart';
+import '../widgets/profile_tabs/reports_tab.dart';
+import '../widgets/profile_tabs/documents_tab.dart';
+import '../widgets/profile_tabs/communication_tab.dart';
+import '../widgets/profile_tabs/timeline_tab.dart';
 
 class StudentProfileScreen extends ConsumerStatefulWidget {
   final String studentId;
@@ -10,106 +25,187 @@ class StudentProfileScreen extends ConsumerStatefulWidget {
   ConsumerState<StudentProfileScreen> createState() => _StudentProfileScreenState();
 }
 
-class _StudentProfileScreenState extends ConsumerState<StudentProfileScreen> {
+class _StudentProfileScreenState extends ConsumerState<StudentProfileScreen> with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+  final List<String> _tabs = [
+    'Overview',
+    'Academic',
+    'Attendance',
+    'Behavior & Wellbeing',
+    'Support & Inclusion',
+    'Health & Medical',
+    'Sessions',
+    'Reports',
+    'Documents',
+    'Communication',
+    'Timeline',
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: _tabs.length, vsync: this);
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(studentDetailsProvider(widget.studentId));
+    final theme = Theme.of(context);
 
     if (state.isLoading && state.details == null) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return Scaffold(
+        appBar: AppBar(title: const Text('Loading Student...')),
+        body: const Center(child: CircularProgressIndicator()),
+      );
     }
 
     if (state.error != null) {
       return Scaffold(
         appBar: AppBar(title: const Text('Error')),
-        body: Center(child: Text(state.error!, style: const TextStyle(color: Colors.red))),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.error_outline, size: 64, color: Colors.red),
+              const SizedBox(height: 16),
+              Text(state.error!, style: theme.textTheme.titleLarge?.copyWith(color: Colors.red)),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: () => context.pop(),
+                child: const Text('Go Back'),
+              ),
+            ],
+          ),
+        ),
       );
     }
 
     final details = state.details;
     if (details == null) return const SizedBox();
+    
     final student = details.student;
 
-    return DefaultTabController(
-      length: 5,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(student.fullName),
-          bottom: const TabBar(
-            isScrollable: true,
-            tabs: [
-              Tab(text: 'Overview'),
-              Tab(text: 'Academics'),
-              Tab(text: 'Attendance'),
-              Tab(text: 'Payments'),
-              Tab(text: 'Support'),
-            ],
-          ),
-        ),
-        body: TabBarView(
-          children: [
-            // Overview Tab
-            SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
+    return Scaffold(
+      backgroundColor: theme.scaffoldBackgroundColor,
+      appBar: AppBar(
+        title: Text(student.fullName, style: const TextStyle(fontWeight: FontWeight.bold)),
+        backgroundColor: theme.cardColor,
+        elevation: 0,
+        actions: [
+          IconButton(icon: const Icon(Icons.message), onPressed: () {}),
+          IconButton(icon: const Icon(Icons.edit), onPressed: () {}),
+          IconButton(icon: const Icon(Icons.more_vert), onPressed: () {}),
+        ],
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(160), // Header + TabBar
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1200),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Card(
-                    child: ListTile(
-                      leading: const CircleAvatar(radius: 30, child: Icon(Icons.person, size: 30)),
-                      title: Text(student.fullName, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                      subtitle: Text('Grade ${student.grade}${student.section} · ${student.status}'),
-                    ),
+                  _buildProfileHeader(student, theme),
+                  TabBar(
+                    controller: _tabController,
+                    isScrollable: true,
+                    tabs: _tabs.map((t) => Tab(text: t)).toList(),
                   ),
-                  const SizedBox(height: 16),
-                  const Text('Guardians', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                  ...student.guardians.map((g) => Card(
-                        child: ListTile(
-                          leading: const Icon(Icons.family_restroom),
-                          title: Text(g.name),
-                          subtitle: Text('${g.relation} · ${g.phone}'),
-                          trailing: IconButton(icon: const Icon(Icons.message), onPressed: () {}),
-                        ),
-                      )),
                 ],
               ),
             ),
-            // Academics Tab
-            ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: details.grades.length,
-              itemBuilder: (context, index) {
-                final grade = details.grades[index];
-                return Card(
-                  child: ListTile(
-                    title: Text(grade.subject),
-                    subtitle: Text('Teacher: ${grade.teacher}'),
-                    trailing: Text('${grade.score}% (${grade.letter})', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                  ),
-                );
-              },
-            ),
-            // Attendance Tab
-            Center(child: Text('Attendance Rate: ${student.attendanceRate}%')),
-            // Payments Tab
-            ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: details.payments.length,
-              itemBuilder: (context, index) {
-                final p = details.payments[index];
-                return Card(
-                  child: ListTile(
-                    title: Text(p.label),
-                    subtitle: Text(p.date),
-                    trailing: Text('\$${p.amount} (${p.status})'),
-                  ),
-                );
-              },
-            ),
-            // Support Tab
-            Center(child: Text('Support Plan Active: ${student.supportPlan}')),
-          ],
+          ),
         ),
+      ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1200),
+          child: TabBarView(
+            controller: _tabController,
+            children: [
+              OverviewTab(details: details),
+              AcademicTab(details: details),
+              AttendanceTab(details: details),
+              BehaviorTab(details: details),
+              SupportTab(details: details),
+              HealthTab(details: details),
+              SessionsTab(details: details),
+              ReportsTab(details: details),
+              DocumentsTab(details: details),
+              CommunicationTab(details: details),
+              TimelineTab(details: details),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProfileHeader(Student student, ThemeData theme) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+      color: theme.cardColor,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CircleAvatar(
+            radius: 40,
+            backgroundColor: AppTheme.primaryColor.withAlpha(25),
+            backgroundImage: student.avatarUrl.isNotEmpty ? NetworkImage(student.avatarUrl) : null,
+            child: student.avatarUrl.isEmpty 
+                ? Text(student.initials, style: TextStyle(fontSize: 28, color: AppTheme.primaryColor, fontWeight: FontWeight.bold))
+                : null,
+          ),
+          const SizedBox(width: 24),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(student.fullName, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+                    const SizedBox(width: 12),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: student.gpa >= 3.0 ? Colors.green.withAlpha(25) : Colors.orange.withAlpha(25),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.school, size: 14, color: student.gpa >= 3.0 ? Colors.green : Colors.orange),
+                          const SizedBox(width: 4),
+                          Text(
+                            'GPA ${student.gpa.toStringAsFixed(2)}',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              color: student.gpa >= 3.0 ? Colors.green : Colors.orange,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'ID: ${student.id} · Grade ${student.grade}${student.section} · ${student.academicYear}',
+                  style: theme.textTheme.bodyLarge?.copyWith(color: theme.textTheme.bodySmall?.color),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Homeroom: ${student.homeroom} · ${student.nationality} · DOB: ${student.dob}',
+                  style: theme.textTheme.bodyMedium?.copyWith(color: theme.textTheme.bodySmall?.color),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

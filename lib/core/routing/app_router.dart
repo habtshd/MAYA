@@ -8,9 +8,44 @@ import '../../features/messaging/presentation/screens/messaging_screen.dart';
 import '../../features/messaging/presentation/screens/chat_room_screen.dart';
 import '../../features/students/presentation/screens/students_directory.dart';
 import '../../features/students/presentation/screens/student_profile.dart';
+import '../../features/students/presentation/screens/add_student_screen.dart';
 import '../../features/settings/presentation/settings_page.dart';
-import '../../features/announcements/presentation/announcements_page.dart';
 import '../../features/navigation/presentation/screens/mobile_more_menu.dart';
+import '../../features/teachers/presentation/screens/teachers_directory.dart';
+import '../../features/teachers/presentation/screens/teacher_profile.dart';
+import '../../features/teachers/presentation/screens/add_teacher_screen.dart';
+import '../../features/classes/presentation/screens/classes_directory_screen.dart';
+import '../../features/classes/presentation/screens/class_profile_screen.dart';
+import '../../features/classes/presentation/screens/add_class_screen.dart';
+import '../../features/academics/presentation/screens/academics_screen.dart';
+import '../../features/parents/presentation/screens/parents_directory_screen.dart';
+import '../../features/parents/presentation/screens/parent_profile.dart';
+import '../../features/academics/presentation/screens/add_academic_item_screen.dart';
+import '../../features/academics/presentation/screens/wizards/add_year_wizard.dart';
+import '../../features/academics/presentation/screens/wizards/add_term_wizard.dart';
+import '../../features/academics/presentation/screens/wizards/add_curriculum_wizard.dart';
+import '../../features/academics/presentation/screens/wizards/add_grade_wizard.dart';
+import '../../features/academics/presentation/screens/wizards/add_subject_wizard.dart';
+import '../../features/academics/presentation/screens/wizards/add_assessment_wizard.dart';
+import '../../features/academics/presentation/screens/wizards/add_grading_scale_wizard.dart';
+import '../../features/attendance/presentation/screens/attendance_screen.dart';
+import '../../features/attendance/presentation/screens/student_attendance_detail_screen.dart';
+import '../../features/assignments/presentation/screens/assignments_screen.dart';
+import '../../features/assignments/presentation/screens/create_assignment_screen.dart';
+import '../../features/assignments/presentation/screens/assignment_detail_screen.dart';
+import '../../features/grades/presentation/screens/grades_screen.dart';
+import '../../features/grades/presentation/screens/grade_entry_screen.dart';
+import '../../features/grades/presentation/screens/create_assessment_screen.dart';
+import '../../features/grades/presentation/screens/student_grade_detail_screen.dart';
+import '../../features/payments/presentation/screens/payments_screen.dart';
+import '../../features/payments/presentation/screens/create_invoice_screen.dart';
+import '../../features/payments/presentation/screens/payment_detail_screen.dart';
+import '../../features/communication/presentation/screens/communications_screen.dart';
+import '../../features/communication/presentation/screens/mobile_chat_screen.dart';
+import '../../features/announcements/presentation/screens/announcements_screen.dart';
+import '../../features/announcements/presentation/screens/create_announcement_screen.dart';
+import '../../features/announcements/presentation/screens/announcement_detail_screen.dart';
+import '../../features/calendar/presentation/screens/calendar_screen.dart';
 import '../presentation/app_shell.dart';
 
 CustomTransitionPage _buildPageTransition(Widget child) {
@@ -78,17 +113,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 _buildPageTransition(const StudentsDirectoryScreen()),
             routes: [
               GoRoute(
+                path: 'add',
+                pageBuilder: (context, state) => _buildPageTransition(const AddStudentScreen()),
+              ),
+              GoRoute(
                 path: ':id',
                 pageBuilder: (context, state) => _buildPageTransition(
                     StudentProfileScreen(
                         studentId: state.pathParameters['id']!)),
               ),
             ],
-          ),
-          GoRoute(
-            path: '/announcements',
-            pageBuilder: (context, state) =>
-                _buildPageTransition(const AnnouncementsScreen()),
           ),
           GoRoute(
             path: '/settings',
@@ -108,9 +142,172 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             ],
           ),
           GoRoute(
+            path: '/parents',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const ParentsDirectoryScreen()),
+            routes: [
+              GoRoute(
+                path: ':id',
+                pageBuilder: (context, state) => _buildPageTransition(
+                    ParentProfileScreen(parentId: state.pathParameters['id']!)),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/classes',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const ClassesDirectoryScreen()),
+            routes: [
+              GoRoute(
+                path: 'add',
+                pageBuilder: (context, state) => _buildPageTransition(const AddClassScreen()),
+              ),
+              GoRoute(
+                path: ':id',
+                pageBuilder: (context, state) => _buildPageTransition(
+                    ClassProfileScreen(classId: state.pathParameters['id']!)),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/academics',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const AcademicsScreen()),
+            routes: [
+              GoRoute(
+                path: 'add',
+                pageBuilder: (context, state) => _buildPageTransition(const AddAcademicItemScreen()),
+                routes: [
+                  GoRoute(path: 'year', pageBuilder: (context, state) => _buildPageTransition(const AddYearWizard())),
+                  GoRoute(path: 'term', pageBuilder: (context, state) => _buildPageTransition(const AddTermWizard())),
+                  GoRoute(path: 'curriculum', pageBuilder: (context, state) => _buildPageTransition(const AddCurriculumWizard())),
+                  GoRoute(path: 'grade', pageBuilder: (context, state) => _buildPageTransition(const AddGradeWizard())),
+                  GoRoute(path: 'subject', pageBuilder: (context, state) => _buildPageTransition(const AddSubjectWizard())),
+                  GoRoute(path: 'assessment', pageBuilder: (context, state) => _buildPageTransition(const AddAssessmentWizard())),
+                  GoRoute(path: 'grading_scale', pageBuilder: (context, state) => _buildPageTransition(const AddGradingScaleWizard())),
+                ]
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/attendance',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const AttendanceScreen()),
+            routes: [
+              GoRoute(
+                path: ':id',
+                pageBuilder: (context, state) => _buildPageTransition(
+                    StudentAttendanceDetailScreen(studentId: state.pathParameters['id']!)),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/assignments',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const AssignmentsScreen()),
+            routes: [
+              GoRoute(
+                path: 'create',
+                pageBuilder: (context, state) => _buildPageTransition(const CreateAssignmentScreen()),
+              ),
+              GoRoute(
+                path: ':id',
+                pageBuilder: (context, state) => _buildPageTransition(
+                    AssignmentDetailScreen(assignmentId: state.pathParameters['id']!)),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/grades',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const GradesScreen()),
+            routes: [
+              GoRoute(
+                path: 'entry',
+                pageBuilder: (context, state) => _buildPageTransition(const GradeEntryScreen()),
+              ),
+              GoRoute(
+                path: 'assessment/create',
+                pageBuilder: (context, state) => _buildPageTransition(const CreateAssessmentScreen()),
+              ),
+              GoRoute(
+                path: ':id',
+                pageBuilder: (context, state) => _buildPageTransition(
+                    StudentGradeDetailScreen(studentId: state.pathParameters['id']!)),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/payments',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const PaymentsScreen()),
+            routes: [
+              GoRoute(
+                path: 'invoice/create',
+                pageBuilder: (context, state) => _buildPageTransition(const CreateInvoiceScreen()),
+              ),
+              GoRoute(
+                path: ':id',
+                pageBuilder: (context, state) => _buildPageTransition(
+                    PaymentDetailScreen(transactionId: state.pathParameters['id']!)),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/communications',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const CommunicationsScreen()),
+            routes: [
+              GoRoute(
+                path: ':id',
+                pageBuilder: (context, state) => _buildPageTransition(
+                    MobileChatScreen(conversationId: state.pathParameters['id']!)),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/announcements',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const AnnouncementsScreen()),
+            routes: [
+              GoRoute(
+                path: 'create',
+                pageBuilder: (context, state) => _buildPageTransition(const CreateAnnouncementScreen()),
+              ),
+              GoRoute(
+                path: ':id',
+                pageBuilder: (context, state) => _buildPageTransition(
+                    AnnouncementDetailScreen(announcementId: state.pathParameters['id']!)),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/calendar',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const CalendarScreen()),
+          ),
+          GoRoute(
             path: '/more',
             pageBuilder: (context, state) =>
                 _buildPageTransition(const MobileMoreMenuScreen()),
+          ),
+          GoRoute(
+            path: '/teachers',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const TeachersDirectoryScreen()),
+            routes: [
+              GoRoute(
+                path: 'add',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const AddTeacherScreen()),
+              ),
+              GoRoute(
+                path: ':id',
+                pageBuilder: (context, state) => _buildPageTransition(
+                    TeacherProfileScreen(
+                        teacherId: state.pathParameters['id']!)),
+              ),
+            ],
           ),
         ],
       ),
