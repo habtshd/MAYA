@@ -19,10 +19,10 @@ class MobileMoreMenuScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildMenuItem(BuildContext context, {required IconData icon, required String title, required String route}) {
+  Widget _buildMenuItem(BuildContext context, {IconData? icon, Widget? customIcon, required String title, required String route}) {
     final theme = Theme.of(context);
     return ListTile(
-      leading: Icon(icon, color: theme.primaryColor, size: 24),
+      leading: customIcon ?? Icon(icon, color: theme.primaryColor, size: 24),
       title: Text(
         title,
         style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
@@ -66,7 +66,7 @@ class MobileMoreMenuScreen extends StatelessWidget {
 
           const Divider(height: 1),
           _buildSectionHeader(context, 'MAYAAI'),
-          _buildMenuItem(context, icon: Icons.auto_awesome, title: 'MayaAI', route: '/maya-ai'),
+          _buildMenuItem(context, customIcon: Image.asset('assets/images/mayaai_logo.png', width: 24, height: 24, filterQuality: FilterQuality.high, isAntiAlias: true), title: 'MayaAI', route: '/maya-ai'),
           
           const SizedBox(height: 32),
         ],

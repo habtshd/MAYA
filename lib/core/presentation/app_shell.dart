@@ -387,7 +387,8 @@ class AppSidebar extends StatelessWidget {
   }
 
   Widget _buildNavItem(BuildContext context,
-      {required IconData icon,
+      {IconData? icon,
+      Widget? customIcon,
       required String title,
       required String route,
       bool isActive = false}) {
@@ -413,7 +414,7 @@ class AppSidebar extends StatelessWidget {
       child: Material(
         type: MaterialType.transparency,
         child: ListTile(
-          leading: Icon(icon, color: color, size: 20),
+          leading: customIcon ?? Icon(icon, color: color, size: 20),
           title: AnimatedDefaultTextStyle(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOutCubic,
@@ -429,8 +430,9 @@ class AppSidebar extends StatelessWidget {
           contentPadding: const EdgeInsets.symmetric(horizontal: 16),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           onTap: () {
-            final isDesktop = MediaQuery.of(context).size.width >= 900;
-            if (!isDesktop) Navigator.of(context).pop();
+            if (Scaffold.of(context).hasDrawer) {
+              Navigator.pop(context); // Close drawer on mobile
+            }
             context.go(route);
           },
         ),
@@ -604,7 +606,7 @@ class AppSidebar extends StatelessWidget {
                     isActive: currentRoute.startsWith('/settings')),
                 _buildSectionHeader(context, 'MAYAAI'),
                 _buildNavItem(context,
-                    icon: Icons.auto_awesome_outlined,
+                    customIcon: Image.asset('assets/images/mayaai_logo.png', width: 20, height: 20, filterQuality: FilterQuality.high, isAntiAlias: true),
                     title: 'MayaAI',
                     route: '/maya-ai',
                     isActive: currentRoute.startsWith('/maya-ai')),
