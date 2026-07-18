@@ -22,6 +22,10 @@ dependencies:
   flutter_local_notifications: ^17.1.2
   intl: ^0.20.3
 
+dependency_overrides:
+  objective_c:
+    path: ./mock_objective_c
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
