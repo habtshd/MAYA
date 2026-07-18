@@ -438,6 +438,11 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
       {'icon': Icons.payments_outlined, 'label': 'Finance'},
       {'icon': Icons.build_circle_outlined, 'label': 'Operations'},
       {'icon': Icons.how_to_reg_outlined, 'label': 'Admissions'},
+      {'icon': Icons.apartment, 'label': 'Boarding'},
+      {'icon': Icons.public, 'label': 'Global Assessments'},
+      {'icon': Icons.gavel, 'label': 'Compliance'},
+      {'icon': Icons.campaign, 'label': 'Advancement'},
+      {'icon': Icons.model_training, 'label': 'Staff CPD'},
     ];
 
     const activeColor = Color(0xFFDB8750);
