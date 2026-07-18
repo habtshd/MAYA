@@ -202,7 +202,16 @@ class _MayaAiScreenState extends ConsumerState<MayaAiScreen> {
 
                 // Active Section Body
                 Expanded(
-                  child: _buildSectionContent(),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 1000),
+                      child: SizedBox(
+                        width: double.infinity,
+                        height: double.infinity,
+                        child: _buildSectionContent(),
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),
