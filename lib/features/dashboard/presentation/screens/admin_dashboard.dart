@@ -312,7 +312,9 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               children: [
                 Row(
                   children: [
-                    Image.asset('assets/images/mayaai_logo.png', width: 120, height: 120),
+                    _MayaAnimatedLogo(
+                      child: Image.asset('assets/images/mayaai_logo.png', width: 120, height: 120),
+                    ),
                     const SizedBox(width: 16),
                     const Expanded(
                       child: Column(
@@ -2619,6 +2621,50 @@ class _KpiCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+class _MayaAnimatedLogo extends StatefulWidget {
+  final Widget child;
+  const _MayaAnimatedLogo({required this.child});
+
+  @override
+  State<_MayaAnimatedLogo> createState() => _MayaAnimatedLogoState();
+}
+
+class _MayaAnimatedLogoState extends State<_MayaAnimatedLogo> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 3),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) {
+        // Floating up and down and slightly pulsing scale
+        return Transform.translate(
+          offset: Offset(0, -6 * _controller.value),
+          child: Transform.scale(
+            scale: 1.0 + (0.04 * _controller.value),
+            child: widget.child,
+          ),
+        );
+      },
+      child: widget.child,
     );
   }
 }
