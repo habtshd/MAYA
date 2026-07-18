@@ -65,7 +65,7 @@ class _NotificationListModal extends ConsumerWidget {
     if (text.contains('payment') || text.contains('tuition') || text.contains('fee') || text.contains('\$')) {
       return (icon: Icons.payments_outlined, color: const Color(0xFFDB8750)); // Maya Orange #DB8750
     } else if (text.contains('attendance') || text.contains('absent') || text.contains('flagged')) {
-      return (icon: Icons.check_circle_outline_rounded, color: AppTheme.mayaGreen);
+      return (icon: Icons.check_circle_outline_rounded, color: Colors.green);
     } else if (text.contains('grade') || text.contains('result') || text.contains('academic') || text.contains('science')) {
       return (icon: Icons.workspace_premium_outlined, color: const Color(0xFF3B82F6)); // Modern Blue
     } else if (text.contains('support') || text.contains('iep') || text.contains('counsellor')) {

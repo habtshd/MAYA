@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:maya_flutter/core/theme/app_theme.dart';
 import '../providers/chat_provider.dart';
 
 class ChatRoomScreen extends ConsumerStatefulWidget {
@@ -96,7 +97,7 @@ class _ChatRoomScreenState extends ConsumerState<ChatRoomScreen> {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.send, color: Colors.blue),
+                    icon: const Icon(Icons.send, color: AppTheme.primaryColor),
                     onPressed: () {
                       if (_controller.text.trim().isNotEmpty) {
                         ref

@@ -130,7 +130,7 @@ class AdminProfileDialog extends StatelessWidget {
                           width: 14,
                           height: 14,
                           decoration: BoxDecoration(
-                            color: AppTheme.mayaGreen,
+                            color: Colors.green,
                             shape: BoxShape.circle,
                             border: Border.all(color: theme.scaffoldBackgroundColor, width: 2),
                           ),
@@ -218,7 +218,7 @@ class AdminProfileDialog extends StatelessWidget {
                       _buildOptionTile(
                         context,
                         icon: Icons.lock_outline_rounded,
-                        color: AppTheme.mayaGreen,
+                        color: Colors.green,
                         title: 'Security & MFA',
                         onTap: () => showFeedback('Security & MFA'),
                       ),

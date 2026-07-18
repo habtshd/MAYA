@@ -589,6 +589,11 @@ class DashboardData {
   final ExtracurricularEcaSummary ecaSummary;
   final VisaHrTrackingSummary visaHrTracking;
   final MultilingualCommsSummary commsSummary;
+  final BoardingStats boardingStats;
+  final GlobalAssessments globalAssessments;
+  final MinistryCompliance ministryCompliance;
+  final AdvancementMetrics advancementMetrics;
+  final StaffCPD staffCPD;
 
   List<BrightAiRecommendation> get mayaAiRecommendations => brightAiRecommendations;
 
@@ -620,6 +625,11 @@ class DashboardData {
     required this.ecaSummary,
     required this.visaHrTracking,
     required this.commsSummary,
+    required this.boardingStats,
+    required this.globalAssessments,
+    required this.ministryCompliance,
+    required this.advancementMetrics,
+    required this.staffCPD,
   });
 
   factory DashboardData.fromJson(Map<String, dynamic> json) {
@@ -689,6 +699,11 @@ class DashboardData {
       ecaSummary: ExtracurricularEcaSummary.fromJson(json['ecaSummary'] as Map<String, dynamic>?),
       visaHrTracking: VisaHrTrackingSummary.fromJson(json['visaHrTracking'] as Map<String, dynamic>?),
       commsSummary: MultilingualCommsSummary.fromJson(json['commsSummary'] as Map<String, dynamic>?),
+      boardingStats: BoardingStats.fromJson(json['boardingStats'] as Map<String, dynamic>?),
+      globalAssessments: GlobalAssessments.fromJson(json['globalAssessments'] as Map<String, dynamic>?),
+      ministryCompliance: MinistryCompliance.fromJson(json['ministryCompliance'] as Map<String, dynamic>?),
+      advancementMetrics: AdvancementMetrics.fromJson(json['advancementMetrics'] as Map<String, dynamic>?),
+      staffCPD: StaffCPD.fromJson(json['staffCPD'] as Map<String, dynamic>?),
     );
   }
 }
@@ -859,6 +874,121 @@ class MultilingualCommsSummary {
       activeBroadcasts: (json['activeBroadcasts'] as num?)?.toInt() ?? 3,
       languagesSupported: (json['languagesSupported'] as num?)?.toInt() ?? 5,
       pendingTranslations: (json['pendingTranslations'] as num?)?.toInt() ?? 2,
+    );
+  }
+}
+
+class BoardingStats {
+  final int totalCapacity;
+  final int currentOccupancy;
+  final int activeExeats;
+  final int pastoralFlags;
+
+  BoardingStats({
+    required this.totalCapacity,
+    required this.currentOccupancy,
+    required this.activeExeats,
+    required this.pastoralFlags,
+  });
+
+  factory BoardingStats.fromJson(Map<String, dynamic>? json) {
+    return BoardingStats(
+      totalCapacity: json?['totalCapacity'] as int? ?? 150,
+      currentOccupancy: json?['currentOccupancy'] as int? ?? 135,
+      activeExeats: json?['activeExeats'] as int? ?? 12,
+      pastoralFlags: json?['pastoralFlags'] as int? ?? 3,
+    );
+  }
+}
+
+class GlobalAssessments {
+  final double mapMathPercentile;
+  final double mapReadingPercentile;
+  final double cat4MeanSAS;
+  final String nextTestingWindow;
+
+  GlobalAssessments({
+    required this.mapMathPercentile,
+    required this.mapReadingPercentile,
+    required this.cat4MeanSAS,
+    required this.nextTestingWindow,
+  });
+
+  factory GlobalAssessments.fromJson(Map<String, dynamic>? json) {
+    return GlobalAssessments(
+      mapMathPercentile: (json?['mapMathPercentile'] as num?)?.toDouble() ?? 82.5,
+      mapReadingPercentile: (json?['mapReadingPercentile'] as num?)?.toDouble() ?? 78.4,
+      cat4MeanSAS: (json?['cat4MeanSAS'] as num?)?.toDouble() ?? 112.0,
+      nextTestingWindow: json?['nextTestingWindow'] as String? ?? 'Oct 15 - Oct 25',
+    );
+  }
+}
+
+class MinistryCompliance {
+  final double expatRatio;
+  final double localRatio;
+  final String nextAuditDate;
+  final bool isHostLanguageCompliant;
+
+  MinistryCompliance({
+    required this.expatRatio,
+    required this.localRatio,
+    required this.nextAuditDate,
+    required this.isHostLanguageCompliant,
+  });
+
+  factory MinistryCompliance.fromJson(Map<String, dynamic>? json) {
+    return MinistryCompliance(
+      expatRatio: (json?['expatRatio'] as num?)?.toDouble() ?? 75.0,
+      localRatio: (json?['localRatio'] as num?)?.toDouble() ?? 25.0,
+      nextAuditDate: json?['nextAuditDate'] as String? ?? '2027-02-14',
+      isHostLanguageCompliant: json?['isHostLanguageCompliant'] as bool? ?? true,
+    );
+  }
+}
+
+class AdvancementMetrics {
+  final double annualFundTarget;
+  final double annualFundRaised;
+  final double endowmentTotal;
+  final double alumniEngagementRate;
+
+  AdvancementMetrics({
+    required this.annualFundTarget,
+    required this.annualFundRaised,
+    required this.endowmentTotal,
+    required this.alumniEngagementRate,
+  });
+
+  factory AdvancementMetrics.fromJson(Map<String, dynamic>? json) {
+    return AdvancementMetrics(
+      annualFundTarget: (json?['annualFundTarget'] as num?)?.toDouble() ?? 2500000.0,
+      annualFundRaised: (json?['annualFundRaised'] as num?)?.toDouble() ?? 1850000.0,
+      endowmentTotal: (json?['endowmentTotal'] as num?)?.toDouble() ?? 45000000.0,
+      alumniEngagementRate: (json?['alumniEngagementRate'] as num?)?.toDouble() ?? 34.5,
+    );
+  }
+}
+
+class StaffCPD {
+  final double annualBudget;
+  final double budgetSpent;
+  final int ibWorkshopsAttended;
+  final int certificationsPending;
+
+  StaffCPD({
+    required this.annualBudget,
+    required this.budgetSpent,
+    required this.ibWorkshopsAttended,
+    required this.certificationsPending,
+  });
+
+  factory StaffCPD.fromJson(Map<String, dynamic>? json) {
+    return StaffCPD(
+      annualBudget: (json?['annualBudget'] as num?)?.toDouble() ?? 120000.0,
+      budgetSpent: (json?['budgetSpent'] as num?)?.toDouble() ?? 75500.0,
+      ibWorkshopsAttended: json?['ibWorkshopsAttended'] as int? ?? 42,
+      certificationsPending: json?['certificationsPending'] as int? ?? 14,
     );
   }
 }

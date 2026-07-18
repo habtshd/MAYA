@@ -52,13 +52,12 @@ class MayaColors extends ThemeExtension<MayaColors> {
 
 class AppTheme {
   // Brand colors
-  static const _primaryValue = 0xFF803B83; // Maya Purple
+  static const _primaryValue = 0xFFCD7F32; // Bronze Brand Color
   static const primaryColor = Color(_primaryValue);
   
-  static const mayaGreen = Color(0xFF70B35B);
-  static const mayaOrange = Color(0xFFE98243);
-  static const mayaMutedPurple = Color(0xFFA07CA1);
-  static const textSelection = Color(0xFFE58D52);
+  static const bronzeLight = Color(0xFFE3A869);
+  static const bronzeDark = Color(0xFF8B5A2B);
+  static const textSelection = bronzeLight;
 
   static final lightTheme = ThemeData(
     useMaterial3: true,
@@ -76,12 +75,12 @@ class AppTheme {
     ),
     extensions: const <ThemeExtension<dynamic>>[
       MayaColors(
-        primarySoft: Color(0xFFF3E8F4), // Light purple tint
-        success: mayaGreen,
-        warning: mayaOrange,
+        primarySoft: Color(0xFFF0E6D2), // Light bronze tint
+        success: Colors.green,
+        warning: bronzeLight,
         destructive: Color(0xFFEF4444),
-        info: mayaMutedPurple,
-        gold: mayaOrange,
+        info: primaryColor,
+        gold: primaryColor,
       ),
     ],
   );
@@ -102,12 +101,12 @@ class AppTheme {
     ),
     extensions: const <ThemeExtension<dynamic>>[
       MayaColors(
-        primarySoft: Color(0xFF2C2430), // Darker purple tint
-        success: mayaGreen,
-        warning: mayaOrange,
+        primarySoft: Color(0xFF382A1D), // Darker bronze tint
+        success: Colors.green,
+        warning: bronzeLight,
         destructive: Color(0xFFEF4444),
-        info: mayaMutedPurple,
-        gold: mayaOrange,
+        info: primaryColor,
+        gold: primaryColor,
       ),
     ],
   );

@@ -221,15 +221,15 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
-              _buildQuickActionChip(context, Icons.person_add_outlined, '+ Add Student', AppTheme.mayaOrange, () {}),
-              _buildQuickActionChip(context, Icons.badge_outlined, '+ Add Teacher', AppTheme.mayaGreen, () {}),
-              _buildQuickActionChip(context, Icons.how_to_reg_outlined, '+ View Admissions Waitlist', Colors.deepPurple, () {}),
-              _buildQuickActionChip(context, Icons.campaign_outlined, '+ Create Announcement', Colors.purple, () {}),
+              _buildQuickActionChip(context, Icons.person_add_outlined, '+ Add Student', AppTheme.primaryColor, () {}),
+              _buildQuickActionChip(context, Icons.badge_outlined, '+ Add Teacher', Colors.green, () {}),
+              _buildQuickActionChip(context, Icons.how_to_reg_outlined, '+ View Admissions Waitlist', AppTheme.primaryColor, () {}),
+              _buildQuickActionChip(context, Icons.campaign_outlined, '+ Create Announcement', AppTheme.primaryColor, () {}),
               _buildQuickActionChip(context, Icons.warning_amber_rounded, '+ Trigger Emergency Broadcast', Colors.redAccent, () {}),
-              _buildQuickActionChip(context, Icons.flight_takeoff_outlined, '+ Approve Excursion', Colors.indigo, () {}),
-              _buildQuickActionChip(context, Icons.event_note_outlined, '+ Create Schedule', Colors.blue, () {}),
-              _buildQuickActionChip(context, Icons.payments_outlined, '+ Record Payment', Colors.teal, () {}),
-              _buildQuickActionChip(context, Icons.send_outlined, '+ Send Message', Colors.amber.shade800, () {}),
+              _buildQuickActionChip(context, Icons.flight_takeoff_outlined, '+ Approve Excursion', AppTheme.primaryColor, () {}),
+              _buildQuickActionChip(context, Icons.event_note_outlined, '+ Create Schedule', AppTheme.primaryColor, () {}),
+              _buildQuickActionChip(context, Icons.payments_outlined, '+ Record Payment', AppTheme.primaryColor, () {}),
+              _buildQuickActionChip(context, Icons.send_outlined, '+ Send Message', AppTheme.primaryColor, () {}),
             ],
           ),
         ),
@@ -281,7 +281,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
   Widget _buildMayaAiBanner(BuildContext context, ThemeData theme, MayaColors colors, DashboardData data) {
     final isDark = theme.brightness == Brightness.dark;
     final aiCardBg = isDark ? const Color(0xFF1E2430) : const Color(0xFFF0F5FF);
-    final aiBorder = isDark ? Colors.blue.withValues(alpha: 0.3) : const Color(0xFF3B82F6).withValues(alpha: 0.3);
+    final aiBorder = isDark ? AppTheme.primaryColor.withValues(alpha: 0.3) : AppTheme.primaryColor.withValues(alpha: 0.3);
 
     final selectedRec = data.mayaAiRecommendations.firstWhere(
       (r) => r.query == _selectedAiQuery,
@@ -298,7 +298,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           border: Border.all(color: aiBorder, width: 1.5),
           boxShadow: [
             BoxShadow(
-              color: Colors.blue.withValues(alpha: 0.06),
+              color: AppTheme.primaryColor.withValues(alpha: 0.06),
               blurRadius: 15,
               offset: const Offset(0, 5),
             ),
@@ -312,7 +312,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
+                    color: AppTheme.primaryColor.withValues(alpha: 0.15),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(Icons.auto_awesome, color: Color(0xFF3B82F6), size: 20),
@@ -347,7 +347,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                     child: ChoiceChip(
                       label: Text(rec.query, style: TextStyle(fontSize: 12, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal)),
                       selected: isSelected,
-                      selectedColor: const Color(0xFF3B82F6),
+                      selectedColor: AppTheme.primaryColor,
                       labelStyle: TextStyle(color: isSelected ? Colors.white : theme.textTheme.bodyMedium?.color),
                       backgroundColor: theme.cardColor,
                       onSelected: (val) {
@@ -369,8 +369,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   color: selectedRec.severity == 'critical'
                       ? Colors.red.withValues(alpha: 0.4)
                       : selectedRec.severity == 'warning'
-                          ? AppTheme.mayaOrange.withValues(alpha: 0.4)
-                          : Colors.blue.withValues(alpha: 0.3),
+                          ? AppTheme.primaryColor.withValues(alpha: 0.4)
+                          : AppTheme.primaryColor.withValues(alpha: 0.3),
                 ),
               ),
               child: Row(
@@ -385,8 +385,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                     color: selectedRec.severity == 'critical'
                         ? Colors.red
                         : selectedRec.severity == 'warning'
-                            ? AppTheme.mayaOrange
-                            : const Color(0xFF3B82F6),
+                            ? AppTheme.primaryColor
+                            : AppTheme.primaryColor,
                     size: 20,
                   ),
                   const SizedBox(width: 12),
@@ -410,7 +410,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: selectedRec.severity == 'critical' ? Colors.red : const Color(0xFF3B82F6),
+                      backgroundColor: selectedRec.severity == 'critical' ? Colors.red : AppTheme.primaryColor,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                       minimumSize: Size.zero,
@@ -516,6 +516,16 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         return _buildTab6Operations(context, data, colors, theme);
       case 8:
         return _buildTab8Admissions(context, data, colors, theme);
+      case 9:
+        return _buildTab9Boarding(context, data, colors, theme);
+      case 10:
+        return _buildTab10GlobalAssessments(context, data, colors, theme);
+      case 11:
+        return _buildTab11MinistryCompliance(context, data, colors, theme);
+      case 12:
+        return _buildTab12Advancement(context, data, colors, theme);
+      case 13:
+        return _buildTab13StaffCPD(context, data, colors, theme);
       default:
         return _buildTab0SchoolHealth(context, data, colors, theme);
     }
@@ -586,13 +596,13 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: AppTheme.mayaOrange.withValues(alpha: 0.1),
+            color: AppTheme.primaryColor.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppTheme.mayaOrange.withValues(alpha: 0.4)),
+            border: Border.all(color: AppTheme.primaryColor.withValues(alpha: 0.4)),
           ),
           child: Row(
             children: [
-              const Icon(Icons.analytics_outlined, color: AppTheme.mayaOrange, size: 24),
+              Icon(Icons.analytics_outlined, color: AppTheme.primaryColor, size: 24),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -606,7 +616,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               ),
               ElevatedButton(
                 onPressed: () {},
-                style: ElevatedButton.styleFrom(backgroundColor: AppTheme.mayaOrange, foregroundColor: Colors.white),
+                style: ElevatedButton.styleFrom(backgroundColor: AppTheme.primaryColor, foregroundColor: Colors.white),
                 child: const Text('Review Grade 6 Math'),
               ),
             ],
@@ -632,8 +642,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   formatValue: (v) => v.toInt().toString(),
                   hint: 'Performing above grade tier',
                   icon: Icons.trending_up,
-                  tint: AppTheme.mayaGreen,
-                  iconColor: AppTheme.mayaGreen,
+                  tint: Colors.green,
+                  iconColor: Colors.green,
                 ),
                 _KpiCard(
                   title: 'Students Below Expected Level',
@@ -650,8 +660,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   formatValue: (v) => v.toInt().toString(),
                   hint: 'Active tutoring caseload',
                   icon: Icons.priority_high,
-                  tint: AppTheme.mayaOrange,
-                  iconColor: AppTheme.mayaOrange,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
                 ),
                 _KpiCard(
                   title: 'Math Performance Change',
@@ -659,8 +669,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   formatValue: (v) => '${data.academicIntelligence.mathPerformanceChange.isNegative ? "-" : "+"}${v.toStringAsFixed(1)}%',
                   hint: 'Compared to previous term',
                   icon: Icons.calculate_outlined,
-                  tint: Colors.blue,
-                  iconColor: Colors.blue,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
                 ),
               ],
             );
@@ -685,8 +695,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   formatValue: (v) => '${data.multiCurriculum.ibStudents} / ${data.multiCurriculum.igcseStudents} / ${data.multiCurriculum.apStudents}',
                   hint: data.multiCurriculum.highlight,
                   icon: Icons.public,
-                  tint: Colors.indigo,
-                  iconColor: Colors.indigo,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
                 ),
                 _KpiCard(
                   title: 'University Offers',
@@ -694,8 +704,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   formatValue: (v) => v.toInt().toString(),
                   hint: '${data.universityStats.earlyAdmissions} Early Admissions',
                   icon: Icons.school_outlined,
-                  tint: Colors.purple,
-                  iconColor: Colors.purple,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
                 ),
                 _KpiCard(
                   title: 'Top Destinations',
@@ -703,8 +713,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   formatValue: (v) => data.universityStats.topDestinations,
                   hint: 'Global university spread',
                   icon: Icons.map_outlined,
-                  tint: Colors.teal,
-                  iconColor: Colors.teal,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
                 ),
               ],
             );
@@ -742,19 +752,19 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                         children: [
                           Row(
                             children: [
-                              const Icon(Icons.co_present_outlined, color: AppTheme.mayaGreen, size: 22),
+                              const Icon(Icons.co_present_outlined, color: Colors.green, size: 22),
                               const SizedBox(width: 10),
                               Text('Teacher & Staff Performance', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
                             ],
                           ),
                           const SizedBox(height: 16),
-                          _buildProgressRow(context, 'Lesson Plans Submitted', data.staffSummary.lessonPlansSubmitted, AppTheme.mayaGreen),
+                          _buildProgressRow(context, 'Lesson Plans Submitted', data.staffSummary.lessonPlansSubmitted, Colors.green),
                           const SizedBox(height: 12),
-                          _buildProgressRow(context, 'Reports Submitted', data.staffSummary.reportsSubmitted, AppTheme.mayaOrange),
+                          _buildProgressRow(context, 'Reports Submitted', data.staffSummary.reportsSubmitted, AppTheme.primaryColor),
                           const SizedBox(height: 12),
-                          _buildProgressRow(context, 'Staff Attendance', data.staffSummary.staffAttendance, Colors.blue),
+                          _buildProgressRow(context, 'Staff Attendance', data.staffSummary.staffAttendance, AppTheme.primaryColor),
                           const SizedBox(height: 12),
-                          _buildProgressRow(context, 'Class Coverage Rate', data.staffSummary.classCoverageRate.toDouble(), Colors.teal),
+                          _buildProgressRow(context, 'Class Coverage Rate', data.staffSummary.classCoverageRate.toDouble(), AppTheme.primaryColor),
                         ],
                       ),
                     ),
@@ -769,7 +779,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                         children: [
                           Row(
                             children: [
-                              const Icon(Icons.language_outlined, color: Colors.purple, size: 22),
+                              Icon(Icons.language_outlined, color: AppTheme.primaryColor, size: 22),
                               const SizedBox(width: 10),
                               Text('Multilingual & International Community', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
                             ],
@@ -778,9 +788,9 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceAround,
                             children: [
-                              _buildStatTile(context, '${data.internationalStats.nationalities}', 'Nationalities represented', Colors.purple),
-                              _buildStatTile(context, '${data.internationalStats.homeLanguages}', 'Home languages', Colors.indigo),
-                              _buildStatTile(context, '${data.internationalStats.ealStudents}', 'EAL / ESL Students', AppTheme.mayaOrange),
+                              _buildStatTile(context, '${data.internationalStats.nationalities}', 'Nationalities represented', AppTheme.primaryColor),
+                              _buildStatTile(context, '${data.internationalStats.homeLanguages}', 'Home languages', AppTheme.primaryColor),
+                              _buildStatTile(context, '${data.internationalStats.ealStudents}', 'EAL / ESL Students', AppTheme.primaryColor),
                             ],
                           ),
                         ],
@@ -797,7 +807,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                         children: [
                           Row(
                             children: [
-                              const Icon(Icons.badge_outlined, color: Colors.blueAccent, size: 22),
+                              Icon(Icons.badge_outlined, color: AppTheme.primaryColor, size: 22),
                               const SizedBox(width: 10),
                               Text('Visa & HR Tracking', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
                             ],
@@ -807,8 +817,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceAround,
                             children: [
                               _buildStatTile(context, '${data.visaHrTracking.expiringVisas30Days}', 'Visas Expiring (30d)', Colors.redAccent),
-                              _buildStatTile(context, '${data.visaHrTracking.pendingContractRenewals}', 'Pending Contracts', AppTheme.mayaOrange),
-                              _buildStatTile(context, '✓', data.visaHrTracking.housingAllowancesStatus, Colors.blueAccent),
+                              _buildStatTile(context, '${data.visaHrTracking.pendingContractRenewals}', 'Pending Contracts', AppTheme.primaryColor),
+                              _buildStatTile(context, '✓', data.visaHrTracking.housingAllowancesStatus, AppTheme.primaryColor),
                             ],
                           ),
                         ],
@@ -834,37 +844,37 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                         children: [
                           Row(
                             children: [
-                              const Icon(Icons.family_restroom_outlined, color: AppTheme.mayaOrange, size: 22),
+                              Icon(Icons.family_restroom_outlined, color: AppTheme.primaryColor, size: 22),
                               const SizedBox(width: 10),
                               Text('Parent Engagement Analytics', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
                             ],
                           ),
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                            decoration: BoxDecoration(color: AppTheme.mayaOrange.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(12)),
-                            child: Text('Score: ${data.healthInfo.parentSatisfaction}%', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: AppTheme.mayaOrange)),
+                            decoration: BoxDecoration(color: AppTheme.primaryColor.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(12)),
+                            child: Text('Score: ${data.healthInfo.parentSatisfaction}%', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: AppTheme.primaryColor)),
                           ),
                         ],
                       ),
                       const SizedBox(height: 16),
                       const Text('International schools require active parent portal participation and communication tracking.', style: TextStyle(fontSize: 13, color: Colors.grey)),
                       const SizedBox(height: 20),
-                      _buildProgressRow(context, 'Parent Portal Active Usage', 88.0, AppTheme.mayaGreen),
+                      _buildProgressRow(context, 'Parent Portal Active Usage', 88.0, Colors.green),
                       const SizedBox(height: 12),
-                      _buildProgressRow(context, 'Announcement View Rate', 92.5, Colors.blue),
+                      _buildProgressRow(context, 'Announcement View Rate', 92.5, AppTheme.primaryColor),
                       const SizedBox(height: 12),
-                      _buildProgressRow(context, 'Parent Meeting Attendance', 84.0, AppTheme.mayaOrange),
+                      _buildProgressRow(context, 'Parent Meeting Attendance', 84.0, AppTheme.primaryColor),
                       const SizedBox(height: 12),
-                      _buildProgressRow(context, 'Satisfaction Survey Score', data.healthInfo.parentSatisfaction, Colors.purple),
+                      _buildProgressRow(context, 'Satisfaction Survey Score', data.healthInfo.parentSatisfaction, AppTheme.primaryColor),
                       const SizedBox(height: 24),
                       Text('Multilingual Communications', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
                       const SizedBox(height: 12),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
-                          _buildStatTile(context, '${data.commsSummary.activeBroadcasts}', 'Active Broadcasts', Colors.indigo),
-                          _buildStatTile(context, '${data.commsSummary.languagesSupported}', 'Languages Supported', Colors.purple),
-                          _buildStatTile(context, '${data.commsSummary.pendingTranslations}', 'Pending Translations', AppTheme.mayaOrange),
+                          _buildStatTile(context, '${data.commsSummary.activeBroadcasts}', 'Active Broadcasts', AppTheme.primaryColor),
+                          _buildStatTile(context, '${data.commsSummary.languagesSupported}', 'Languages Supported', AppTheme.primaryColor),
+                          _buildStatTile(context, '${data.commsSummary.pendingTranslations}', 'Pending Translations', AppTheme.primaryColor),
                         ],
                       ),
                     ],
@@ -944,8 +954,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   formatValue: (v) => v.toInt().toString(),
                   hint: 'Assigned to safeguarding lead',
                   icon: Icons.search,
-                  tint: AppTheme.mayaOrange,
-                  iconColor: AppTheme.mayaOrange,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
                 ),
                 _KpiCard(
                   title: 'Resolved This Month',
@@ -953,8 +963,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   formatValue: (v) => v.toInt().toString(),
                   hint: 'Closed and archived securely',
                   icon: Icons.check_circle_outline,
-                  tint: AppTheme.mayaGreen,
-                  iconColor: AppTheme.mayaGreen,
+                  tint: Colors.green,
+                  iconColor: Colors.green,
                 ),
               ],
             );
@@ -1003,8 +1013,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   formatValue: (v) => v.toInt().toString(),
                   hint: 'Active learning support',
                   icon: Icons.psychology_outlined,
-                  tint: Colors.purple,
-                  iconColor: Colors.purple,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
                 ),
                 _KpiCard(
                   title: 'Active IEPs (Individual Plans)',
@@ -1012,8 +1022,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   formatValue: (v) => v.toInt().toString(),
                   hint: 'Collaborative parent plans',
                   icon: Icons.assignment_turned_in_outlined,
-                  tint: AppTheme.mayaGreen,
-                  iconColor: AppTheme.mayaGreen,
+                  tint: Colors.green,
+                  iconColor: Colors.green,
                 ),
                 _KpiCard(
                   title: 'Pending IEP Reviews',
@@ -1021,8 +1031,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   formatValue: (v) => v.toInt().toString(),
                   hint: 'Scheduled this week',
                   icon: Icons.pending_actions,
-                  tint: AppTheme.mayaOrange,
-                  iconColor: AppTheme.mayaOrange,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
                 ),
               ],
             );
@@ -1038,7 +1048,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.accessibility_new, color: Colors.purple, size: 22),
+                    Icon(Icons.accessibility_new, color: AppTheme.primaryColor, size: 22),
                     const SizedBox(width: 10),
                     Text('Inclusion Summary & Therapy Schedules', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
                   ],
@@ -1064,13 +1074,13 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: AppTheme.mayaOrange.withValues(alpha: 0.1),
+            color: AppTheme.primaryColor.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppTheme.mayaOrange.withValues(alpha: 0.4)),
+            border: Border.all(color: AppTheme.primaryColor.withValues(alpha: 0.4)),
           ),
           child: Row(
             children: [
-              const Icon(Icons.folder_shared_outlined, color: AppTheme.mayaOrange, size: 24),
+              Icon(Icons.folder_shared_outlined, color: AppTheme.primaryColor, size: 24),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -1084,7 +1094,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               ),
               ElevatedButton(
                 onPressed: () {},
-                style: ElevatedButton.styleFrom(backgroundColor: AppTheme.mayaOrange, foregroundColor: Colors.white),
+                style: ElevatedButton.styleFrom(backgroundColor: AppTheme.primaryColor, foregroundColor: Colors.white),
                 child: const Text('Review 5 Documents'),
               ),
             ],
@@ -1107,13 +1117,13 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: AppTheme.mayaGreen.withValues(alpha: 0.1),
+            color: Colors.green.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppTheme.mayaGreen.withValues(alpha: 0.4)),
+            border: Border.all(color: Colors.green.withValues(alpha: 0.4)),
           ),
           child: Row(
             children: [
-              const Icon(Icons.directions_bus_filled_outlined, color: AppTheme.mayaGreen, size: 28),
+              const Icon(Icons.directions_bus_filled_outlined, color: Colors.green, size: 28),
               const SizedBox(width: 16),
               Expanded(
                 child: Column(
@@ -1121,13 +1131,13 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   children: [
                     const Text('Live Transportation Status & Bus GPS', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
                     const SizedBox(height: 4),
-                    Text(data.operationsSummary.liveBusStatus, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppTheme.mayaGreen)),
+                    Text(data.operationsSummary.liveBusStatus, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.green)),
                   ],
                 ),
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(color: AppTheme.mayaGreen, borderRadius: BorderRadius.circular(20)),
+                decoration: BoxDecoration(color: Colors.green, borderRadius: BorderRadius.circular(20)),
                 child: const Text('Live GPS Active', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
               ),
             ],
@@ -1153,8 +1163,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   formatValue: (v) => v.toInt().toString(),
                   hint: 'Facilities & HVAC tickets',
                   icon: Icons.handyman_outlined,
-                  tint: AppTheme.mayaOrange,
-                  iconColor: AppTheme.mayaOrange,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
                 ),
                 _KpiCard(
                   title: 'Available Classrooms Today',
@@ -1162,8 +1172,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   formatValue: (v) => v.toInt().toString(),
                   hint: 'Ready for overflow sessions',
                   icon: Icons.meeting_room_outlined,
-                  tint: AppTheme.mayaGreen,
-                  iconColor: AppTheme.mayaGreen,
+                  tint: Colors.green,
+                  iconColor: Colors.green,
                 ),
                 _KpiCard(
                   title: 'Equipment & IT Issues',
@@ -1171,8 +1181,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   formatValue: (v) => v.toInt().toString(),
                   hint: 'Projectors & smartboards',
                   icon: Icons.computer,
-                  tint: Colors.blue,
-                  iconColor: Colors.blue,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
                 ),
               ],
             );
@@ -1197,8 +1207,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   formatValue: (v) => v.toInt().toString(),
                   hint: 'After-school activities running',
                   icon: Icons.sports_basketball_outlined,
-                  tint: Colors.purple,
-                  iconColor: Colors.purple,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
                 ),
                 _KpiCard(
                   title: 'Student Participation',
@@ -1206,8 +1216,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   formatValue: (v) => '${v.toInt()}%',
                   hint: 'Students in at least 1 ECA',
                   icon: Icons.group_outlined,
-                  tint: Colors.teal,
-                  iconColor: Colors.teal,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
                 ),
                 _KpiCard(
                   title: 'Pending Trip Consents',
@@ -1215,8 +1225,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   formatValue: (v) => v.toInt().toString(),
                   hint: 'Awaiting parent approval',
                   icon: Icons.flight_takeoff,
-                  tint: AppTheme.mayaOrange,
-                  iconColor: AppTheme.mayaOrange,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
                 ),
               ],
             );
@@ -1273,7 +1283,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
             'format': (double v) => '${v.toStringAsFixed(1)}%',
             'hint': '+${data.kpis.attendanceTrend}% vs last week',
             'icon': Icons.check_circle_outline,
-            'color': AppTheme.mayaGreen,
+            'color': Colors.green,
           },
           {
             'title': 'Pending Fees',
@@ -1281,7 +1291,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
             'format': (double v) => '\$${v.toInt()}',
             'hint': '${data.kpis.pendingPayments} accounts pending',
             'icon': Icons.payments_outlined,
-            'color': AppTheme.mayaOrange,
+            'color': AppTheme.primaryColor,
           },
           {
             'title': 'Open Tasks & Alerts',
@@ -1289,7 +1299,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
             'format': (double v) => v.toInt().toString(),
             'hint': '3 critical action items',
             'icon': Icons.assignment_outlined,
-            'color': AppTheme.mayaOrange,
+            'color': AppTheme.primaryColor,
           },
           {
             'title': 'Teachers & Staff',
@@ -1297,7 +1307,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
             'format': (double v) => v.toInt().toString(),
             'hint': 'On duty across 4 divisions',
             'icon': Icons.people_outline,
-            'color': Colors.purple,
+            'color': AppTheme.primaryColor,
           },
           {
             'title': 'Upcoming Events',
@@ -1305,7 +1315,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
             'format': (double v) => v.toInt().toString(),
             'hint': 'Next: Parent-Teacher Meeting',
             'icon': Icons.event_outlined,
-            'color': Colors.blue,
+            'color': AppTheme.primaryColor,
           },
           {
             'title': 'Attention Required',
@@ -1321,7 +1331,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
             'format': (double v) => v.toInt().toString(),
             'hint': 'In session right now',
             'icon': Icons.class_outlined,
-            'color': Colors.teal,
+            'color': AppTheme.primaryColor,
           },
         ];
 
@@ -1455,7 +1465,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.notification_important_outlined, color: AppTheme.mayaOrange, size: 22),
+                      Icon(Icons.notification_important_outlined, color: AppTheme.primaryColor, size: 22),
                       const SizedBox(width: 10),
                       Text('Important Alerts & Actions', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
                     ],
@@ -1490,9 +1500,9 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                       children: [
                         Expanded(child: _buildAlertColumn(context, 'Critical', data.alertsCategorized.critical, Colors.red)),
                         const SizedBox(width: 16),
-                        Expanded(child: _buildAlertColumn(context, 'Needs Attention', data.alertsCategorized.needsAttention, AppTheme.mayaOrange)),
+                        Expanded(child: _buildAlertColumn(context, 'Needs Attention', data.alertsCategorized.needsAttention, AppTheme.primaryColor)),
                         const SizedBox(width: 16),
-                        Expanded(child: _buildAlertColumn(context, 'Completed', data.alertsCategorized.completed, AppTheme.mayaGreen)),
+                        Expanded(child: _buildAlertColumn(context, 'Completed', data.alertsCategorized.completed, Colors.green)),
                       ],
                     );
                   } else {
@@ -1501,9 +1511,9 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                             children: [
                               _buildAlertColumn(context, 'Critical', data.alertsCategorized.critical, Colors.red),
                               const SizedBox(height: 16),
-                              _buildAlertColumn(context, 'Needs Attention', data.alertsCategorized.needsAttention, AppTheme.mayaOrange),
+                              _buildAlertColumn(context, 'Needs Attention', data.alertsCategorized.needsAttention, AppTheme.primaryColor),
                               const SizedBox(height: 16),
-                              _buildAlertColumn(context, 'Completed', data.alertsCategorized.completed, AppTheme.mayaGreen),
+                              _buildAlertColumn(context, 'Completed', data.alertsCategorized.completed, Colors.green),
                             ],
                           )
                         : _buildAlertColumn(context, 'Critical (${data.alertsCategorized.critical.length})', data.alertsCategorized.critical, Colors.red);
@@ -1567,7 +1577,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.schedule, color: AppTheme.mayaOrange, size: 20),
+                    Icon(Icons.schedule, color: AppTheme.primaryColor, size: 20),
                     const SizedBox(width: 10),
                     Text('Today\'s School Schedule', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
                   ],
@@ -1607,7 +1617,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color: item.status == 'In Progress' ? AppTheme.mayaGreen.withValues(alpha: 0.15) : Colors.grey.withValues(alpha: 0.15),
+                      color: item.status == 'In Progress' ? Colors.green.withValues(alpha: 0.15) : Colors.grey.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
@@ -1615,7 +1625,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
-                        color: item.status == 'In Progress' ? AppTheme.mayaGreen : Colors.grey[700],
+                        color: item.status == 'In Progress' ? Colors.green : Colors.grey[700],
                       ),
                     ),
                   ),
@@ -1638,7 +1648,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           children: [
             Row(
               children: [
-                const Icon(Icons.co_present_outlined, color: AppTheme.mayaOrange, size: 20),
+                Icon(Icons.co_present_outlined, color: AppTheme.primaryColor, size: 20),
                 const SizedBox(width: 10),
                 Text('Attendance Overview & Analytics', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
               ],
@@ -1647,9 +1657,9 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                _buildStatTile(context, '${data.attendanceStats.present}', 'Present', AppTheme.mayaGreen),
+                _buildStatTile(context, '${data.attendanceStats.present}', 'Present', Colors.green),
                 _buildStatTile(context, '${data.attendanceStats.absent}', 'Absent', Colors.red),
-                _buildStatTile(context, '${data.attendanceStats.late}', 'Late', AppTheme.mayaOrange),
+                _buildStatTile(context, '${data.attendanceStats.late}', 'Late', AppTheme.primaryColor),
               ],
             ),
             const SizedBox(height: 20),
@@ -1685,7 +1695,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           children: [
             Row(
               children: [
-                const Icon(Icons.people_outline, color: AppTheme.mayaOrange, size: 20),
+                Icon(Icons.people_outline, color: AppTheme.primaryColor, size: 20),
                 const SizedBox(width: 10),
                 Text('Student Overview', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
               ],
@@ -1708,8 +1718,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                     borderRadius: BorderRadius.circular(4),
                     child: LinearProgressIndicator(
                       value: item.value / 100.0,
-                      backgroundColor: AppTheme.mayaOrange.withValues(alpha: 0.15),
-                      valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.mayaOrange),
+                      backgroundColor: AppTheme.primaryColor.withValues(alpha: 0.15),
+                      valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.primaryColor),
                       minHeight: 8,
                     ),
                   ),
@@ -1735,7 +1745,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.account_balance_wallet_outlined, color: AppTheme.mayaOrange, size: 20),
+                    Icon(Icons.account_balance_wallet_outlined, color: AppTheme.primaryColor, size: 20),
                     const SizedBox(width: 10),
                     Text('Financial Overview', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
                   ],
@@ -1756,9 +1766,9 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               ),
               child: Column(
                 children: [
-                  _buildFinancialRow('Collected This Month', '\$${data.financialOverview.collectedThisMonth.toInt()}', AppTheme.mayaGreen),
+                  _buildFinancialRow('Collected This Month', '\$${data.financialOverview.collectedThisMonth.toInt()}', Colors.green),
                   const Divider(height: 20),
-                  _buildFinancialRow('Pending Payments', '\$${data.financialOverview.pendingPayments.toInt()}', AppTheme.mayaOrange),
+                  _buildFinancialRow('Pending Payments', '\$${data.financialOverview.pendingPayments.toInt()}', AppTheme.primaryColor),
                   const Divider(height: 20),
                   _buildFinancialRow('Overdue Payments', '\$${data.financialOverview.overduePayments.toInt()}', Colors.red),
                 ],
@@ -1770,7 +1780,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               child: ElevatedButton(
                 onPressed: () {},
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.mayaOrange,
+                  backgroundColor: AppTheme.primaryColor,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -1804,7 +1814,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           children: [
             Row(
               children: [
-                const Icon(Icons.history, color: AppTheme.mayaOrange, size: 20),
+                Icon(Icons.history, color: AppTheme.primaryColor, size: 20),
                 const SizedBox(width: 10),
                 Text('Recent Activity', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
               ],
@@ -1817,8 +1827,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                 children: [
                   CircleAvatar(
                     radius: 16,
-                    backgroundColor: AppTheme.mayaOrange.withValues(alpha: 0.15),
-                    child: Icon(_getActivityIcon(act.kind), size: 16, color: AppTheme.mayaOrange),
+                    backgroundColor: AppTheme.primaryColor.withValues(alpha: 0.15),
+                    child: Icon(_getActivityIcon(act.kind), size: 16, color: AppTheme.primaryColor),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -1868,7 +1878,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           children: [
             Row(
               children: [
-                const Icon(Icons.campaign_outlined, color: AppTheme.mayaOrange, size: 20),
+                Icon(Icons.campaign_outlined, color: AppTheme.primaryColor, size: 20),
                 const SizedBox(width: 10),
                 Text('Announcements & Events', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
               ],
@@ -1880,7 +1890,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               decoration: BoxDecoration(
                 color: Theme.of(context).scaffoldBackgroundColor,
                 borderRadius: BorderRadius.circular(8),
-                border: ann.pinned ? Border.all(color: AppTheme.mayaOrange.withValues(alpha: 0.4)) : null,
+                border: ann.pinned ? Border.all(color: AppTheme.primaryColor.withValues(alpha: 0.4)) : null,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1890,7 +1900,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                     children: [
                       Expanded(child: Text(ann.title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13))),
                       if (ann.pinned)
-                        const Icon(Icons.push_pin, size: 14, color: AppTheme.mayaOrange),
+                        const Icon(Icons.push_pin, size: 14, color: AppTheme.primaryColor),
                     ],
                   ),
                   const SizedBox(height: 4),
@@ -1945,7 +1955,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                     prediction: '98.2% Retention Forecast',
                     details: 'AI detects 4 primary students with early absentee signals correlated with Friday transport delays. Actioning bus schedule adjustment reduces risk by 85%.',
                     icon: Icons.timeline,
-                    color: AppTheme.mayaGreen,
+                    color: Colors.green,
                   ),
                 ),
                 SizedBox(
@@ -1956,7 +1966,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                     prediction: '+3.4% Academic Growth Expected',
                     details: 'Grade 6 Mathematics requires targeted intervention before Term 2 exams. Deploying after-school math clinics and AI diagnostic practice quizzes will recover baseline.',
                     icon: Icons.school_outlined,
-                    color: const Color(0xFF3B82F6),
+                    color: AppTheme.primaryColor,
                   ),
                 ),
                 SizedBox(
@@ -1967,7 +1977,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                     prediction: '\$12,450 Pending Recovery',
                     details: 'Automated polite follow-up reminders scheduled via Parent Portal have an estimated 92% recovery rate within 7 business days without administrative friction.',
                     icon: Icons.payments_outlined,
-                    color: AppTheme.mayaOrange,
+                    color: AppTheme.primaryColor,
                   ),
                 ),
               ],
@@ -2009,6 +2019,448 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
       ),
     );
   }
+  // ==========================================
+  // TAB 8: 📝 ADMISSIONS & ENROLLMENT
+  // ==========================================
+  Widget _buildTab8Admissions(BuildContext context, DashboardData data, MayaColors colors, ThemeData theme) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Admissions Pipeline Banner
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: AppTheme.primaryColor.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: AppTheme.primaryColor.withValues(alpha: 0.3)),
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.how_to_reg, color: AppTheme.primaryColor, size: 24),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('Admissions Pipeline Alert', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                    const SizedBox(height: 4),
+                    Text(data.admissionsPipeline.statusAlert, style: const TextStyle(fontSize: 13)),
+                  ],
+                ),
+              ),
+              ElevatedButton(
+                onPressed: () {},
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppTheme.primaryColor,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size(120, 36),
+                ),
+                child: const Text('View Waitlist'),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 24),
+        // Admissions Metrics Grid
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final int crossAxisCount = constraints.maxWidth > 900 ? 3 : (constraints.maxWidth > 600 ? 2 : 1);
+            return GridView.count(
+              crossAxisCount: crossAxisCount,
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+              childAspectRatio: 2.2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                _KpiCard(
+                  title: 'Total Applications',
+                  numericValue: data.admissionsPipeline.totalApplications.toDouble(),
+                  formatValue: (v) => v.toInt().toString(),
+                  hint: 'Active applications',
+                  icon: Icons.assignment_outlined,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
+                ),
+                _KpiCard(
+                  title: 'Waitlist Count',
+                  numericValue: data.admissionsPipeline.waitlistCount.toDouble(),
+                  formatValue: (v) => v.toInt().toString(),
+                  hint: 'Pending availability',
+                  icon: Icons.hourglass_empty,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
+                ),
+                _KpiCard(
+                  title: 'Enrolled This Term',
+                  numericValue: data.admissionsPipeline.enrolledThisTerm.toDouble(),
+                  formatValue: (v) => v.toInt().toString(),
+                  hint: 'Successfully onboarded',
+                  icon: Icons.check_circle_outline,
+                  tint: Colors.green,
+                  iconColor: Colors.green,
+                ),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+
+
+  // ==========================================
+  // TAB 9: 🏢 BOARDING & RESIDENTIAL
+  // ==========================================
+  Widget _buildTab9Boarding(BuildContext context, DashboardData data, MayaColors colors, ThemeData theme) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.apartment, color: AppTheme.primaryColor, size: 24),
+            const SizedBox(width: 12),
+            Text('Boarding & Residential Life', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          ],
+        ),
+        const SizedBox(height: 16),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final crossAxisCount = constraints.maxWidth > 900 ? 4 : (constraints.maxWidth > 600 ? 2 : 1);
+            return GridView.count(
+              crossAxisCount: crossAxisCount,
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+              childAspectRatio: 2.2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                _KpiCard(
+                  title: 'Total Capacity',
+                  numericValue: data.boardingStats.totalCapacity.toDouble(),
+                  formatValue: (v) => v.toInt().toString(),
+                  hint: 'Beds available',
+                  icon: Icons.bed,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
+                ),
+                _KpiCard(
+                  title: 'Current Occupancy',
+                  numericValue: data.boardingStats.currentOccupancy.toDouble(),
+                  formatValue: (v) => v.toInt().toString(),
+                  hint: 'Active boarders',
+                  icon: Icons.sensor_occupied,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
+                ),
+                _KpiCard(
+                  title: 'Active Exeats',
+                  numericValue: data.boardingStats.activeExeats.toDouble(),
+                  formatValue: (v) => v.toInt().toString(),
+                  hint: 'Approved weekend leaves',
+                  icon: Icons.directions_walk,
+                  tint: Colors.green,
+                  iconColor: Colors.green,
+                ),
+                _KpiCard(
+                  title: 'Pastoral Flags',
+                  numericValue: data.boardingStats.pastoralFlags.toDouble(),
+                  formatValue: (v) => v.toInt().toString(),
+                  hint: 'Requires attention',
+                  icon: Icons.flag,
+                  tint: data.boardingStats.pastoralFlags > 0 ? Colors.red : Colors.green,
+                  iconColor: data.boardingStats.pastoralFlags > 0 ? Colors.red : Colors.green,
+                ),
+              ],
+            );
+          }
+        ),
+      ]
+    );
+  }
+
+  // ==========================================
+  // TAB 10: 📊 GLOBAL ASSESSMENTS
+  // ==========================================
+  Widget _buildTab10GlobalAssessments(BuildContext context, DashboardData data, MayaColors colors, ThemeData theme) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.public, color: AppTheme.primaryColor, size: 24),
+            const SizedBox(width: 12),
+            Text('Global Standardized Assessments (MAP/CAT4)', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          ],
+        ),
+        const SizedBox(height: 16),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final crossAxisCount = constraints.maxWidth > 900 ? 3 : (constraints.maxWidth > 600 ? 2 : 1);
+            return GridView.count(
+              crossAxisCount: crossAxisCount,
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+              childAspectRatio: 2.2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                _KpiCard(
+                  title: 'MAP Math Avg Percentile',
+                  numericValue: data.globalAssessments.mapMathPercentile,
+                  formatValue: (v) => '${v.toStringAsFixed(1)}th',
+                  hint: 'Global benchmark comparison',
+                  icon: Icons.calculate,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
+                ),
+                _KpiCard(
+                  title: 'MAP Reading Avg Percentile',
+                  numericValue: data.globalAssessments.mapReadingPercentile,
+                  formatValue: (v) => '${v.toStringAsFixed(1)}th',
+                  hint: 'Global benchmark comparison',
+                  icon: Icons.menu_book,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
+                ),
+                _KpiCard(
+                  title: 'CAT4 Mean SAS',
+                  numericValue: data.globalAssessments.cat4MeanSAS,
+                  formatValue: (v) => v.toStringAsFixed(1),
+                  hint: 'Standard Age Score (avg 100)',
+                  icon: Icons.psychology,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
+                ),
+              ],
+            );
+          }
+        ),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: AppTheme.primaryColor.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            children: [
+              const Icon(Icons.event, color: AppTheme.primaryColor),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'Next Testing Window: ${data.globalAssessments.nextTestingWindow}',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ]
+    );
+  }
+
+  // ==========================================
+  // TAB 11: 🏛️ MINISTRY COMPLIANCE
+  // ==========================================
+  Widget _buildTab11MinistryCompliance(BuildContext context, DashboardData data, MayaColors colors, ThemeData theme) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.gavel, color: AppTheme.primaryColor, size: 24),
+            const SizedBox(width: 12),
+            Text('Ministry & Regulatory Compliance', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          ],
+        ),
+        const SizedBox(height: 16),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final crossAxisCount = constraints.maxWidth > 900 ? 3 : (constraints.maxWidth > 600 ? 2 : 1);
+            return GridView.count(
+              crossAxisCount: crossAxisCount,
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+              childAspectRatio: 2.2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                _KpiCard(
+                  title: 'Expat Student Ratio',
+                  numericValue: data.ministryCompliance.expatRatio,
+                  formatValue: (v) => '${v.toStringAsFixed(1)}%',
+                  hint: 'Foreign nationals',
+                  icon: Icons.flight_land,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
+                ),
+                _KpiCard(
+                  title: 'Local Student Ratio',
+                  numericValue: data.ministryCompliance.localRatio,
+                  formatValue: (v) => '${v.toStringAsFixed(1)}%',
+                  hint: 'Host country nationals',
+                  icon: Icons.home,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
+                ),
+                _KpiCard(
+                  title: 'Host Language Compliance',
+                  numericValue: data.ministryCompliance.isHostLanguageCompliant ? 1 : 0,
+                  formatValue: (v) => v == 1 ? 'Compliant' : 'Warning',
+                  hint: 'Statutory curriculum requirements',
+                  icon: data.ministryCompliance.isHostLanguageCompliant ? Icons.check_circle : Icons.warning,
+                  tint: data.ministryCompliance.isHostLanguageCompliant ? Colors.green : Colors.red,
+                  iconColor: data.ministryCompliance.isHostLanguageCompliant ? Colors.green : Colors.red,
+                ),
+              ],
+            );
+          }
+        ),
+      ]
+    );
+  }
+
+  // ==========================================
+  // TAB 12: 🌍 ADVANCEMENT & ALUMNI
+  // ==========================================
+  Widget _buildTab12Advancement(BuildContext context, DashboardData data, MayaColors colors, ThemeData theme) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.campaign, color: AppTheme.primaryColor, size: 24),
+            const SizedBox(width: 12),
+            Text('Advancement, Fundraising & Alumni', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          ],
+        ),
+        const SizedBox(height: 16),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final crossAxisCount = constraints.maxWidth > 900 ? 4 : (constraints.maxWidth > 600 ? 2 : 1);
+            return GridView.count(
+              crossAxisCount: crossAxisCount,
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+              childAspectRatio: 2.2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                _KpiCard(
+                  title: 'Annual Fund Target',
+                  numericValue: data.advancementMetrics.annualFundTarget,
+                  formatValue: (v) => '\$${(v/1000000).toStringAsFixed(1)}M',
+                  hint: 'Fundraising goal',
+                  icon: Icons.track_changes,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
+                ),
+                _KpiCard(
+                  title: 'Fund Raised',
+                  numericValue: data.advancementMetrics.annualFundRaised,
+                  formatValue: (v) => '\$${(v/1000000).toStringAsFixed(1)}M',
+                  hint: 'Current progress',
+                  icon: Icons.monetization_on,
+                  tint: Colors.green,
+                  iconColor: Colors.green,
+                ),
+                _KpiCard(
+                  title: 'Endowment Total',
+                  numericValue: data.advancementMetrics.endowmentTotal,
+                  formatValue: (v) => '\$${(v/1000000).toStringAsFixed(1)}M',
+                  hint: 'Invested capital',
+                  icon: Icons.account_balance,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
+                ),
+                _KpiCard(
+                  title: 'Alumni Engagement',
+                  numericValue: data.advancementMetrics.alumniEngagementRate,
+                  formatValue: (v) => '${v.toStringAsFixed(1)}%',
+                  hint: 'Active alumni network',
+                  icon: Icons.diversity_3,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
+                ),
+              ],
+            );
+          }
+        ),
+      ]
+    );
+  }
+
+  // ==========================================
+  // TAB 13: 🎓 STAFF CPD & IB TRAINING
+  // ==========================================
+  Widget _buildTab13StaffCPD(BuildContext context, DashboardData data, MayaColors colors, ThemeData theme) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.model_training, color: AppTheme.primaryColor, size: 24),
+            const SizedBox(width: 12),
+            Text('Staff CPD & Certification', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          ],
+        ),
+        const SizedBox(height: 16),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final crossAxisCount = constraints.maxWidth > 900 ? 4 : (constraints.maxWidth > 600 ? 2 : 1);
+            return GridView.count(
+              crossAxisCount: crossAxisCount,
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+              childAspectRatio: 2.2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                _KpiCard(
+                  title: 'Annual CPD Budget',
+                  numericValue: data.staffCPD.annualBudget,
+                  formatValue: (v) => '\$${(v/1000).toStringAsFixed(0)}k',
+                  hint: 'Professional development',
+                  icon: Icons.savings,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
+                ),
+                _KpiCard(
+                  title: 'Budget Spent',
+                  numericValue: data.staffCPD.budgetSpent,
+                  formatValue: (v) => '\$${(v/1000).toStringAsFixed(1)}k',
+                  hint: 'Utilized funds',
+                  icon: Icons.payments,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
+                ),
+                _KpiCard(
+                  title: 'IB/AP Workshops',
+                  numericValue: data.staffCPD.ibWorkshopsAttended.toDouble(),
+                  formatValue: (v) => v.toInt().toString(),
+                  hint: 'Staff trained this year',
+                  icon: Icons.workspace_premium,
+                  tint: AppTheme.primaryColor,
+                  iconColor: AppTheme.primaryColor,
+                ),
+                _KpiCard(
+                  title: 'Certifications Pending',
+                  numericValue: data.staffCPD.certificationsPending.toDouble(),
+                  formatValue: (v) => v.toInt().toString(),
+                  hint: 'Requires renewal',
+                  icon: Icons.hourglass_empty,
+                  tint: Colors.red,
+                  iconColor: Colors.red,
+                ),
+              ],
+            );
+          }
+        ),
+      ]
+    );
+  }
+
 }
 
 class _KpiCard extends StatelessWidget {
@@ -2093,94 +2545,6 @@ class _KpiCard extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-  // ==========================================
-  // TAB 8: 📝 ADMISSIONS & ENROLLMENT
-  // ==========================================
-  Widget _buildTab8Admissions(BuildContext context, DashboardData data, MayaColors colors, ThemeData theme) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Admissions Pipeline Banner
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Colors.deepPurple.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.deepPurple.withValues(alpha: 0.3)),
-          ),
-          child: Row(
-            children: [
-              const Icon(Icons.how_to_reg, color: Colors.deepPurple, size: 24),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('Admissions Pipeline Alert', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-                    const SizedBox(height: 4),
-                    Text(data.admissionsPipeline.statusAlert, style: const TextStyle(fontSize: 13)),
-                  ],
-                ),
-              ),
-              ElevatedButton(
-                onPressed: () {},
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.deepPurple,
-                  foregroundColor: Colors.white,
-                  minimumSize: const Size(120, 36),
-                ),
-                child: const Text('View Waitlist'),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 24),
-        // Admissions Metrics Grid
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final int crossAxisCount = constraints.maxWidth > 900 ? 3 : (constraints.maxWidth > 600 ? 2 : 1);
-            return GridView.count(
-              crossAxisCount: crossAxisCount,
-              crossAxisSpacing: 16,
-              mainAxisSpacing: 16,
-              childAspectRatio: 2.2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              children: [
-                _KpiCard(
-                  title: 'Total Applications',
-                  numericValue: data.admissionsPipeline.totalApplications.toDouble(),
-                  formatValue: (v) => v.toInt().toString(),
-                  hint: 'Active applications',
-                  icon: Icons.assignment_outlined,
-                  tint: Colors.deepPurple,
-                  iconColor: Colors.deepPurple,
-                ),
-                _KpiCard(
-                  title: 'Waitlist Count',
-                  numericValue: data.admissionsPipeline.waitlistCount.toDouble(),
-                  formatValue: (v) => v.toInt().toString(),
-                  hint: 'Pending availability',
-                  icon: Icons.hourglass_empty,
-                  tint: Colors.orange,
-                  iconColor: Colors.orange,
-                ),
-                _KpiCard(
-                  title: 'Enrolled This Term',
-                  numericValue: data.admissionsPipeline.enrolledThisTerm.toDouble(),
-                  formatValue: (v) => v.toInt().toString(),
-                  hint: 'Successfully onboarded',
-                  icon: Icons.check_circle_outline,
-                  tint: Colors.green,
-                  iconColor: Colors.green,
-                ),
-              ],
-            );
-          },
-        ),
-      ],
     );
   }
 }

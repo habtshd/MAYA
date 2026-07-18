@@ -68,7 +68,7 @@ class MessagingScreen extends ConsumerWidget {
                                   color: Theme.of(context)
                                           .extension<MayaColors>()
                                           ?.info ??
-                                      Colors.blue,
+                                      AppTheme.primaryColor,
                                   shape: BoxShape.circle),
                               child: Text('${room.unreadCount}',
                                   style: const TextStyle(
