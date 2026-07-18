@@ -606,7 +606,7 @@ class AppSidebar extends StatelessWidget {
                     isActive: currentRoute.startsWith('/settings')),
                 _buildSectionHeader(context, 'MAYAAI'),
                 _buildNavItem(context,
-                    customIcon: SizedBox(width: 20, height: 20, child: Center(child: Transform.scale(scale: 2.6, child: Image.asset('assets/images/mayaai_logo.png', width: 20, height: 20, filterQuality: FilterQuality.high, isAntiAlias: true)))),
+                    customIcon: SizedBox(width: 20, height: 20, child: Transform.scale(scale: 2.8, child: Image.asset('assets/images/mayaai_logo.png', filterQuality: FilterQuality.high, isAntiAlias: true))),
                     title: 'MayaAI',
                     route: '/maya-ai',
                     isActive: currentRoute.startsWith('/maya-ai')),
