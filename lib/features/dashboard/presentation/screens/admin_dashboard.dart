@@ -429,20 +429,12 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
   // --- Section 3: 7-Tab Intelligence Switcher ---
   Widget _buildIntelligenceSwitcher(BuildContext context, ThemeData theme, MayaColors colors) {
     final tabs = [
-      {'icon': Icons.favorite_border_rounded, 'label': 'School Health'},
-      {'icon': Icons.auto_stories_outlined, 'label': 'Academic'},
-      {'icon': Icons.person_outline_rounded, 'label': 'People'},
-      {'icon': Icons.auto_awesome_outlined, 'label': 'mayaAI'},
-      {'icon': Icons.shield_outlined, 'label': 'Safeguarding'},
-      {'icon': Icons.psychology_outlined, 'label': 'Inclusion'},
-      {'icon': Icons.payments_outlined, 'label': 'Finance'},
-      {'icon': Icons.build_circle_outlined, 'label': 'Operations'},
-      {'icon': Icons.how_to_reg_outlined, 'label': 'Admissions'},
-      {'icon': Icons.apartment, 'label': 'Boarding'},
-      {'icon': Icons.public, 'label': 'Global Assessments'},
-      {'icon': Icons.gavel, 'label': 'Compliance'},
-      {'icon': Icons.campaign, 'label': 'Advancement'},
-      {'icon': Icons.model_training, 'label': 'Staff CPD'},
+      {'icon': Icons.dashboard, 'label': 'Command Center'},
+      {'icon': Icons.auto_stories_outlined, 'label': 'Academics'},
+      {'icon': Icons.shield_outlined, 'label': 'Student Care'},
+      {'icon': Icons.diversity_3, 'label': 'Community'},
+      {'icon': Icons.person_outline_rounded, 'label': 'Staff & HR'},
+      {'icon': Icons.settings, 'label': 'Administration'},
     ];
 
     const activeColor = Color(0xFFDB8750);
@@ -503,36 +495,13 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
   // --- Section 4: Tab Content Routing ---
   Widget _buildSelectedTabContent(BuildContext context, DashboardData data, MayaColors colors, ThemeData theme) {
     switch (_selectedTab) {
-      case 0:
-        return _buildTab0SchoolHealth(context, data, colors, theme);
-      case 1:
-        return _buildTab1Academic(context, data, colors, theme);
-      case 2:
-        return _buildTab2People(context, data, colors, theme);
-      case 3:
-        return _buildTab7MayaAiAnalysis(context, data, colors, theme);
-      case 4:
-        return _buildTab3Safeguarding(context, data, colors, theme);
-      case 5:
-        return _buildTab4Inclusion(context, data, colors, theme);
-      case 6:
-        return _buildTab5Finance(context, data, colors, theme);
-      case 7:
-        return _buildTab6Operations(context, data, colors, theme);
-      case 8:
-        return _buildTab8Admissions(context, data, colors, theme);
-      case 9:
-        return _buildTab9Boarding(context, data, colors, theme);
-      case 10:
-        return _buildTab10GlobalAssessments(context, data, colors, theme);
-      case 11:
-        return _buildTab11MinistryCompliance(context, data, colors, theme);
-      case 12:
-        return _buildTab12Advancement(context, data, colors, theme);
-      case 13:
-        return _buildTab13StaffCPD(context, data, colors, theme);
-      default:
-        return _buildTab0SchoolHealth(context, data, colors, theme);
+      case 0: return _buildConsolidatedTab0CommandCenter(context, data, colors, theme);
+      case 1: return _buildConsolidatedTab1AcademicsHub(context, data, colors, theme);
+      case 2: return _buildConsolidatedTab2StudentCare(context, data, colors, theme);
+      case 3: return _buildConsolidatedTab3Community(context, data, colors, theme);
+      case 4: return _buildConsolidatedTab4StaffHR(context, data, colors, theme);
+      case 5: return _buildConsolidatedTab5Administration(context, data, colors, theme);
+      default: return _buildConsolidatedTab0CommandCenter(context, data, colors, theme);
     }
   }
 
@@ -2487,6 +2456,80 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           }
         ),
       ]
+    );
+  }
+
+  // ==========================================
+  // CONSOLIDATED TABS (6 Hubs)
+  // ==========================================
+  
+  Widget _buildConsolidatedTab0CommandCenter(BuildContext context, DashboardData data, MayaColors colors, ThemeData theme) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildTab0SchoolHealth(context, data, colors, theme),
+        const SizedBox(height: 32),
+        _buildTab7MayaAiAnalysis(context, data, colors, theme),
+      ],
+    );
+  }
+
+  Widget _buildConsolidatedTab1AcademicsHub(BuildContext context, DashboardData data, MayaColors colors, ThemeData theme) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildTab1Academic(context, data, colors, theme),
+        const SizedBox(height: 32),
+        _buildTab10GlobalAssessments(context, data, colors, theme),
+      ],
+    );
+  }
+
+  Widget _buildConsolidatedTab2StudentCare(BuildContext context, DashboardData data, MayaColors colors, ThemeData theme) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildTab3Safeguarding(context, data, colors, theme),
+        const SizedBox(height: 32),
+        _buildTab4Inclusion(context, data, colors, theme),
+        const SizedBox(height: 32),
+        _buildTab9Boarding(context, data, colors, theme),
+      ],
+    );
+  }
+
+  Widget _buildConsolidatedTab3Community(BuildContext context, DashboardData data, MayaColors colors, ThemeData theme) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildTab8Admissions(context, data, colors, theme),
+        const SizedBox(height: 32),
+        _buildTab12Advancement(context, data, colors, theme),
+      ],
+    );
+  }
+
+  Widget _buildConsolidatedTab4StaffHR(BuildContext context, DashboardData data, MayaColors colors, ThemeData theme) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildTab2People(context, data, colors, theme),
+        const SizedBox(height: 32),
+        _buildTab13StaffCPD(context, data, colors, theme),
+      ],
+    );
+  }
+
+  Widget _buildConsolidatedTab5Administration(BuildContext context, DashboardData data, MayaColors colors, ThemeData theme) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildTab5Finance(context, data, colors, theme),
+        const SizedBox(height: 32),
+        _buildTab6Operations(context, data, colors, theme),
+        const SizedBox(height: 32),
+        _buildTab11MinistryCompliance(context, data, colors, theme),
+      ],
     );
   }
 
