@@ -99,6 +99,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                     child: _buildSelectedTabContent(context, data, colors, theme),
                   ),
                 ),
+                const SizedBox(height: 180), // Extra space to clear the giant floating action button
               ],
             ),
           ),
