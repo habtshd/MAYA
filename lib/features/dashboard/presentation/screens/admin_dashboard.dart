@@ -318,7 +318,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                         color: AppTheme.primaryColor.withValues(alpha: 0.15),
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(Icons.auto_awesome, color: AppTheme.primaryColor, size: 24),
+                      child: Image.asset('assets/images/mayaai logo.png', width: 24, height: 24),
                     ),
                     const SizedBox(width: 16),
                     const Expanded(
