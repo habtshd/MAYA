@@ -28,7 +28,7 @@ class DayView extends ConsumerWidget {
           !e.isAllDay;
     }).toList();
 
-    final double totalHeight = _hourHeight * _numHours;
+    const double totalHeight = _hourHeight * _numHours;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -37,7 +37,8 @@ class DayView extends ConsumerWidget {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            border: Border(bottom: BorderSide(color: theme.dividerColor.withAlpha(25))),
+            border: Border(
+                bottom: BorderSide(color: theme.dividerColor.withAlpha(25))),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -46,7 +47,8 @@ class DayView extends ConsumerWidget {
                   style: const TextStyle(color: Colors.grey)),
               Text(
                 DateFormat('MMMM d, yyyy').format(selectedDate),
-                style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+                style: theme.textTheme.headlineSmall
+                    ?.copyWith(fontWeight: FontWeight.bold),
               ),
             ],
           ),
@@ -73,7 +75,8 @@ class DayView extends ConsumerWidget {
                               alignment: Alignment.topCenter,
                               child: Text(
                                 '${hour > 12 ? hour - 12 : hour} ${hour >= 12 ? 'PM' : 'AM'}',
-                                style: const TextStyle(color: Colors.grey, fontSize: 12),
+                                style: const TextStyle(
+                                    color: Colors.grey, fontSize: 12),
                               ),
                             ),
                           );
@@ -95,8 +98,12 @@ class DayView extends ConsumerWidget {
                                 height: _hourHeight,
                                 decoration: BoxDecoration(
                                   border: Border(
-                                    top: BorderSide(color: theme.dividerColor.withAlpha(40)),
-                                    left: BorderSide(color: theme.dividerColor.withAlpha(40)),
+                                    top: BorderSide(
+                                        color:
+                                            theme.dividerColor.withAlpha(40)),
+                                    left: BorderSide(
+                                        color:
+                                            theme.dividerColor.withAlpha(40)),
                                   ),
                                 ),
                               );
@@ -104,7 +111,8 @@ class DayView extends ConsumerWidget {
                           ),
 
                           // Events overlay
-                          ..._buildEventWidgets(context, dayEvents, gridWidth, theme),
+                          ..._buildEventWidgets(
+                              context, dayEvents, gridWidth, theme),
                         ],
                       ),
                     ),
@@ -149,12 +157,12 @@ class DayView extends ConsumerWidget {
 
     for (int colIndex = 0; colIndex < columns.length; colIndex++) {
       for (var e in columns[colIndex]) {
-        final double top =
-            (e.startTime.hour - _startHour) * _hourHeight +
+        final double top = (e.startTime.hour - _startHour) * _hourHeight +
             (e.startTime.minute / 60.0) * _hourHeight;
         final double durationMin =
             e.endTime.difference(e.startTime).inMinutes.toDouble();
-        final double height = ((durationMin / 60.0) * _hourHeight).clamp(24.0, double.infinity);
+        final double height =
+            ((durationMin / 60.0) * _hourHeight).clamp(24.0, double.infinity);
 
         widgets.add(
           Positioned(
@@ -168,7 +176,8 @@ class DayView extends ConsumerWidget {
                 color: (e.color ?? theme.primaryColor).withAlpha(30),
                 borderRadius: BorderRadius.circular(8),
                 border: Border(
-                  left: BorderSide(color: e.color ?? theme.primaryColor, width: 4),
+                  left: BorderSide(
+                      color: e.color ?? theme.primaryColor, width: 4),
                 ),
               ),
               child: Column(
@@ -191,7 +200,8 @@ class DayView extends ConsumerWidget {
                         const SizedBox(width: 8),
                         Text(
                           '${DateFormat('h:mm a').format(e.startTime)} – ${DateFormat('h:mm a').format(e.endTime)}',
-                          style: const TextStyle(fontSize: 11, color: Colors.grey),
+                          style:
+                              const TextStyle(fontSize: 11, color: Colors.grey),
                         ),
                       ],
                     ],
@@ -209,22 +219,26 @@ class DayView extends ConsumerWidget {
                     const Spacer(),
                     Row(
                       children: [
-                        const Icon(Icons.location_on, size: 13, color: Colors.grey),
+                        const Icon(Icons.location_on,
+                            size: 13, color: Colors.grey),
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
                             e.location,
-                            style: const TextStyle(fontSize: 12, color: Colors.grey),
+                            style: const TextStyle(
+                                fontSize: 12, color: Colors.grey),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         if (e.participants.isNotEmpty && numCols == 1) ...[
                           const SizedBox(width: 8),
-                          const Icon(Icons.people, size: 13, color: Colors.grey),
+                          const Icon(Icons.people,
+                              size: 13, color: Colors.grey),
                           const SizedBox(width: 4),
                           Text(
                             '${e.participants.length}',
-                            style: const TextStyle(fontSize: 12, color: Colors.grey),
+                            style: const TextStyle(
+                                fontSize: 12, color: Colors.grey),
                           ),
                         ],
                       ],

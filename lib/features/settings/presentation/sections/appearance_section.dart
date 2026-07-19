@@ -11,7 +11,7 @@ class AppearanceSection extends ConsumerWidget {
     final theme = Theme.of(context);
     final themeMode = ref.watch(themeProvider);
 
-    Widget _buildThemeCard(ThemeMode mode, String label, IconData icon) {
+    Widget buildThemeCard(ThemeMode mode, String label, IconData icon) {
       final isSelected = themeMode == mode;
       return Expanded(
         child: GestureDetector(
@@ -22,22 +22,32 @@ class AppearanceSection extends ConsumerWidget {
             duration: const Duration(milliseconds: 200),
             padding: const EdgeInsets.symmetric(vertical: 20),
             decoration: BoxDecoration(
-              color: isSelected ? const Color(0xFFDB8750).withValues(alpha: 0.1) : Colors.transparent,
+              color: isSelected
+                  ? const Color(0xFFDB8750).withValues(alpha: 0.1)
+                  : Colors.transparent,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: isSelected ? const Color(0xFFDB8750) : theme.dividerColor.withValues(alpha: 0.2),
+                color: isSelected
+                    ? const Color(0xFFDB8750)
+                    : theme.dividerColor.withValues(alpha: 0.2),
                 width: isSelected ? 2 : 1,
               ),
             ),
             child: Column(
               children: [
-                Icon(icon, size: 32, color: isSelected ? const Color(0xFFDB8750) : theme.iconTheme.color?.withValues(alpha: 0.6)),
+                Icon(icon,
+                    size: 32,
+                    color: isSelected
+                        ? const Color(0xFFDB8750)
+                        : theme.iconTheme.color?.withValues(alpha: 0.6)),
                 const SizedBox(height: 12),
                 Text(
                   label,
                   style: TextStyle(
                     fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                    color: isSelected ? const Color(0xFFDB8750) : theme.textTheme.bodyMedium?.color,
+                    color: isSelected
+                        ? const Color(0xFFDB8750)
+                        : theme.textTheme.bodyMedium?.color,
                   ),
                 ),
               ],
@@ -57,11 +67,14 @@ class AppearanceSection extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  _buildThemeCard(ThemeMode.light, 'Light Mode', Icons.light_mode_outlined),
+                  buildThemeCard(
+                      ThemeMode.light, 'Light Mode', Icons.light_mode_outlined),
                   const SizedBox(width: 16),
-                  _buildThemeCard(ThemeMode.dark, 'Dark Mode', Icons.dark_mode_outlined),
+                  buildThemeCard(
+                      ThemeMode.dark, 'Dark Mode', Icons.dark_mode_outlined),
                   const SizedBox(width: 16),
-                  _buildThemeCard(ThemeMode.system, 'System Match', Icons.settings_system_daydream_outlined),
+                  buildThemeCard(ThemeMode.system, 'System Match',
+                      Icons.settings_system_daydream_outlined),
                 ],
               ),
             ],
@@ -84,14 +97,36 @@ class AppearanceSection extends ConsumerWidget {
                         color: Color(0xFFDB8750),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.check, color: Colors.white, size: 20),
+                      child: const Icon(Icons.check,
+                          color: Colors.white, size: 20),
                     ),
                     const SizedBox(width: 16),
-                    Container(width: 40, height: 40, decoration: BoxDecoration(color: const Color(0xFF3B82F6), shape: BoxShape.circle, border: Border.all(color: Colors.grey.withValues(alpha: 0.2)))),
+                    Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                            color: const Color(0xFF3B82F6),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                                color: Colors.grey.withValues(alpha: 0.2)))),
                     const SizedBox(width: 16),
-                    Container(width: 40, height: 40, decoration: BoxDecoration(color: const Color(0xFF803B83), shape: BoxShape.circle, border: Border.all(color: Colors.grey.withValues(alpha: 0.2)))),
+                    Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                            color: const Color(0xFF803B83),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                                color: Colors.grey.withValues(alpha: 0.2)))),
                     const SizedBox(width: 16),
-                    Container(width: 40, height: 40, decoration: BoxDecoration(color: const Color(0xFF10B981), shape: BoxShape.circle, border: Border.all(color: Colors.grey.withValues(alpha: 0.2)))),
+                    Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                            color: const Color(0xFF10B981),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                                color: Colors.grey.withValues(alpha: 0.2)))),
                   ],
                 ),
                 const SizedBox(height: 16),
@@ -99,7 +134,9 @@ class AppearanceSection extends ConsumerWidget {
                   children: [
                     Icon(Icons.info_outline, size: 16, color: Colors.grey),
                     SizedBox(width: 8),
-                    Text('Custom branding is locked for your organization level.', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                    Text(
+                        'Custom branding is locked for your organization level.',
+                        style: TextStyle(fontSize: 12, color: Colors.grey)),
                   ],
                 ),
               ],

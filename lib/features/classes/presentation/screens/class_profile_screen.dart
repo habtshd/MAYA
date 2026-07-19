@@ -47,9 +47,30 @@ class ClassProfileScreen extends ConsumerWidget {
                 'Grade: ${classModel.gradeLevel} | Section: ${classModel.section}',
                 style: theme.textTheme.titleMedium),
             const SizedBox(height: 24),
-            Text('This is a placeholder for the full class profile system.',
-                style:
-                    theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.person, color: Colors.blue),
+                    title: const Text('Homeroom Teacher'),
+                    subtitle: Text(classModel.teachers.isNotEmpty ? classModel.teachers.first.name : 'Not Assigned'),
+                  ),
+                  const Divider(),
+                  ListTile(
+                    leading: const Icon(Icons.people, color: Colors.green),
+                    title: const Text('Total Enrolled Students'),
+                    subtitle: Text('${classModel.studentCount} Students'),
+                  ),
+                  const Divider(),
+                  ListTile(
+                    leading: const Icon(Icons.meeting_room, color: Colors.orange),
+                    title: const Text('Room Assignment'),
+                    subtitle: Text(classModel.room),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),

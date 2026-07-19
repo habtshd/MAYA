@@ -37,18 +37,78 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   bool _showMobileDetail = false;
 
   final List<Map<String, dynamic>> _sections = [
-    {'title': 'Profile & Account', 'icon': Icons.person_outline, 'color': const Color(0xFF3B82F6), 'adminOnly': false},
-    {'title': 'Appearance', 'icon': Icons.palette_outlined, 'color': const Color(0xFF10B981), 'adminOnly': false},
-    {'title': 'Notifications', 'icon': Icons.notifications_outlined, 'color': const Color(0xFFDB8750), 'adminOnly': false},
-    {'title': 'Security & Privacy', 'icon': Icons.shield_outlined, 'color': Colors.green, 'adminOnly': false},
-    {'title': 'Language & Region', 'icon': Icons.language, 'color': const Color(0xFF803B83), 'adminOnly': false},
-    {'title': 'Organization Settings', 'icon': Icons.domain, 'color': const Color(0xFF3B82F6), 'adminOnly': true},
-    {'title': 'User Management', 'icon': Icons.manage_accounts_outlined, 'color': const Color(0xFF10B981), 'adminOnly': true},
-    {'title': 'Permissions Matrix', 'icon': Icons.admin_panel_settings_outlined, 'color': const Color(0xFF803B83), 'adminOnly': true},
-    {'title': 'Integrations', 'icon': Icons.extension_outlined, 'color': const Color(0xFFDB8750), 'adminOnly': true},
-    {'title': 'Data & Storage', 'icon': Icons.cloud_outlined, 'color': const Color(0xFF3B82F6), 'adminOnly': true},
-    {'title': 'System Settings', 'icon': Icons.settings_system_daydream_outlined, 'color': const Color(0xFF10B981), 'adminOnly': true},
-    {'title': 'Help & Support', 'icon': Icons.help_outline, 'color': const Color(0xFF803B83), 'adminOnly': false},
+    {
+      'title': 'Profile & Account',
+      'icon': Icons.person_outline,
+      'color': const Color(0xFF3B82F6),
+      'adminOnly': false
+    },
+    {
+      'title': 'Appearance',
+      'icon': Icons.palette_outlined,
+      'color': const Color(0xFF10B981),
+      'adminOnly': false
+    },
+    {
+      'title': 'Notifications',
+      'icon': Icons.notifications_outlined,
+      'color': const Color(0xFFDB8750),
+      'adminOnly': false
+    },
+    {
+      'title': 'Security & Privacy',
+      'icon': Icons.shield_outlined,
+      'color': Colors.green,
+      'adminOnly': false
+    },
+    {
+      'title': 'Language & Region',
+      'icon': Icons.language,
+      'color': const Color(0xFF803B83),
+      'adminOnly': false
+    },
+    {
+      'title': 'Organization Settings',
+      'icon': Icons.domain,
+      'color': const Color(0xFF3B82F6),
+      'adminOnly': true
+    },
+    {
+      'title': 'User Management',
+      'icon': Icons.manage_accounts_outlined,
+      'color': const Color(0xFF10B981),
+      'adminOnly': true
+    },
+    {
+      'title': 'Permissions Matrix',
+      'icon': Icons.admin_panel_settings_outlined,
+      'color': const Color(0xFF803B83),
+      'adminOnly': true
+    },
+    {
+      'title': 'Integrations',
+      'icon': Icons.extension_outlined,
+      'color': const Color(0xFFDB8750),
+      'adminOnly': true
+    },
+    {
+      'title': 'Data & Storage',
+      'icon': Icons.cloud_outlined,
+      'color': const Color(0xFF3B82F6),
+      'adminOnly': true
+    },
+    {
+      'title': 'System Settings',
+      'icon': Icons.settings_system_daydream_outlined,
+      'color': const Color(0xFF10B981),
+      'adminOnly': true
+    },
+    {
+      'title': 'Help & Support',
+      'icon': Icons.help_outline,
+      'color': const Color(0xFF803B83),
+      'adminOnly': false
+    },
   ];
 
   Widget _buildContent(String role, String email) {
@@ -91,18 +151,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final email = user?.email ?? 'admin@mayaschool.edu';
 
     // Filter sections based on role
-    final availableSections = _sections.where((s) => !s['adminOnly'] || role == 'admin').toList();
-    
+    final availableSections =
+        _sections.where((s) => !s['adminOnly'] || role == 'admin').toList();
+
     // Ensure selected index is valid
     if (_selectedIndex >= availableSections.length) {
       _selectedIndex = 0;
     }
 
     final state = ref.watch(settingsProvider);
-    
+
     // Show messages if any
     ref.listen<SettingsState>(settingsProvider, (previous, current) {
-      if (current.successMessage != null && (previous?.successMessage != current.successMessage)) {
+      if (current.successMessage != null &&
+          (previous?.successMessage != current.successMessage)) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(current.successMessage!),
@@ -111,7 +173,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
         );
       }
-      if (current.errorMessage != null && (previous?.errorMessage != current.errorMessage)) {
+      if (current.errorMessage != null &&
+          (previous?.errorMessage != current.errorMessage)) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(current.errorMessage!),
@@ -128,7 +191,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       );
     }
 
-    Widget _buildDesktopLayout() {
+    Widget buildDesktopLayout() {
       return Scaffold(
         backgroundColor: theme.scaffoldBackgroundColor,
         body: Row(
@@ -139,14 +202,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               width: 260,
               decoration: BoxDecoration(
                 color: theme.cardColor,
-                border: Border(right: BorderSide(color: theme.dividerColor.withValues(alpha: 0.1))),
+                border: Border(
+                    right: BorderSide(
+                        color: theme.dividerColor.withValues(alpha: 0.1))),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Padding(
                     padding: EdgeInsets.fromLTRB(24, 32, 24, 24),
-                    child: Text('Settings', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+                    child: Text('Settings',
+                        style: TextStyle(
+                            fontSize: 24, fontWeight: FontWeight.bold)),
                   ),
                   Expanded(
                     child: ListView(
@@ -158,19 +225,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             SettingsNavItem(
                               icon: _sections[i]['icon'] as IconData,
                               label: _sections[i]['title'] as String,
-                              isSelected: _selectedIndex == availableSections.indexOf(_sections[i]),
-                              onTap: () => setState(() => _selectedIndex = availableSections.indexOf(_sections[i])),
+                              isSelected: _selectedIndex ==
+                                  availableSections.indexOf(_sections[i]),
+                              onTap: () => setState(() => _selectedIndex =
+                                  availableSections.indexOf(_sections[i])),
                               isAdminOnly: _sections[i]['adminOnly'] as bool,
                             ),
                         if (role == 'admin') ...[
-                          const SettingsNavSectionLabel(label: 'Administration'),
+                          const SettingsNavSectionLabel(
+                              label: 'Administration'),
                           for (int i = 5; i < 11; i++)
                             if (availableSections.contains(_sections[i]))
                               SettingsNavItem(
                                 icon: _sections[i]['icon'] as IconData,
                                 label: _sections[i]['title'] as String,
-                                isSelected: _selectedIndex == availableSections.indexOf(_sections[i]),
-                                onTap: () => setState(() => _selectedIndex = availableSections.indexOf(_sections[i])),
+                                isSelected: _selectedIndex ==
+                                    availableSections.indexOf(_sections[i]),
+                                onTap: () => setState(() => _selectedIndex =
+                                    availableSections.indexOf(_sections[i])),
                                 isAdminOnly: _sections[i]['adminOnly'] as bool,
                               ),
                         ],
@@ -179,8 +251,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           SettingsNavItem(
                             icon: _sections[11]['icon'] as IconData,
                             label: _sections[11]['title'] as String,
-                            isSelected: _selectedIndex == availableSections.indexOf(_sections[11]),
-                            onTap: () => setState(() => _selectedIndex = availableSections.indexOf(_sections[11])),
+                            isSelected: _selectedIndex ==
+                                availableSections.indexOf(_sections[11]),
+                            onTap: () => setState(() => _selectedIndex =
+                                availableSections.indexOf(_sections[11])),
                             isAdminOnly: _sections[11]['adminOnly'] as bool,
                           ),
                       ],
@@ -189,7 +263,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 ],
               ),
             ),
-            
+
             // Main Content Area
             Expanded(
               child: Scaffold(
@@ -233,7 +307,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       );
     }
 
-    Widget _buildMobileLayout() {
+    Widget buildMobileLayout() {
       if (_showMobileDetail) {
         return Scaffold(
           backgroundColor: theme.scaffoldBackgroundColor,
@@ -281,7 +355,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   children: [
                     const Padding(
                       padding: EdgeInsets.fromLTRB(20, 16, 20, 8),
-                      child: Text('PERSONAL', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.grey, letterSpacing: 1.2)),
+                      child: Text('PERSONAL',
+                          style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.grey,
+                              letterSpacing: 1.2)),
                     ),
                     for (int i = 0; i < 5; i++)
                       if (availableSections.contains(_sections[i]))
@@ -292,7 +371,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           isAdminOnly: _sections[i]['adminOnly'] as bool,
                           onTap: () {
                             setState(() {
-                              _selectedIndex = availableSections.indexOf(_sections[i]);
+                              _selectedIndex =
+                                  availableSections.indexOf(_sections[i]);
                               _showMobileDetail = true;
                             });
                           },
@@ -300,7 +380,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     if (role == 'admin') ...[
                       const Padding(
                         padding: EdgeInsets.fromLTRB(20, 24, 20, 8),
-                        child: Text('ADMINISTRATION', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.grey, letterSpacing: 1.2)),
+                        child: Text('ADMINISTRATION',
+                            style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.grey,
+                                letterSpacing: 1.2)),
                       ),
                       for (int i = 5; i < 11; i++)
                         if (availableSections.contains(_sections[i]))
@@ -311,7 +396,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             isAdminOnly: _sections[i]['adminOnly'] as bool,
                             onTap: () {
                               setState(() {
-                                _selectedIndex = availableSections.indexOf(_sections[i]);
+                                _selectedIndex =
+                                    availableSections.indexOf(_sections[i]);
                                 _showMobileDetail = true;
                               });
                             },
@@ -319,7 +405,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ],
                     const Padding(
                       padding: EdgeInsets.fromLTRB(20, 24, 20, 8),
-                      child: Text('SUPPORT', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.grey, letterSpacing: 1.2)),
+                      child: Text('SUPPORT',
+                          style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.grey,
+                              letterSpacing: 1.2)),
                     ),
                     if (availableSections.contains(_sections[11]))
                       SettingsSectionTile(
@@ -329,7 +420,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         isAdminOnly: _sections[11]['adminOnly'] as bool,
                         onTap: () {
                           setState(() {
-                            _selectedIndex = availableSections.indexOf(_sections[11]);
+                            _selectedIndex =
+                                availableSections.indexOf(_sections[11]);
                             _showMobileDetail = true;
                           });
                         },
@@ -345,9 +437,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
 
     return ResponsiveLayout(
-      mobileBody: _buildMobileLayout(),
-      tabletBody: _buildDesktopLayout(),
-      desktopBody: _buildDesktopLayout(),
+      mobileBody: buildMobileLayout(),
+      tabletBody: buildDesktopLayout(),
+      desktopBody: buildDesktopLayout(),
     );
   }
 }

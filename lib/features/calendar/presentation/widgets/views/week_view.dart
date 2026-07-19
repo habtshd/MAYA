@@ -21,7 +21,8 @@ class WeekView extends ConsumerWidget {
     final selectedDate = state.selectedDate;
 
     // Find Sunday of the current week (at midnight)
-    final int daysToSubtract = selectedDate.weekday == 7 ? 0 : selectedDate.weekday;
+    final int daysToSubtract =
+        selectedDate.weekday == 7 ? 0 : selectedDate.weekday;
     final DateTime startOfWeek = DateTime(
       selectedDate.year,
       selectedDate.month,
@@ -29,15 +30,17 @@ class WeekView extends ConsumerWidget {
     ).subtract(Duration(days: daysToSubtract));
 
     final hours = List.generate(_numHours, (i) => i + _startHour);
-    final double totalHeight = _hourHeight * _numHours;
+    const double totalHeight = _hourHeight * _numHours;
 
     return Column(
       children: [
         // Days of week header
         Container(
-          padding: const EdgeInsets.only(left: _timeColWidth, bottom: 8, top: 8),
+          padding:
+              const EdgeInsets.only(left: _timeColWidth, bottom: 8, top: 8),
           decoration: BoxDecoration(
-            border: Border(bottom: BorderSide(color: theme.dividerColor.withAlpha(40))),
+            border: Border(
+                bottom: BorderSide(color: theme.dividerColor.withAlpha(40))),
           ),
           child: Row(
             children: List.generate(7, (index) {
@@ -50,20 +53,27 @@ class WeekView extends ConsumerWidget {
                   children: [
                     Text(
                       DateFormat('EEE').format(date),
-                      style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.grey, fontSize: 12),
+                      style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.grey,
+                          fontSize: 12),
                     ),
                     const SizedBox(height: 4),
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: isToday ? theme.primaryColor : Colors.transparent,
+                        color:
+                            isToday ? theme.primaryColor : Colors.transparent,
                         shape: BoxShape.circle,
                       ),
                       child: Text(
                         date.day.toString(),
                         style: TextStyle(
-                          color: isToday ? Colors.white : theme.textTheme.bodyMedium?.color,
-                          fontWeight: isToday ? FontWeight.bold : FontWeight.normal,
+                          color: isToday
+                              ? Colors.white
+                              : theme.textTheme.bodyMedium?.color,
+                          fontWeight:
+                              isToday ? FontWeight.bold : FontWeight.normal,
                         ),
                       ),
                     ),
@@ -83,8 +93,10 @@ class WeekView extends ConsumerWidget {
 
               // Build event widgets
               final weekEvents = events.where((e) {
-                return e.startTime.isAfter(startOfWeek.subtract(const Duration(days: 1))) &&
-                    e.startTime.isBefore(startOfWeek.add(const Duration(days: 8))) &&
+                return e.startTime.isAfter(
+                        startOfWeek.subtract(const Duration(days: 1))) &&
+                    e.startTime
+                        .isBefore(startOfWeek.add(const Duration(days: 8))) &&
                     !e.isAllDay;
               }).toList();
 
@@ -119,38 +131,51 @@ class WeekView extends ConsumerWidget {
 
                 for (int colIndex = 0; colIndex < columns.length; colIndex++) {
                   for (var e in columns[colIndex]) {
-                    final double top = (e.startTime.hour - _startHour) * _hourHeight +
-                        e.startTime.minute.toDouble();
-                    final double durationMin = e.endTime.difference(e.startTime).inMinutes.toDouble();
-                    final double height = durationMin.clamp(20.0, double.infinity);
+                    final double top =
+                        (e.startTime.hour - _startHour) * _hourHeight +
+                            e.startTime.minute.toDouble();
+                    final double durationMin =
+                        e.endTime.difference(e.startTime).inMinutes.toDouble();
+                    final double height =
+                        durationMin.clamp(20.0, double.infinity);
 
                     eventWidgets.add(
                       Positioned(
                         top: top,
-                        left: (columnWidth * dayIndex) + (eventWidth * colIndex),
+                        left:
+                            (columnWidth * dayIndex) + (eventWidth * colIndex),
                         width: eventWidth,
                         height: height,
                         child: Container(
                           margin: const EdgeInsets.only(left: 4),
-                          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 4, vertical: 2),
                           decoration: BoxDecoration(
-                            color: (e.color ?? theme.primaryColor).withAlpha(50),
+                            color:
+                                (e.color ?? theme.primaryColor).withAlpha(50),
                             borderRadius: BorderRadius.circular(4),
-                            border: Border(left: BorderSide(color: e.color ?? theme.primaryColor, width: 3)),
+                            border: Border(
+                                left: BorderSide(
+                                    color: e.color ?? theme.primaryColor,
+                                    width: 3)),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 e.title,
-                                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 10, color: theme.textTheme.bodyMedium?.color),
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 10,
+                                    color: theme.textTheme.bodyMedium?.color),
                                 maxLines: durationMin < 30 ? 1 : 2,
                                 overflow: TextOverflow.ellipsis,
                               ),
                               if (durationMin > 30)
                                 Text(
                                   '${DateFormat('h:mm').format(e.startTime)} - ${DateFormat('h:mm a').format(e.endTime)}',
-                                  style: const TextStyle(fontSize: 8, color: Colors.grey),
+                                  style: const TextStyle(
+                                      fontSize: 8, color: Colors.grey),
                                   maxLines: 1,
                                 ),
                             ],
@@ -178,7 +203,8 @@ class WeekView extends ConsumerWidget {
                               alignment: Alignment.topCenter,
                               child: Text(
                                 '${hour > 12 ? hour - 12 : hour} ${hour >= 12 ? 'PM' : 'AM'}',
-                                style: const TextStyle(color: Colors.grey, fontSize: 12),
+                                style: const TextStyle(
+                                    color: Colors.grey, fontSize: 12),
                               ),
                             ),
                           );
@@ -199,14 +225,19 @@ class WeekView extends ConsumerWidget {
                               return SizedBox(
                                 height: _hourHeight,
                                 child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
                                   children: List.generate(7, (index) {
                                     return Expanded(
                                       child: Container(
                                         decoration: BoxDecoration(
                                           border: Border(
-                                            top: BorderSide(color: theme.dividerColor.withAlpha(40)),
-                                            left: BorderSide(color: theme.dividerColor.withAlpha(40)),
+                                            top: BorderSide(
+                                                color: theme.dividerColor
+                                                    .withAlpha(40)),
+                                            left: BorderSide(
+                                                color: theme.dividerColor
+                                                    .withAlpha(40)),
                                           ),
                                         ),
                                       ),

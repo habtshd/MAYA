@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../data/models/student_model.dart';
-import '../../../../../core/theme/app_theme.dart';
 
 class DocumentsTab extends StatelessWidget {
   final StudentDetails details;
@@ -22,14 +21,18 @@ class DocumentsTab extends StatelessWidget {
                 color: const Color(0xFF8B5CF6).withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.folder_open_rounded, size: 40, color: Color(0xFF8B5CF6)),
+              child: const Icon(Icons.folder_open_rounded,
+                  size: 40, color: Color(0xFF8B5CF6)),
             ),
             const SizedBox(height: 16),
             Text('No cloud vault documents for this student',
-                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                style: theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 6),
             Text('Upload medical forms, consent letters, or previous records.',
-                style: TextStyle(color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6))),
+                style: TextStyle(
+                    color: theme.textTheme.bodySmall?.color
+                        ?.withValues(alpha: 0.6))),
           ],
         ),
       );
@@ -66,7 +69,8 @@ class DocumentsTab extends StatelessWidget {
                     color: Colors.white.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(Icons.cloud_done_rounded, color: Colors.white, size: 28),
+                  child: const Icon(Icons.cloud_done_rounded,
+                      color: Colors.white, size: 28),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -74,10 +78,16 @@ class DocumentsTab extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text('Encrypted Student Document Vault',
-                          style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold)),
                       const SizedBox(height: 4),
-                      Text('${documents.length} secure files verified · Medical & Academic Records',
-                          style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 12)),
+                      Text(
+                          '${documents.length} secure files verified · Medical & Academic Records',
+                          style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.8),
+                              fontSize: 12)),
                     ],
                   ),
                 ),
@@ -94,16 +104,21 @@ class DocumentsTab extends StatelessWidget {
             separatorBuilder: (_, __) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               final doc = documents[index];
-              final isExpired = doc.expirationDate != null && doc.expirationDate!.contains('2024');
+              final isExpired = doc.expirationDate != null &&
+                  doc.expirationDate!.contains('2024');
 
               return Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: theme.cardColor,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFF8B5CF6).withValues(alpha: 0.2)),
+                  border: Border.all(
+                      color: const Color(0xFF8B5CF6).withValues(alpha: 0.2)),
                   boxShadow: [
-                    BoxShadow(color: Colors.black.withValues(alpha: 0.02), blurRadius: 6, offset: const Offset(0, 2)),
+                    BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.02),
+                        blurRadius: 6,
+                        offset: const Offset(0, 2)),
                   ],
                 ),
                 child: Row(
@@ -114,7 +129,8 @@ class DocumentsTab extends StatelessWidget {
                         color: const Color(0xFF8B5CF6).withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(Icons.description_rounded, color: Color(0xFF8B5CF6), size: 22),
+                      child: const Icon(Icons.description_rounded,
+                          color: Color(0xFF8B5CF6), size: 22),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
@@ -123,34 +139,51 @@ class DocumentsTab extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              Text(doc.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                              Text(doc.name,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14)),
                               const SizedBox(width: 8),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 7, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFF8B5CF6).withValues(alpha: 0.12),
+                                  color: const Color(0xFF8B5CF6)
+                                      .withValues(alpha: 0.12),
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(doc.category.toUpperCase(),
-                                    style: const TextStyle(color: Color(0xFF8B5CF6), fontSize: 10, fontWeight: FontWeight.bold)),
+                                    style: const TextStyle(
+                                        color: Color(0xFF8B5CF6),
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.bold)),
                               ),
                               if (doc.expirationDate != null) ...[
                                 const SizedBox(width: 6),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 7, vertical: 2),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFEF4444).withValues(alpha: 0.12),
+                                    color: const Color(0xFFEF4444)
+                                        .withValues(alpha: 0.12),
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: Text('EXPIRES: ${doc.expirationDate}',
-                                      style: const TextStyle(color: Color(0xFFEF4444), fontSize: 10, fontWeight: FontWeight.bold)),
+                                      style: const TextStyle(
+                                          color: Color(0xFFEF4444),
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.bold)),
                                 ),
                               ],
                             ],
                           ),
                           const SizedBox(height: 4),
-                          Text('Uploaded on ${doc.uploadDate} · Verified Vault Record',
-                              style: TextStyle(fontSize: 11, color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6))),
+                          Text(
+                              'Uploaded on ${doc.uploadDate} · Verified Vault Record',
+                              style: TextStyle(
+                                  fontSize: 11,
+                                  color: theme.textTheme.bodySmall?.color
+                                      ?.withValues(alpha: 0.6))),
                         ],
                       ),
                     ),
@@ -159,7 +192,10 @@ class DocumentsTab extends StatelessWidget {
                       color: const Color(0xFF8B5CF6),
                       onPressed: () {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Opening ${doc.name} in secure vault viewer…'), behavior: SnackBarBehavior.floating),
+                          SnackBar(
+                              content: Text(
+                                  'Opening ${doc.name} in secure vault viewer…'),
+                              behavior: SnackBarBehavior.floating),
                         );
                       },
                       tooltip: 'View Document',

@@ -1,61 +1,60 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/models/parent_model.dart';
-import '../../../students/presentation/providers/student_provider.dart';
+import '../../data/repositories/parent_repository.dart';
 
-final parentsProvider = Provider<List<ParentModel>>((ref) {
-  final studentsState = ref.watch(studentsProvider);
+class ParentsState {
+  final bool isLoading;
+  final List<ParentModel> parents;
+  final String? error;
 
-  final Map<String, ParentModel> parentsMap = {};
+  ParentsState({this.isLoading = false, this.parents = const [], this.error});
 
-  for (final student in studentsState.students) {
-    for (final guardian in student.guardians) {
-      // Create a unique key for grouping. Email is best, fallback to name.
-      final key = guardian.email.isNotEmpty ? guardian.email : guardian.name;
+  ParentsState copyWith({bool? isLoading, List<ParentModel>? parents, String? error}) {
+    return ParentsState(
+      isLoading: isLoading ?? this.isLoading,
+      parents: parents ?? this.parents,
+      error: error,
+    );
+  }
+}
 
-      final connectedStudent = ConnectedStudent(
-        studentId: student.id,
-        fullName: student.fullName,
-        grade: student.grade,
-        className: student.section,
-      );
+class ParentsNotifier extends StateNotifier<ParentsState> {
+  final ParentRepository _repo;
 
-      if (parentsMap.containsKey(key)) {
-        // Add student to existing parent
-        parentsMap[key]!.connectedStudents.add(connectedStudent);
-        // If one student marks them as emergency contact, ensure they are marked globally
-        if (guardian.isEmergencyContact) {
-          final existing = parentsMap[key]!;
-          parentsMap[key] = ParentModel(
-            id: existing.id,
-            fullName: existing.fullName,
-            relation: existing.relation,
-            email: existing.email,
-            phone: existing.phone,
-            communicationPreference: existing.communicationPreference,
-            isEmergencyContact: true,
-            connectedStudents: existing.connectedStudents,
-          );
-        }
-      } else {
-        // Create new parent
-        parentsMap[key] = ParentModel(
-          id: 'P-${key.hashCode.abs()}', // Generate a pseudo-ID
-          fullName: guardian.name,
-          relation: guardian.relation,
-          email: guardian.email,
-          phone: guardian.phone,
-          communicationPreference: guardian.email.isNotEmpty
-              ? 'Message'
-              : 'Phone', // Default preference
-          isEmergencyContact: guardian.isEmergencyContact,
-          connectedStudents: [connectedStudent],
-        );
-      }
+  ParentsNotifier(this._repo) : super(ParentsState()) {
+    fetchParents();
+  }
+
+  Future<void> fetchParents() async {
+    state = state.copyWith(isLoading: true, error: null);
+    try {
+      final data = await _repo.getParents();
+      state = state.copyWith(isLoading: false, parents: data);
+    } catch (e) {
+      state = state.copyWith(isLoading: false, error: e.toString());
     }
   }
 
-  return parentsMap.values.toList();
+  Future<ParentModel?> addParent(ParentModel parent) async {
+    state = state.copyWith(isLoading: true, error: null);
+    try {
+      final newParent = await _repo.createParent(parent);
+      state = state.copyWith(
+        isLoading: false,
+        parents: [...state.parents, newParent],
+      );
+      return newParent;
+    } catch (e) {
+      state = state.copyWith(isLoading: false, error: e.toString());
+      return null;
+    }
+  }
+}
+
+final parentsProvider = StateNotifierProvider<ParentsNotifier, ParentsState>((ref) {
+  return ParentsNotifier(ref.watch(parentRepositoryProvider));
 });
+
 
 class ParentFilterState {
   final String searchQuery;
@@ -194,10 +193,10 @@ final parentFilterProvider =
 });
 
 final filteredParentsProvider = Provider<List<ParentModel>>((ref) {
-  final parents = ref.watch(parentsProvider);
+  final parentsState = ref.watch(parentsProvider);
   final filterState = ref.watch(parentFilterProvider);
 
-  var filtered = parents.where((parent) {
+  var filtered = parentsState.parents.where((parent) {
     // Search
     if (filterState.searchQuery.isNotEmpty) {
       final query = filterState.searchQuery.toLowerCase();

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../data/models/student_model.dart';
-import '../../../../../core/theme/app_theme.dart';
 
 class ReportsTab extends StatelessWidget {
   final StudentDetails details;
@@ -22,14 +21,19 @@ class ReportsTab extends StatelessWidget {
                 color: const Color(0xFF3B82F6).withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.bar_chart_rounded, size: 40, color: Color(0xFF3B82F6)),
+              child: const Icon(Icons.bar_chart_rounded,
+                  size: 40, color: Color(0xFF3B82F6)),
             ),
             const SizedBox(height: 16),
             Text('No analytical reports generated yet for this student',
-                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                style: theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 6),
-            Text('Use the Reports screen to generate progress summaries or transcripts.',
-                style: TextStyle(color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6))),
+            Text(
+                'Use the Reports screen to generate progress summaries or transcripts.',
+                style: TextStyle(
+                    color: theme.textTheme.bodySmall?.color
+                        ?.withValues(alpha: 0.6))),
           ],
         ),
       );
@@ -66,7 +70,8 @@ class ReportsTab extends StatelessWidget {
                     color: Colors.white.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(Icons.insights_rounded, color: Colors.white, size: 28),
+                  child: const Icon(Icons.insights_rounded,
+                      color: Colors.white, size: 28),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -74,10 +79,16 @@ class ReportsTab extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text('Academic & Assessment Portfolio',
-                          style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold)),
                       const SizedBox(height: 4),
-                      Text('${reports.length} Term Reports & Transcripts available for secure download',
-                          style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 12)),
+                      Text(
+                          '${reports.length} Term Reports & Transcripts available for secure download',
+                          style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.8),
+                              fontSize: 12)),
                     ],
                   ),
                 ),
@@ -99,9 +110,13 @@ class ReportsTab extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: theme.cardColor,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFF3B82F6).withValues(alpha: 0.2)),
+                  border: Border.all(
+                      color: const Color(0xFF3B82F6).withValues(alpha: 0.2)),
                   boxShadow: [
-                    BoxShadow(color: Colors.black.withValues(alpha: 0.02), blurRadius: 6, offset: const Offset(0, 2)),
+                    BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.02),
+                        blurRadius: 6,
+                        offset: const Offset(0, 2)),
                   ],
                 ),
                 child: Row(
@@ -112,7 +127,8 @@ class ReportsTab extends StatelessWidget {
                         color: const Color(0xFF3B82F6).withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(Icons.picture_as_pdf_rounded, color: Color(0xFF3B82F6), size: 22),
+                      child: const Icon(Icons.picture_as_pdf_rounded,
+                          color: Color(0xFF3B82F6), size: 22),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
@@ -121,26 +137,40 @@ class ReportsTab extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              Text(report.title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                              Text(report.title,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14)),
                               const SizedBox(width: 8),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 7, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFF3B82F6).withValues(alpha: 0.12),
+                                  color: const Color(0xFF3B82F6)
+                                      .withValues(alpha: 0.12),
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(report.type.toUpperCase(),
-                                    style: const TextStyle(color: Color(0xFF3B82F6), fontSize: 10, fontWeight: FontWeight.bold)),
+                                    style: const TextStyle(
+                                        color: Color(0xFF3B82F6),
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.bold)),
                               ),
                             ],
                           ),
                           const SizedBox(height: 4),
                           Row(
                             children: [
-                              Icon(Icons.calendar_today_outlined, size: 12, color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.5)),
+                              Icon(Icons.calendar_today_outlined,
+                                  size: 12,
+                                  color: theme.textTheme.bodySmall?.color
+                                      ?.withValues(alpha: 0.5)),
                               const SizedBox(width: 4),
                               Text('Generated on ${report.date}',
-                                  style: TextStyle(fontSize: 11, color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6))),
+                                  style: TextStyle(
+                                      fontSize: 11,
+                                      color: theme.textTheme.bodySmall?.color
+                                          ?.withValues(alpha: 0.6))),
                             ],
                           ),
                         ],
@@ -148,17 +178,23 @@ class ReportsTab extends StatelessWidget {
                     ),
                     ElevatedButton.icon(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF3B82F6).withValues(alpha: 0.1),
+                        backgroundColor:
+                            const Color(0xFF3B82F6).withValues(alpha: 0.1),
                         foregroundColor: const Color(0xFF3B82F6),
                         elevation: 0,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10)),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 10),
                       ),
                       icon: const Icon(Icons.download_rounded, size: 16),
-                      label: const Text('PDF', style: TextStyle(fontWeight: FontWeight.bold)),
+                      label: const Text('PDF',
+                          style: TextStyle(fontWeight: FontWeight.bold)),
                       onPressed: () {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Downloading ${report.title}…'), behavior: SnackBarBehavior.floating),
+                          SnackBar(
+                              content: Text('Downloading ${report.title}…'),
+                              behavior: SnackBarBehavior.floating),
                         );
                       },
                     ),

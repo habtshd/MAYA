@@ -10,7 +10,7 @@ class SystemSection extends StatelessWidget {
     final theme = Theme.of(context);
     final repo = SettingsRepository(null as dynamic); // mock data
 
-    Widget _buildStatusTile(String label, String value, Color color) {
+    Widget buildStatusTile(String label, String value, Color color) {
       return Expanded(
         child: Container(
           padding: const EdgeInsets.all(16),
@@ -22,9 +22,15 @@ class SystemSection extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: color)),
+              Text(label,
+                  style: TextStyle(
+                      fontSize: 12, fontWeight: FontWeight.bold, color: color)),
               const SizedBox(height: 8),
-              Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: theme.textTheme.bodyLarge?.color)),
+              Text(value,
+                  style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: theme.textTheme.bodyLarge?.color)),
             ],
           ),
         ),
@@ -41,22 +47,30 @@ class SystemSection extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  _buildStatusTile('API LATENCY', '42ms', const Color(0xFF10B981)),
+                  buildStatusTile(
+                      'API LATENCY', '42ms', const Color(0xFF10B981)),
                   const SizedBox(width: 16),
-                  _buildStatusTile('UPTIME', '99.99%', const Color(0xFF3B82F6)),
+                  buildStatusTile('UPTIME', '99.99%', const Color(0xFF3B82F6)),
                   const SizedBox(width: 16),
-                  _buildStatusTile('DATABASE', 'Healthy', const Color(0xFF10B981)),
+                  buildStatusTile(
+                      'DATABASE', 'Healthy', const Color(0xFF10B981)),
                 ],
               ),
               const SizedBox(height: 16),
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(color: theme.cardColor, borderRadius: BorderRadius.circular(8), border: Border.all(color: theme.dividerColor.withValues(alpha: 0.1))),
+                decoration: BoxDecoration(
+                    color: theme.cardColor,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                        color: theme.dividerColor.withValues(alpha: 0.1))),
                 child: const Row(
                   children: [
                     Icon(Icons.check_circle, color: Colors.green, size: 20),
                     SizedBox(width: 12),
-                    Text('All systems operational. No ongoing maintenance.', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
+                    Text('All systems operational. No ongoing maintenance.',
+                        style: TextStyle(
+                            fontSize: 13, fontWeight: FontWeight.w500)),
                   ],
                 ),
               ),
@@ -80,18 +94,33 @@ class SystemSection extends StatelessWidget {
             separatorBuilder: (context, index) => const SettingsDivider(),
             itemBuilder: (context, index) {
               final log = repo.getAuditLogs()[index];
-              final color = log.severity == 'success' ? Colors.green : log.severity == 'warning' ? const Color(0xFFDB8750) : const Color(0xFF3B82F6);
+              final color = log.severity == 'success'
+                  ? Colors.green
+                  : log.severity == 'warning'
+                      ? const Color(0xFFDB8750)
+                      : const Color(0xFF3B82F6);
               return ListTile(
-                contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-                leading: Container(width: 8, height: 8, decoration: BoxDecoration(shape: BoxShape.circle, color: color)),
+                contentPadding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+                leading: Container(
+                    width: 8,
+                    height: 8,
+                    decoration:
+                        BoxDecoration(shape: BoxShape.circle, color: color)),
                 title: Row(
                   children: [
-                    Text(log.actor, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                    Text(log.actor,
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 13)),
                     const SizedBox(width: 8),
                     Text(log.action, style: const TextStyle(fontSize: 13)),
                   ],
                 ),
-                subtitle: Text('${log.target} • ${log.time}', style: TextStyle(fontSize: 11, color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.7))),
+                subtitle: Text('${log.target} • ${log.time}',
+                    style: TextStyle(
+                        fontSize: 11,
+                        color: theme.textTheme.bodySmall?.color
+                            ?.withValues(alpha: 0.7))),
               );
             },
           ),

@@ -15,7 +15,8 @@ class LanguageSection extends ConsumerWidget {
     final notifier = ref.read(settingsProvider.notifier);
     final theme = Theme.of(context);
 
-    Widget _buildDropdownRow(String label, String value, List<String> options, Function(String) onChanged) {
+    Widget buildDropdownRow(String label, String value, List<String> options,
+        Function(String) onChanged) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Row(
@@ -24,16 +25,21 @@ class LanguageSection extends ConsumerWidget {
               flex: 2,
               child: Text(
                 label,
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: theme.textTheme.bodyLarge?.color),
+                style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: theme.textTheme.bodyLarge?.color),
               ),
             ),
             Expanded(
               flex: 3,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
                 decoration: BoxDecoration(
                   color: theme.cardColor,
-                  border: Border.all(color: theme.dividerColor.withValues(alpha: 0.2)),
+                  border: Border.all(
+                      color: theme.dividerColor.withValues(alpha: 0.2)),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: DropdownButtonHideUnderline(
@@ -67,32 +73,36 @@ class LanguageSection extends ConsumerWidget {
           subtitle: 'Customize your language and formatting preferences.',
           child: Column(
             children: [
-              _buildDropdownRow(
+              buildDropdownRow(
                 'Display Language',
                 prefs.language,
                 ['en', 'ar', 'fr', 'es'],
-                (v) => notifier.saveUserPreferences(prefs.copyWith(language: v)),
+                (v) =>
+                    notifier.saveUserPreferences(prefs.copyWith(language: v)),
               ),
               const SettingsDivider(),
-              _buildDropdownRow(
+              buildDropdownRow(
                 'Date Format',
                 prefs.dateFormat,
                 ['DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY-MM-DD'],
-                (v) => notifier.saveUserPreferences(prefs.copyWith(dateFormat: v)),
+                (v) =>
+                    notifier.saveUserPreferences(prefs.copyWith(dateFormat: v)),
               ),
               const SettingsDivider(),
-              _buildDropdownRow(
+              buildDropdownRow(
                 'Time Format',
                 prefs.timeFormat,
                 ['12h', '24h'],
-                (v) => notifier.saveUserPreferences(prefs.copyWith(timeFormat: v)),
+                (v) =>
+                    notifier.saveUserPreferences(prefs.copyWith(timeFormat: v)),
               ),
               const SettingsDivider(),
-              _buildDropdownRow(
+              buildDropdownRow(
                 'Timezone',
                 prefs.timezone,
                 ['UTC+3', 'UTC+4', 'UTC+0', 'UTC-5', 'UTC-8'],
-                (v) => notifier.saveUserPreferences(prefs.copyWith(timezone: v)),
+                (v) =>
+                    notifier.saveUserPreferences(prefs.copyWith(timezone: v)),
               ),
             ],
           ),

@@ -32,9 +32,10 @@ class AcademicsPerformanceTab extends ConsumerWidget {
           const SizedBox(height: 24),
           performanceAsync.when(
             data: (performance) {
-              if (performance.isEmpty)
+              if (performance.isEmpty) {
                 return const Text(
                     'No performance data available for this term.');
+              }
               return _buildPerformanceTable(performance, theme);
             },
             loading: () => const Center(child: CircularProgressIndicator()),

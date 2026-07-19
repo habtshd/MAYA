@@ -33,7 +33,9 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
     _tabController = TabController(length: _categories.length, vsync: this);
     _tabController.addListener(() {
       if (!_tabController.indexIsChanging) {
-        ref.read(documentsProvider.notifier).setCategoryFilter(_categories[_tabController.index]);
+        ref
+            .read(documentsProvider.notifier)
+            .setCategoryFilter(_categories[_tabController.index]);
       }
     });
   }
@@ -70,7 +72,8 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
                           ? _buildEmptyState(theme, maya)
                           : (isDesktop && !_isGridView)
                               ? _buildDesktopTable(context, theme, docs)
-                              : _buildCardsGrid(context, theme, docs, isDesktop),
+                              : _buildCardsGrid(
+                                  context, theme, docs, isDesktop),
             ),
           ],
         ),
@@ -127,13 +130,16 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
                     Row(
                       children: [
                         Text('Cloud Document Vault',
-                            style: theme.textTheme.headlineSmall
-                                ?.copyWith(fontWeight: FontWeight.bold, letterSpacing: -0.5)),
+                            style: theme.textTheme.headlineSmall?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: -0.5)),
                         const SizedBox(width: 10),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF8B5CF6).withValues(alpha: 0.12),
+                            color:
+                                const Color(0xFF8B5CF6).withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: const Text('256-BIT ENCRYPTED',
@@ -146,7 +152,8 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
                       ],
                     ),
                     const SizedBox(height: 2),
-                    Text('Secure school records, policies, and curriculum repository',
+                    Text(
+                        'Secure school records, policies, and curriculum repository',
                         style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.textTheme.bodySmall?.color
                                 ?.withValues(alpha: 0.6))),
@@ -160,19 +167,26 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
                   decoration: BoxDecoration(
                     color: theme.scaffoldBackgroundColor,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: theme.dividerColor.withValues(alpha: 0.15)),
+                    border: Border.all(
+                        color: theme.dividerColor.withValues(alpha: 0.15)),
                   ),
                   child: Row(
                     children: [
                       IconButton(
                         icon: Icon(Icons.table_rows_rounded,
-                            size: 18, color: !_isGridView ? const Color(0xFF8B5CF6) : Colors.grey),
+                            size: 18,
+                            color: !_isGridView
+                                ? const Color(0xFF8B5CF6)
+                                : Colors.grey),
                         tooltip: 'Table View',
                         onPressed: () => setState(() => _isGridView = false),
                       ),
                       IconButton(
                         icon: Icon(Icons.grid_view_rounded,
-                            size: 18, color: _isGridView ? const Color(0xFF8B5CF6) : Colors.grey),
+                            size: 18,
+                            color: _isGridView
+                                ? const Color(0xFF8B5CF6)
+                                : Colors.grey),
                         tooltip: 'Grid Cards View',
                         onPressed: () => setState(() => _isGridView = true),
                       ),
@@ -187,18 +201,22 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF8B5CF6),
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 14),
                     elevation: 3,
                     shadowColor: const Color(0xFF8B5CF6).withValues(alpha: 0.4),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12)),
                   ),
                   icon: state.isUploading
                       ? const SizedBox(
                           width: 16,
                           height: 16,
-                          child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                          child: CircularProgressIndicator(
+                              color: Colors.white, strokeWidth: 2))
                       : const Icon(Icons.cloud_upload_outlined, size: 18),
-                  label: const Text('Upload File', style: TextStyle(fontWeight: FontWeight.bold)),
+                  label: const Text('Upload File',
+                      style: TextStyle(fontWeight: FontWeight.bold)),
                 ),
               ],
             ],
@@ -216,7 +234,8 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
             controller: _searchController,
             decoration: InputDecoration(
               hintText: 'Search vault by filename, owner, or category…',
-              prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFF8B5CF6)),
+              prefixIcon: const Icon(Icons.search_rounded,
+                  size: 20, color: Color(0xFF8B5CF6)),
               suffixIcon: _searchController.text.isNotEmpty
                   ? IconButton(
                       icon: const Icon(Icons.clear, size: 18),
@@ -230,14 +249,18 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
               fillColor: theme.scaffoldBackgroundColor,
               border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: theme.dividerColor.withValues(alpha: 0.2))),
+                  borderSide: BorderSide(
+                      color: theme.dividerColor.withValues(alpha: 0.2))),
               enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: theme.dividerColor.withValues(alpha: 0.2))),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  borderSide: BorderSide(
+                      color: theme.dividerColor.withValues(alpha: 0.2))),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               isDense: true,
             ),
-            onChanged: (v) => ref.read(documentsProvider.notifier).setSearchQuery(v),
+            onChanged: (v) =>
+                ref.read(documentsProvider.notifier).setSearchQuery(v),
           ),
         ],
       ),
@@ -250,7 +273,8 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
       decoration: BoxDecoration(
         color: theme.scaffoldBackgroundColor,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFF8B5CF6).withValues(alpha: 0.2)),
+        border:
+            Border.all(color: const Color(0xFF8B5CF6).withValues(alpha: 0.2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -260,17 +284,20 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
             children: [
               const Row(
                 children: [
-                  Icon(Icons.storage_rounded, size: 18, color: Color(0xFF8B5CF6)),
+                  Icon(Icons.storage_rounded,
+                      size: 18, color: Color(0xFF8B5CF6)),
                   SizedBox(width: 8),
                   Text('School Vault Quota: 24.8 GB used of 100 GB (24.8%)',
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                      style:
+                          TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
                 ],
               ),
               Text('75.2 GB Free',
                   style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
-                      color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6))),
+                      color: theme.textTheme.bodySmall?.color
+                          ?.withValues(alpha: 0.6))),
             ],
           ),
           const SizedBox(height: 10),
@@ -280,11 +307,22 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
               height: 10,
               child: Row(
                 children: [
-                  Expanded(flex: 35, child: Container(color: const Color(0xFF8B5CF6))),
-                  Expanded(flex: 25, child: Container(color: const Color(0xFF3B82F6))),
-                  Expanded(flex: 20, child: Container(color: const Color(0xFF10B981))),
-                  Expanded(flex: 20, child: Container(color: const Color(0xFFF59E0B))),
-                  Expanded(flex: 300, child: Container(color: theme.dividerColor.withValues(alpha: 0.2))),
+                  Expanded(
+                      flex: 35,
+                      child: Container(color: const Color(0xFF8B5CF6))),
+                  Expanded(
+                      flex: 25,
+                      child: Container(color: const Color(0xFF3B82F6))),
+                  Expanded(
+                      flex: 20,
+                      child: Container(color: const Color(0xFF10B981))),
+                  Expanded(
+                      flex: 20,
+                      child: Container(color: const Color(0xFFF59E0B))),
+                  Expanded(
+                      flex: 300,
+                      child: Container(
+                          color: theme.dividerColor.withValues(alpha: 0.2))),
                 ],
               ),
             ),
@@ -293,9 +331,11 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildQuotaLegend('Student Docs (8.4 GB)', const Color(0xFF8B5CF6)),
+              _buildQuotaLegend(
+                  'Student Docs (8.4 GB)', const Color(0xFF8B5CF6)),
               _buildQuotaLegend('Reports (6.2 GB)', const Color(0xFF3B82F6)),
-              _buildQuotaLegend('Shared Files (5.1 GB)', const Color(0xFF10B981)),
+              _buildQuotaLegend(
+                  'Shared Files (5.1 GB)', const Color(0xFF10B981)),
               _buildQuotaLegend('Templates (5.1 GB)', const Color(0xFFF59E0B)),
             ],
           ),
@@ -308,19 +348,44 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+        Container(
+            width: 8,
+            height: 8,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
         const SizedBox(width: 6),
-        Text(label, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+        Text(label,
+            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
       ],
     );
   }
 
-  Widget _buildQuickFolderGrid(BuildContext context, ThemeData theme, bool isDesktop) {
+  Widget _buildQuickFolderGrid(
+      BuildContext context, ThemeData theme, bool isDesktop) {
     final folders = [
-      {'title': 'Student Documents', 'count': '184 files', 'color': const Color(0xFF8B5CF6), 'idx': 1},
-      {'title': 'Reports & Assessments', 'count': '92 files', 'color': const Color(0xFF3B82F6), 'idx': 2},
-      {'title': 'Shared', 'count': '64 files', 'color': const Color(0xFF10B981), 'idx': 3},
-      {'title': 'Templates', 'count': '18 files', 'color': const Color(0xFFF59E0B), 'idx': 4},
+      {
+        'title': 'Student Documents',
+        'count': '184 files',
+        'color': const Color(0xFF8B5CF6),
+        'idx': 1
+      },
+      {
+        'title': 'Reports & Assessments',
+        'count': '92 files',
+        'color': const Color(0xFF3B82F6),
+        'idx': 2
+      },
+      {
+        'title': 'Shared',
+        'count': '64 files',
+        'color': const Color(0xFF10B981),
+        'idx': 3
+      },
+      {
+        'title': 'Templates',
+        'count': '18 files',
+        'color': const Color(0xFFF59E0B),
+        'idx': 4
+      },
     ];
 
     if (isDesktop) {
@@ -362,14 +427,21 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
 
   Widget _buildSortDropdown() {
     final state = ref.watch(documentsProvider);
-    const sorts = {'date': 'Sort: Date', 'name': 'Sort: Name', 'size': 'Sort: Size', 'owner': 'Sort: Owner'};
+    const sorts = {
+      'date': 'Sort: Date',
+      'name': 'Sort: Name',
+      'size': 'Sort: Size',
+      'owner': 'Sort: Owner'
+    };
     return DropdownButtonHideUnderline(
       child: DropdownButton<String>(
         value: state.sortBy,
         isDense: true,
         borderRadius: BorderRadius.circular(8),
         items: sorts.entries
-            .map((e) => DropdownMenuItem(value: e.key, child: Text(e.value, style: const TextStyle(fontSize: 13))))
+            .map((e) => DropdownMenuItem(
+                value: e.key,
+                child: Text(e.value, style: const TextStyle(fontSize: 13))))
             .toList(),
         onChanged: (v) => ref.read(documentsProvider.notifier).setSortBy(v!),
       ),
@@ -387,7 +459,8 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
         tabAlignment: TabAlignment.start,
         dividerColor: Colors.transparent,
         labelColor: Colors.white,
-        unselectedLabelColor: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
+        unselectedLabelColor:
+            theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
         indicator: BoxDecoration(
           color: const Color(0xFF8B5CF6),
           borderRadius: BorderRadius.circular(20),
@@ -407,7 +480,8 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
   }
 
   // ── DESKTOP TABLE VIEW ──────────────────────────────────────────────────
-  Widget _buildDesktopTable(BuildContext context, ThemeData theme, List<DocumentModel> docs) {
+  Widget _buildDesktopTable(
+      BuildContext context, ThemeData theme, List<DocumentModel> docs) {
     final dateFormat = DateFormat('MMM d, yyyy');
     return MayaFadeSlideIn(
       child: SingleChildScrollView(
@@ -419,9 +493,13 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
               decoration: BoxDecoration(
                 color: theme.cardColor,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: theme.dividerColor.withValues(alpha: 0.15)),
+                border: Border.all(
+                    color: theme.dividerColor.withValues(alpha: 0.15)),
                 boxShadow: [
-                  BoxShadow(color: Colors.black.withValues(alpha: 0.03), blurRadius: 10, offset: const Offset(0, 4)),
+                  BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.03),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4)),
                 ],
               ),
               child: ClipRRect(
@@ -431,18 +509,31 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(minWidth: 960),
                     child: DataTable(
-                      headingRowColor: WidgetStateProperty.all(theme.scaffoldBackgroundColor),
+                      headingRowColor: WidgetStateProperty.all(
+                          theme.scaffoldBackgroundColor),
                       showCheckboxColumn: false,
                       dataRowMaxHeight: 68,
                       dataRowMinHeight: 56,
                       columnSpacing: 24,
                       columns: const [
-                        DataColumn(label: Text('File Name & Icon', style: TextStyle(fontWeight: FontWeight.bold))),
-                        DataColumn(label: Text('Vault Folder', style: TextStyle(fontWeight: FontWeight.bold))),
-                        DataColumn(label: Text('File Size', style: TextStyle(fontWeight: FontWeight.bold))),
-                        DataColumn(label: Text('Uploaded By', style: TextStyle(fontWeight: FontWeight.bold))),
-                        DataColumn(label: Text('Modified Date', style: TextStyle(fontWeight: FontWeight.bold))),
-                        DataColumn(label: Text('Actions', style: TextStyle(fontWeight: FontWeight.bold))),
+                        DataColumn(
+                            label: Text('File Name & Icon',
+                                style: TextStyle(fontWeight: FontWeight.bold))),
+                        DataColumn(
+                            label: Text('Vault Folder',
+                                style: TextStyle(fontWeight: FontWeight.bold))),
+                        DataColumn(
+                            label: Text('File Size',
+                                style: TextStyle(fontWeight: FontWeight.bold))),
+                        DataColumn(
+                            label: Text('Uploaded By',
+                                style: TextStyle(fontWeight: FontWeight.bold))),
+                        DataColumn(
+                            label: Text('Modified Date',
+                                style: TextStyle(fontWeight: FontWeight.bold))),
+                        DataColumn(
+                            label: Text('Actions',
+                                style: TextStyle(fontWeight: FontWeight.bold))),
                       ],
                       rows: docs.asMap().entries.map((entry) {
                         final i = entry.key;
@@ -450,9 +541,13 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
                         return DataRow(
                           color: WidgetStateProperty.resolveWith((states) {
                             if (states.contains(WidgetState.hovered)) {
-                              return const Color(0xFF8B5CF6).withValues(alpha: 0.05);
+                              return const Color(0xFF8B5CF6)
+                                  .withValues(alpha: 0.05);
                             }
-                            return i.isEven ? Colors.transparent : theme.scaffoldBackgroundColor.withValues(alpha: 0.5);
+                            return i.isEven
+                                ? Colors.transparent
+                                : theme.scaffoldBackgroundColor
+                                    .withValues(alpha: 0.5);
                           }),
                           cells: [
                             DataCell(
@@ -462,35 +557,49 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
                                   const SizedBox(width: 12),
                                   Flexible(
                                     child: Text(d.name,
-                                        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                                        style: const TextStyle(
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 13),
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis),
                                   ),
                                 ],
                               ),
                             ),
-                            DataCell(_buildCategoryChip(d.category, d.isArchived)),
+                            DataCell(
+                                _buildCategoryChip(d.category, d.isArchived)),
                             DataCell(Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 4),
                               decoration: BoxDecoration(
                                 color: theme.scaffoldBackgroundColor,
                                 borderRadius: BorderRadius.circular(6),
                               ),
-                              child: Text(d.fileSizeLabel, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                              child: Text(d.fileSizeLabel,
+                                  style: const TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600)),
                             )),
                             DataCell(Row(
                               children: [
                                 CircleAvatar(
                                   radius: 11,
-                                  backgroundColor: const Color(0xFF8B5CF6).withValues(alpha: 0.2),
-                                  child: Text(d.owner.isNotEmpty ? d.owner[0] : 'U',
-                                      style: const TextStyle(fontSize: 10, color: Color(0xFF8B5CF6), fontWeight: FontWeight.bold)),
+                                  backgroundColor: const Color(0xFF8B5CF6)
+                                      .withValues(alpha: 0.2),
+                                  child: Text(
+                                      d.owner.isNotEmpty ? d.owner[0] : 'U',
+                                      style: const TextStyle(
+                                          fontSize: 10,
+                                          color: Color(0xFF8B5CF6),
+                                          fontWeight: FontWeight.bold)),
                                 ),
                                 const SizedBox(width: 6),
-                                Text(d.owner, style: const TextStyle(fontSize: 12)),
+                                Text(d.owner,
+                                    style: const TextStyle(fontSize: 12)),
                               ],
                             )),
-                            DataCell(Text(dateFormat.format(d.modifiedAt), style: const TextStyle(fontSize: 12))),
+                            DataCell(Text(dateFormat.format(d.modifiedAt),
+                                style: const TextStyle(fontSize: 12))),
                             DataCell(_buildDocumentActions(context, d)),
                           ],
                         );
@@ -521,18 +630,32 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
         ),
         PopupMenuButton<String>(
           icon: const Icon(Icons.more_vert, size: 18),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           onSelected: (action) => _handleDocAction(context, action, d),
           itemBuilder: (_) => [
-            const PopupMenuItem(value: 'share', child: Row(children: [Icon(Icons.share_outlined, size: 16), SizedBox(width: 8), Text('Share Secure Link')])),
+            const PopupMenuItem(
+                value: 'share',
+                child: Row(children: [
+                  Icon(Icons.share_outlined, size: 16),
+                  SizedBox(width: 8),
+                  Text('Share Secure Link')
+                ])),
             if (!d.isArchived)
-              const PopupMenuItem(value: 'archive', child: Row(children: [Icon(Icons.archive_outlined, size: 16), SizedBox(width: 8), Text('Move to Archive')])),
+              const PopupMenuItem(
+                  value: 'archive',
+                  child: Row(children: [
+                    Icon(Icons.archive_outlined, size: 16),
+                    SizedBox(width: 8),
+                    Text('Move to Archive')
+                  ])),
             const PopupMenuItem(
               value: 'delete',
               child: Row(children: [
                 Icon(Icons.delete_outline, size: 16, color: Color(0xFFEF4444)),
                 SizedBox(width: 8),
-                Text('Delete Permanently', style: TextStyle(color: Color(0xFFEF4444))),
+                Text('Delete Permanently',
+                    style: TextStyle(color: Color(0xFFEF4444))),
               ]),
             ),
           ],
@@ -542,7 +665,8 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
   }
 
   // ── CARDS GRID (Mobile & Grid Mode) ──────────────────────────────────────
-  Widget _buildCardsGrid(BuildContext context, ThemeData theme, List<DocumentModel> docs, bool isDesktop) {
+  Widget _buildCardsGrid(BuildContext context, ThemeData theme,
+      List<DocumentModel> docs, bool isDesktop) {
     final dateFormat = DateFormat('MMM d, yyyy');
     final width = MediaQuery.of(context).size.width;
     final crossCount = isDesktop ? 3 : (width < 540 ? 1 : 2);
@@ -568,9 +692,13 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
                 decoration: BoxDecoration(
                   color: theme.cardColor,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: theme.dividerColor.withValues(alpha: 0.15)),
+                  border: Border.all(
+                      color: theme.dividerColor.withValues(alpha: 0.15)),
                   boxShadow: [
-                    BoxShadow(color: Colors.black.withValues(alpha: 0.02), blurRadius: 8, offset: const Offset(0, 2)),
+                    BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.02),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2)),
                   ],
                 ),
                 child: Column(
@@ -585,7 +713,8 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
                     ),
                     const SizedBox(height: 12),
                     Text(d.name,
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 13),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis),
                     const Spacer(),
@@ -594,23 +723,28 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
                     Row(
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
                             color: theme.scaffoldBackgroundColor,
                             borderRadius: BorderRadius.circular(6),
                           ),
-                          child: Text(d.fileSizeLabel, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+                          child: Text(d.fileSizeLabel,
+                              style: const TextStyle(
+                                  fontSize: 11, fontWeight: FontWeight.w600)),
                         ),
                         const Spacer(),
                         Text(d.owner,
                             style: TextStyle(
                                 fontSize: 11,
-                                color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6))),
+                                color: theme.textTheme.bodySmall?.color
+                                    ?.withValues(alpha: 0.6))),
                         const SizedBox(width: 8),
                         Text(dateFormat.format(d.modifiedAt),
                             style: TextStyle(
                                 fontSize: 10,
-                                color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.4))),
+                                color: theme.textTheme.bodySmall?.color
+                                    ?.withValues(alpha: 0.4))),
                       ],
                     ),
                   ],
@@ -627,22 +761,63 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
     final theme = Theme.of(context);
     showModalBottomSheet(
       context: context,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: theme.dividerColor, borderRadius: BorderRadius.circular(2)))),
+            Center(
+                child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                        color: theme.dividerColor,
+                        borderRadius: BorderRadius.circular(2)))),
             const SizedBox(height: 16),
-            Row(children: [_buildFileIcon(d.mimeType), const SizedBox(width: 12), Expanded(child: Text(d.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)))]),
+            Row(children: [
+              _buildFileIcon(d.mimeType),
+              const SizedBox(width: 12),
+              Expanded(
+                  child: Text(d.name,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.bold, fontSize: 15)))
+            ]),
             const SizedBox(height: 16),
-            ListTile(leading: const Icon(Icons.download_rounded, color: Color(0xFF8B5CF6)), title: const Text('Download File'), onTap: () { Navigator.pop(ctx); _showSnack(context, 'Downloading…'); }),
-            ListTile(leading: const Icon(Icons.share_outlined), title: const Text('Share Secure Link'), onTap: () { Navigator.pop(ctx); _showSnack(context, 'Share link copied'); }),
+            ListTile(
+                leading: const Icon(Icons.download_rounded,
+                    color: Color(0xFF8B5CF6)),
+                title: const Text('Download File'),
+                onTap: () {
+                  Navigator.pop(ctx);
+                  _showSnack(context, 'Downloading…');
+                }),
+            ListTile(
+                leading: const Icon(Icons.share_outlined),
+                title: const Text('Share Secure Link'),
+                onTap: () {
+                  Navigator.pop(ctx);
+                  _showSnack(context, 'Share link copied');
+                }),
             if (!d.isArchived)
-              ListTile(leading: const Icon(Icons.archive_outlined), title: const Text('Move to Archive'), onTap: () { Navigator.pop(ctx); ref.read(documentsProvider.notifier).archiveDocument(d.id); }),
-            ListTile(leading: const Icon(Icons.delete_outline, color: Color(0xFFEF4444)), title: const Text('Delete Permanently', style: TextStyle(color: Color(0xFFEF4444))), onTap: () { Navigator.pop(ctx); _confirmDelete(context, d); }),
+              ListTile(
+                  leading: const Icon(Icons.archive_outlined),
+                  title: const Text('Move to Archive'),
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    ref.read(documentsProvider.notifier).archiveDocument(d.id);
+                  }),
+            ListTile(
+                leading:
+                    const Icon(Icons.delete_outline, color: Color(0xFFEF4444)),
+                title: const Text('Delete Permanently',
+                    style: TextStyle(color: Color(0xFFEF4444))),
+                onTap: () {
+                  Navigator.pop(ctx);
+                  _confirmDelete(context, d);
+                }),
           ],
         ),
       ),
@@ -683,8 +858,12 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
     if (isArchived) {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: BoxDecoration(color: Colors.grey.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(6)),
-        child: const Text('Archived', style: TextStyle(color: Colors.grey, fontSize: 10, fontWeight: FontWeight.bold)),
+        decoration: BoxDecoration(
+            color: Colors.grey.withValues(alpha: 0.15),
+            borderRadius: BorderRadius.circular(6)),
+        child: const Text('Archived',
+            style: TextStyle(
+                color: Colors.grey, fontSize: 10, fontWeight: FontWeight.bold)),
       );
     }
     final colors = {
@@ -695,15 +874,20 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
     };
     final color = colors[category] ?? Colors.grey;
     final short = {
-      'Student Documents': 'Student',
-      'Reports & Assessments': 'Reports',
-      'Shared': 'Shared',
-      'Templates': 'Template',
-    }[category] ?? category;
+          'Student Documents': 'Student',
+          'Reports & Assessments': 'Reports',
+          'Shared': 'Shared',
+          'Templates': 'Template',
+        }[category] ??
+        category;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(6)),
-      child: Text(short, style: TextStyle(color: color, fontSize: 10, fontWeight: FontWeight.bold)),
+      decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.12),
+          borderRadius: BorderRadius.circular(6)),
+      child: Text(short,
+          style: TextStyle(
+              color: color, fontSize: 10, fontWeight: FontWeight.bold)),
     );
   }
 
@@ -716,15 +900,20 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setS) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: Row(children: [
             Container(
               padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(color: const Color(0xFF8B5CF6).withValues(alpha: 0.12), borderRadius: BorderRadius.circular(8)),
-              child: const Icon(Icons.cloud_upload_outlined, color: Color(0xFF8B5CF6), size: 20),
+              decoration: BoxDecoration(
+                  color: const Color(0xFF8B5CF6).withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(8)),
+              child: const Icon(Icons.cloud_upload_outlined,
+                  color: Color(0xFF8B5CF6), size: 20),
             ),
             const SizedBox(width: 12),
-            const Text('Upload Vault Document', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const Text('Upload Vault Document',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           ]),
           content: SizedBox(
             width: 440,
@@ -735,17 +924,23 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
                   width: double.infinity,
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    border: Border.all(color: const Color(0xFF8B5CF6).withValues(alpha: 0.3), style: BorderStyle.solid),
+                    border: Border.all(
+                        color: const Color(0xFF8B5CF6).withValues(alpha: 0.3),
+                        style: BorderStyle.solid),
                     borderRadius: BorderRadius.circular(12),
                     color: const Color(0xFF8B5CF6).withValues(alpha: 0.04),
                   ),
                   child: const Column(
                     children: [
-                      Icon(Icons.cloud_upload_rounded, size: 44, color: Color(0xFF8B5CF6)),
+                      Icon(Icons.cloud_upload_rounded,
+                          size: 44, color: Color(0xFF8B5CF6)),
                       SizedBox(height: 8),
-                      Text('Drop files to vault repository or click to browse', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                      Text('Drop files to vault repository or click to browse',
+                          style: TextStyle(
+                              fontWeight: FontWeight.bold, fontSize: 13)),
                       SizedBox(height: 4),
-                      Text('Encrypted PDF, DOCX, XLSX, JPG up to 100MB', style: TextStyle(fontSize: 11, color: Colors.grey)),
+                      Text('Encrypted PDF, DOCX, XLSX, JPG up to 100MB',
+                          style: TextStyle(fontSize: 11, color: Colors.grey)),
                     ],
                   ),
                 ),
@@ -755,19 +950,28 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
                   decoration: InputDecoration(
                     labelText: 'Document Name',
                     hintText: 'e.g. 2026 Policy Manual.pdf',
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10)),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 12),
                   ),
                 ),
                 const SizedBox(height: 16),
                 DropdownButtonFormField<String>(
-                  value: selectedCategory,
+                  initialValue: selectedCategory,
                   decoration: InputDecoration(
                     labelText: 'Target Category Folder',
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10)),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 12),
                   ),
-                  items: ['Student Documents', 'Reports & Assessments', 'Shared', 'Templates']
+                  items: [
+                    'Student Documents',
+                    'Reports & Assessments',
+                    'Shared',
+                    'Templates'
+                  ]
                       .map((c) => DropdownMenuItem(value: c, child: Text(c)))
                       .toList(),
                   onChanged: (v) => setS(() => selectedCategory = v!),
@@ -776,25 +980,33 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+            TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Cancel')),
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF8B5CF6),
                 foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10)),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
               ),
               icon: const Icon(Icons.cloud_upload_rounded, size: 18),
-              label: const Text('Secure Upload', style: TextStyle(fontWeight: FontWeight.bold)),
+              label: const Text('Secure Upload',
+                  style: TextStyle(fontWeight: FontWeight.bold)),
               onPressed: () async {
                 Navigator.pop(ctx);
                 await ref.read(documentsProvider.notifier).simulateUpload(
-                  name: nameController.text.isEmpty ? 'New Document.pdf' : nameController.text,
-                  category: selectedCategory,
-                  fileSizeBytes: 512000,
-                  mimeType: 'application/pdf',
-                );
-                if (context.mounted) _showSnack(context, 'Document uploaded securely to vault');
+                      name: nameController.text.isEmpty
+                          ? 'New Document.pdf'
+                          : nameController.text,
+                      category: selectedCategory,
+                      fileSizeBytes: 512000,
+                      mimeType: 'application/pdf',
+                    );
+                if (context.mounted)
+                  _showSnack(context, 'Document uploaded securely to vault');
               },
             ),
           ],
@@ -821,11 +1033,17 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         title: const Text('Delete Document'),
-        content: Text('Are you sure you want to permanently delete "${d.name}"? This action cannot be undone.'),
+        content: Text(
+            'Are you sure you want to permanently delete "${d.name}"? This action cannot be undone.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFEF4444), foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
+            style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFEF4444),
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8))),
             onPressed: () {
               Navigator.pop(ctx);
               ref.read(documentsProvider.notifier).deleteDocument(d.id);
@@ -855,13 +1073,22 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
           children: [
             Container(
               padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(color: const Color(0xFF8B5CF6).withValues(alpha: 0.08), shape: BoxShape.circle),
-              child: const Icon(Icons.folder_open_rounded, size: 48, color: Color(0xFF8B5CF6)),
+              decoration: BoxDecoration(
+                  color: const Color(0xFF8B5CF6).withValues(alpha: 0.08),
+                  shape: BoxShape.circle),
+              child: const Icon(Icons.folder_open_rounded,
+                  size: 48, color: Color(0xFF8B5CF6)),
             ),
             const SizedBox(height: 20),
-            Text('No documents found in this folder', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+            Text('No documents found in this folder',
+                style: theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
-            Text('Upload your first document to this category or adjust search filters.', style: theme.textTheme.bodySmall?.copyWith(color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6))),
+            Text(
+                'Upload your first document to this category or adjust search filters.',
+                style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.textTheme.bodySmall?.color
+                        ?.withValues(alpha: 0.6))),
           ],
         ),
       ),
@@ -875,10 +1102,13 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
         children: [
           const Icon(Icons.error_outline, size: 48, color: Color(0xFFEF4444)),
           const SizedBox(height: 16),
-          Text('Failed to load vault documents', style: theme.textTheme.titleMedium?.copyWith(color: const Color(0xFFEF4444))),
+          Text('Failed to load vault documents',
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(color: const Color(0xFFEF4444))),
           const SizedBox(height: 16),
           ElevatedButton.icon(
-            onPressed: () => ref.read(documentsProvider.notifier).fetchDocuments(),
+            onPressed: () =>
+                ref.read(documentsProvider.notifier).fetchDocuments(),
             icon: const Icon(Icons.refresh),
             label: const Text('Retry'),
           ),
@@ -942,8 +1172,16 @@ class _FolderItemCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13), maxLines: 1, overflow: TextOverflow.ellipsis),
-                  Text(count, style: TextStyle(fontSize: 11, color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6))),
+                  Text(title,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.bold, fontSize: 13),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis),
+                  Text(count,
+                      style: TextStyle(
+                          fontSize: 11,
+                          color: theme.textTheme.bodySmall?.color
+                              ?.withValues(alpha: 0.6))),
                 ],
               ),
             ),
@@ -970,12 +1208,17 @@ class _DocSkeletonRowState extends State<_DocSkeletonRow>
   @override
   void initState() {
     super.initState();
-    _ctrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 1200))..repeat(reverse: true);
+    _ctrl = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 1200))
+      ..repeat(reverse: true);
     _anim = CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut);
   }
 
   @override
-  void dispose() { _ctrl.dispose(); super.dispose(); }
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -985,7 +1228,8 @@ class _DocSkeletonRowState extends State<_DocSkeletonRow>
         margin: const EdgeInsets.only(bottom: 12),
         height: 64,
         decoration: BoxDecoration(
-          color: Color.lerp(widget.theme.cardColor, widget.theme.dividerColor.withValues(alpha: 0.15), _anim.value),
+          color: Color.lerp(widget.theme.cardColor,
+              widget.theme.dividerColor.withValues(alpha: 0.15), _anim.value),
           borderRadius: BorderRadius.circular(12),
         ),
       ),

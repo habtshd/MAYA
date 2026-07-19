@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_theme.dart';
-import '../../../academics/data/models/academic_models.dart';
 import '../../../academics/presentation/providers/academics_provider.dart';
 import '../../../teachers/presentation/providers/teacher_provider.dart';
 import '../../data/models/class_model.dart';

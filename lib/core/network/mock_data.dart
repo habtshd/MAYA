@@ -194,9 +194,169 @@ Map<String, dynamic> generateTeacherDetails(String id) {
     ],
     "timeline": [
       {"date": "2020-08-15", "title": "Joined Maya International School", "description": "Hired as a Full-time teacher."},
+    ]
+  };
+}
+
+Map<String, dynamic> get mockDashboardData {
+  final totalStudents = mockStudentsList.length;
+  final activeStudents = mockStudentsList.where((s) => s['status'] == 'active').length;
+  final totalTeachers = mockTeachersList.length;
+  final pendingPayments = mockStudentsList.where((s) => s['paymentStatus'] == 'pending').length;
+  final outstandingAmount = mockStudentsList.fold(0.0, (sum, s) => sum + (s['outstanding'] as num));
+
+  return {
+    "kpis": {
+      "totalStudents": totalStudents,
+      "activeStudents": activeStudents,
+      "totalTeachers": totalTeachers,
+      "attendanceToday": 94.5,
+      "attendanceTrend": 1.2,
+      "pendingPayments": pendingPayments,
+      "outstandingAmount": outstandingAmount,
+      "supportStudents": mockStudentsList.where((s) => s['supportPlan'] == true).length,
+      "activeClasses": 14,
+      "upcomingEventsCount": 6,
+      "openTasks": 8
+    },
+    "scheduleToday": [
+      {"subject": "Mathematics", "grade": "Grade 7", "time": "09:00 AM", "teacher": "Mr. Rivera", "room": "Room 204", "status": "In Progress"},
+      {"subject": "English", "grade": "Grade 5", "time": "10:00 AM", "teacher": "Ms. Thorne", "room": "Room 112", "status": "Upcoming"},
+      {"subject": "Science", "grade": "Grade 8", "time": "11:00 AM", "teacher": "Dr. Vance", "room": "Lab 3", "status": "Upcoming"},
+      {"subject": "Early Years Art", "grade": "Early Years", "time": "01:30 PM", "teacher": "Ms. Chen", "room": "Studio A", "status": "Upcoming"}
     ],
-    "communications": [
-      {"id": "c1", "date": "2026-07-10", "sender": "HR Dept", "subject": "Policy Update", "snippet": "Please review the updated leave policy...", "isRead": true},
+    "attendanceStats": {
+      "present": (totalStudents * 0.92).round(),
+      "absent": (totalStudents * 0.05).round(),
+      "late": (totalStudents * 0.03).round(),
+      "percentage": 92.0
+    },
+    "studentDistribution": [
+      {"label": "Early Years", "value": (totalStudents * 0.16).round().toDouble()},
+      {"label": "Primary", "value": (totalStudents * 0.39).round().toDouble()},
+      {"label": "Middle School", "value": (totalStudents * 0.27).round().toDouble()},
+      {"label": "High School", "value": (totalStudents * 0.18).round().toDouble()}
+    ],
+    "financialOverview": {
+      "collectedThisMonth": 45200.0,
+      "pendingPayments": outstandingAmount,
+      "overduePayments": outstandingAmount > 3200 ? 3200.0 : outstandingAmount
+    },
+    "alertsCategorized": {
+      "critical": [
+        "$pendingPayments students have overdue payments",
+        "2 teachers have missing reports",
+        "1 system issue detected"
+      ],
+      "needsAttention": [
+        "5 students have low attendance",
+        "8 pending parent requests",
+        "4 reports awaiting approval"
+      ],
+      "completed": [
+        "Monthly attendance submitted",
+        "All classes scheduled"
+      ]
+    },
+    "alerts": [
+      {"id": "al1", "tone": "destructive", "title": "$pendingPayments overdue tuition accounts", "body": "\$${outstandingAmount.toStringAsFixed(0)} overdue payments requiring follow-up.", "cta": "Review"},
+      {"id": "al2", "tone": "warning", "title": "5 students with low attendance", "body": "Weekly attendance dropped below 85% threshold.", "cta": "Open"},
+      {"id": "al3", "tone": "info", "title": "4 reports awaiting approval", "body": "Term 2 teacher assessments submitted for review.", "cta": "Approve"}
+    ],
+    "recentActivity": [
+      {"id": "1", "kind": "registration", "title": "New student registered — Sophia Al-Mansoor", "meta": "Grade 5 · Primary Division", "time": "10:32 AM"},
+      {"id": "2", "kind": "report", "title": "Teacher submitted Grade 5 report", "meta": "Mr. Rivera · Term 2 assessment", "time": "10:15 AM"},
+      {"id": "3", "kind": "message", "title": "Parent sent a message — Re: School transportation", "meta": "Mrs. Thorne · Inquiry", "time": "09:48 AM"},
+      {"id": "4", "kind": "payment", "title": "Payment received — \$1,450 tuition installment", "meta": "Al-Farsi account · Online Portal", "time": "09:30 AM"},
+      {"id": "5", "kind": "announcement", "title": "Announcement published — Parent-Teacher Meeting", "meta": "Sent to all parents · 42 views", "time": "09:12 AM"}
+    ],
+    "announcements": [
+      {"id": "a1", "title": "📢 Parent-Teacher Meeting", "body": "📅 July 25, 2026 — Term 2 discussions.\n👥 42 parents have viewed this announcement.", "audience": "All parents", "pinned": true, "date": "July 25, 2026", "views": 42},
+      {"id": "a2", "title": "🎭 Winter Concert Auditions", "body": "Auditions open for Year 3 to Year 6 in the main hall.", "audience": "Students & staff", "pinned": false, "date": "July 28, 2026", "views": 85}
+    ],
+    "upcomingEvents": [
+      {"id": "e1", "title": "Parent-Teacher Meeting", "when": "July 25, 2026 · 14:00", "tag": "Academic"},
+      {"id": "e2", "title": "Annual Sports Day", "when": "August 2, 2026 · 09:00", "tag": "Event"},
+      {"id": "e3", "title": "Term 2 Exam Week", "when": "August 15, 2026 · All week", "tag": "Exams"}
+    ],
+    "attendanceTrend": [
+      {"label": "Mon", "value": 95.1},
+      {"label": "Tue", "value": 96.4},
+      {"label": "Wed", "value": 94.8},
+      {"label": "Thu", "value": 97.2},
+      {"label": "Fri", "value": 96.4}
+    ],
+    "enrollmentByGrade": [
+      {"label": "Early", "value": (totalStudents * 0.16).round().toDouble()},
+      {"label": "Primary", "value": (totalStudents * 0.39).round().toDouble()},
+      {"label": "Middle", "value": (totalStudents * 0.27).round().toDouble()},
+      {"label": "High", "value": (totalStudents * 0.18).round().toDouble()}
+    ],
+    "paymentBreakdown": [
+      {"label": "Collected", "value": 45200.0, "color": "0xFF70B35B"},
+      {"label": "Pending", "value": outstandingAmount, "color": "0xFFE58D52"},
+      {"label": "Overdue", "value": outstandingAmount > 3200 ? 3200.0 : outstandingAmount, "color": "0xFFEF4444"}
+    ],
+    "healthInfo": {
+      "healthScore": 87.0,
+      "retentionRate": 94.2,
+      "studentTeacherRatio": "${(totalStudents / (totalTeachers == 0 ? 1 : totalTeachers)).toStringAsFixed(1)} : 1",
+      "capacityUtilization": 88.5,
+      "parentSatisfaction": 82.0
+    },
+    "academicIntelligence": {
+      "mathPerformanceChange": -12.0,
+      "studentsBelowExpected": 14,
+      "studentsExceeding": 42,
+      "interventionNeeded": 18,
+      "alertMessage": "Grade 6 Mathematics performance decreased by 12% compared with the previous term."
+    },
+    "staffSummary": {
+      "lessonPlansSubmitted": 96.0,
+      "reportsSubmitted": 91.0,
+      "staffAttendance": 98.0,
+      "classCoverageRate": 100
+    },
+    "safeguarding": {
+      "openCases": 3,
+      "underReview": 2,
+      "resolvedThisMonth": 8,
+      "accessPolicy": "Strict RBAC · Authorized Personnel Only"
+    },
+    "inclusion": {
+      "supportPlans": mockStudentsList.where((s) => s['supportPlan'] == true).length,
+      "activeIeps": 8,
+      "pendingReviews": 2,
+      "summaryText": "Specialist therapy and language accommodations active across Early Years and Primary."
+    },
+    "internationalStats": {
+      "nationalities": 18,
+      "homeLanguages": 12,
+      "ealStudents": 24,
+      "expiringDocumentsCount": 5,
+      "complianceAlert": "5 student passports/visas expire within 30 days."
+    },
+    "operationsSummary": {
+      "openMaintenanceRequests": 7,
+      "availableClassrooms": 4,
+      "equipmentIssues": 3,
+      "liveBusStatus": "Bus 03: Arriving in 8 minutes"
+    },
+    "brightAiRecommendations": [
+      {
+        "id": "ai1",
+        "query": "Which students have declining attendance?",
+        "finding": "5 students in Grade 8 have dropped below 85% attendance over the last 14 days.",
+        "recommendedAction": "Trigger automated counselor outreach and schedule parent check-in calls.",
+        "severity": "warning"
+      },
+      {
+        "id": "ai2",
+        "query": "Which grades have declining academic performance?",
+        "finding": "Grade 6 Mathematics average decreased by 12% compared to Term 1 assessments.",
+        "recommendedAction": "Schedule curriculum review with Head of Mathematics and assign support tutors.",
+        "severity": "critical"
+      }
     ]
   };
 }

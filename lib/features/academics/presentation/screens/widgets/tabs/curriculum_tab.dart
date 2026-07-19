@@ -14,8 +14,9 @@ class AcademicsCurriculumTab extends ConsumerWidget {
       padding: const EdgeInsets.all(24),
       child: curriculaAsync.when(
         data: (curricula) {
-          if (curricula.isEmpty)
+          if (curricula.isEmpty) {
             return const Center(child: Text('No curriculum data available.'));
+          }
           return Wrap(
             spacing: 24,
             runSpacing: 24,

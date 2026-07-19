@@ -115,8 +115,9 @@ class _CreateAnnouncementScreenState
                             firstDate: DateTime.now(),
                             lastDate:
                                 DateTime.now().add(const Duration(days: 365)));
-                        if (picked != null)
+                        if (picked != null) {
                           setState(() => _scheduledDate = picked);
+                        }
                       },
                       child: InputDecorator(
                         decoration: const InputDecoration(

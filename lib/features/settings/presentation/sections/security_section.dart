@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../../shared/widgets/maya_button.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../widgets/settings_card.dart';
-import '../widgets/settings_form_field.dart';
 
 class SecuritySection extends StatefulWidget {
   const SecuritySection({super.key});
@@ -17,7 +15,8 @@ class _SecuritySectionState extends State<SecuritySection> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final repo = SettingsRepository(null as dynamic); // using mock data so we don't need real prefs here for UI display
+    final repo = SettingsRepository(null
+        as dynamic); // using mock data so we don't need real prefs here for UI display
     final sessions = [
       {
         'device': 'Chrome — Windows',
@@ -47,7 +46,8 @@ class _SecuritySectionState extends State<SecuritySection> {
       children: [
         SettingsCard(
           title: 'Account Security',
-          subtitle: 'Manage your security preferences and two-factor authentication.',
+          subtitle:
+              'Manage your security preferences and two-factor authentication.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -59,16 +59,24 @@ class _SecuritySectionState extends State<SecuritySection> {
                       color: Colors.green.withValues(alpha: 0.1),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.shield_outlined, color: Colors.green, size: 24),
+                    child: const Icon(Icons.shield_outlined,
+                        color: Colors.green, size: 24),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Your account is secure.', style: TextStyle(fontWeight: FontWeight.bold, color: theme.textTheme.bodyLarge?.color)),
+                        Text('Your account is secure.',
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: theme.textTheme.bodyLarge?.color)),
                         const SizedBox(height: 2),
-                        Text('No security issues found.', style: TextStyle(fontSize: 12, color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.7))),
+                        Text('No security issues found.',
+                            style: TextStyle(
+                                fontSize: 12,
+                                color: theme.textTheme.bodySmall?.color
+                                    ?.withValues(alpha: 0.7))),
                       ],
                     ),
                   ),
@@ -84,9 +92,18 @@ class _SecuritySectionState extends State<SecuritySection> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Two-Factor Authentication (2FA)', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: theme.textTheme.bodyLarge?.color)),
+                        Text('Two-Factor Authentication (2FA)',
+                            style: TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 14,
+                                color: theme.textTheme.bodyLarge?.color)),
                         const SizedBox(height: 4),
-                        Text('Add an extra layer of security to your account using an authenticator app.', style: TextStyle(fontSize: 12, color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.7))),
+                        Text(
+                            'Add an extra layer of security to your account using an authenticator app.',
+                            style: TextStyle(
+                                fontSize: 12,
+                                color: theme.textTheme.bodySmall?.color
+                                    ?.withValues(alpha: 0.7))),
                       ],
                     ),
                   ),
@@ -96,7 +113,9 @@ class _SecuritySectionState extends State<SecuritySection> {
                     onChanged: (val) {
                       setState(() => _mfaEnabled = val);
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(val ? '2FA enabled.' : '2FA disabled.')),
+                        SnackBar(
+                            content:
+                                Text(val ? '2FA enabled.' : '2FA disabled.')),
                       );
                     },
                     activeColor: const Color(0xFFDB8750),
@@ -116,7 +135,8 @@ class _SecuritySectionState extends State<SecuritySection> {
               // Sign out all other sessions dialog
             },
             style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text('Sign out all other sessions', style: TextStyle(fontSize: 12)),
+            child: const Text('Sign out all other sessions',
+                style: TextStyle(fontSize: 12)),
           ),
           child: Column(
             children: sessions.map((s) {
@@ -124,24 +144,35 @@ class _SecuritySectionState extends State<SecuritySection> {
               return Column(
                 children: [
                   ListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                    contentPadding:
+                        const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                     leading: Icon(
-                      s['device']!.contains('iPhone') ? Icons.phone_iphone : Icons.laptop_mac,
+                      s['device']!.contains('iPhone')
+                          ? Icons.phone_iphone
+                          : Icons.laptop_mac,
                       size: 28,
                       color: isCurrent ? const Color(0xFFDB8750) : Colors.grey,
                     ),
                     title: Row(
                       children: [
-                        Text(s['device']!, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                        Text(s['device']!,
+                            style: const TextStyle(
+                                fontWeight: FontWeight.w600, fontSize: 14)),
                         if (isCurrent) ...[
                           const SizedBox(width: 8),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFDB8750).withValues(alpha: 0.15),
+                              color: const Color(0xFFDB8750)
+                                  .withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(4),
                             ),
-                            child: const Text('CURRENT', style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: Color(0xFFDB8750))),
+                            child: const Text('CURRENT',
+                                style: TextStyle(
+                                    fontSize: 9,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFFDB8750))),
                           ),
                         ],
                       ],
@@ -151,17 +182,25 @@ class _SecuritySectionState extends State<SecuritySection> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('${s['location']} • ${s['ip']}', style: const TextStyle(fontSize: 12)),
+                          Text('${s['location']} • ${s['ip']}',
+                              style: const TextStyle(fontSize: 12)),
                           const SizedBox(height: 2),
-                          Text('Last active: ${s['lastActive']}', style: TextStyle(fontSize: 11, color: isCurrent ? Colors.green : Colors.grey)),
+                          Text('Last active: ${s['lastActive']}',
+                              style: TextStyle(
+                                  fontSize: 11,
+                                  color:
+                                      isCurrent ? Colors.green : Colors.grey)),
                         ],
                       ),
                     ),
-                    trailing: isCurrent ? null : IconButton(
-                      icon: const Icon(Icons.logout, size: 20, color: Colors.grey),
-                      tooltip: 'Sign out this device',
-                      onPressed: () {},
-                    ),
+                    trailing: isCurrent
+                        ? null
+                        : IconButton(
+                            icon: const Icon(Icons.logout,
+                                size: 20, color: Colors.grey),
+                            tooltip: 'Sign out this device',
+                            onPressed: () {},
+                          ),
                   ),
                   if (s != sessions.last) const SettingsDivider(),
                 ],

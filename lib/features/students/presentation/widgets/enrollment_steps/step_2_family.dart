@@ -96,7 +96,7 @@ class Step2Family extends ConsumerWidget {
               icon: const Icon(Icons.add),
               label: const Text('Add Guardian'),
               onPressed: () =>
-                  _showAddGuardianModal(context, notifier, guardians),
+                  _showGuardianModal(context, notifier, guardians),
             ),
           ],
         ),
@@ -107,7 +107,7 @@ class Step2Family extends ConsumerWidget {
   Widget _buildAddGuardianCard(BuildContext context,
       AddStudentNotifier notifier, ThemeData theme, List<Guardian> guardians) {
     return InkWell(
-      onTap: () => _showAddGuardianModal(context, notifier, guardians),
+      onTap: () => _showGuardianModal(context, notifier, guardians),
       borderRadius: BorderRadius.circular(16),
       child: Container(
         decoration: BoxDecoration(
@@ -227,7 +227,7 @@ class Step2Family extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 TextButton(
-                  onPressed: () {}, // Edit not implemented in this demo
+                  onPressed: () => _showGuardianModal(context, notifier, notifier.state.draft.student.guardians, guardianToEdit: g, editIndex: index),
                   child: const Text('Edit'),
                 ),
                 TextButton(
@@ -248,27 +248,30 @@ class Step2Family extends ConsumerWidget {
     );
   }
 
-  void _showAddGuardianModal(BuildContext context, AddStudentNotifier notifier,
-      List<Guardian> currentGuardians) {
+  void _showGuardianModal(BuildContext context, AddStudentNotifier notifier,
+      List<Guardian> currentGuardians, {Guardian? guardianToEdit, int? editIndex}) {
     showDialog(
       context: context,
-      builder: (context) => _AddGuardianDialog(
-          notifier: notifier, currentGuardians: currentGuardians),
+      builder: (context) => _GuardianDialog(
+          notifier: notifier, currentGuardians: currentGuardians, guardianToEdit: guardianToEdit, editIndex: editIndex),
     );
   }
 }
 
-class _AddGuardianDialog extends StatefulWidget {
+class _GuardianDialog extends StatefulWidget {
   final AddStudentNotifier notifier;
   final List<Guardian> currentGuardians;
-  const _AddGuardianDialog(
-      {required this.notifier, required this.currentGuardians});
+  final Guardian? guardianToEdit;
+  final int? editIndex;
+
+  const _GuardianDialog(
+      {required this.notifier, required this.currentGuardians, this.guardianToEdit, this.editIndex});
 
   @override
-  State<_AddGuardianDialog> createState() => _AddGuardianDialogState();
+  State<_GuardianDialog> createState() => _GuardianDialogState();
 }
 
-class _AddGuardianDialogState extends State<_AddGuardianDialog> {
+class _GuardianDialogState extends State<_GuardianDialog> {
   final _formKey = GlobalKey<FormState>();
   String name = '';
   String relation = 'Mother';
@@ -278,8 +281,22 @@ class _AddGuardianDialogState extends State<_AddGuardianDialog> {
   bool isEmergencyContact = false;
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.guardianToEdit != null) {
+      name = widget.guardianToEdit!.name;
+      relation = widget.guardianToEdit!.relation;
+      phone = widget.guardianToEdit!.phone;
+      email = widget.guardianToEdit!.email;
+      isPrimary = widget.guardianToEdit!.isPrimary;
+      isEmergencyContact = widget.guardianToEdit!.isEmergencyContact;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isEditing = widget.guardianToEdit != null;
 
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -292,11 +309,12 @@ class _AddGuardianDialogState extends State<_AddGuardianDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Add Guardian',
+              Text(isEditing ? 'Edit Guardian' : 'Add Guardian',
                   style: theme.textTheme.headlineSmall
                       ?.copyWith(fontWeight: FontWeight.bold)),
               const SizedBox(height: 24),
               TextFormField(
+                initialValue: name,
                 decoration: InputDecoration(
                   labelText: 'Full Name',
                   filled: true,
@@ -309,7 +327,7 @@ class _AddGuardianDialogState extends State<_AddGuardianDialog> {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
-                initialValue: relation,
+                initialValue: ['Mother', 'Father', 'Guardian', 'Other'].contains(relation) ? relation : 'Other',
                 decoration: InputDecoration(
                   labelText: 'Relationship',
                   filled: true,
@@ -330,6 +348,7 @@ class _AddGuardianDialogState extends State<_AddGuardianDialog> {
                 children: [
                   Expanded(
                     child: TextFormField(
+                      initialValue: phone,
                       decoration: InputDecoration(
                         labelText: 'Phone',
                         filled: true,
@@ -345,6 +364,7 @@ class _AddGuardianDialogState extends State<_AddGuardianDialog> {
                   const SizedBox(width: 16),
                   Expanded(
                     child: TextFormField(
+                      initialValue: email,
                       decoration: InputDecoration(
                         labelText: 'Email',
                         filled: true,
@@ -398,12 +418,17 @@ class _AddGuardianDialogState extends State<_AddGuardianDialog> {
                           isEmergencyContact: isEmergencyContact,
                         );
                         final current = widget.currentGuardians;
-                        widget.notifier
-                            .updateStudentField(guardians: [...current, g]);
+                        if (isEditing && widget.editIndex != null) {
+                          final updated = List<Guardian>.from(current);
+                          updated[widget.editIndex!] = g;
+                          widget.notifier.updateStudentField(guardians: updated);
+                        } else {
+                          widget.notifier.updateStudentField(guardians: [...current, g]);
+                        }
                         Navigator.of(context).pop();
                       }
                     },
-                    child: const Text('Add Guardian'),
+                    child: Text(isEditing ? 'Save Changes' : 'Add Guardian'),
                   ),
                 ],
               ),

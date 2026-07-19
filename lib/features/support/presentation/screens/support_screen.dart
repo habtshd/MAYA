@@ -18,7 +18,12 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
   late TabController _tabController;
   final _searchController = TextEditingController();
   final _noteController = TextEditingController();
-  final _tabs = const ['Overview', 'Active Cases', 'Support History', 'Referrals'];
+  final _tabs = const [
+    'Overview',
+    'Active Cases',
+    'Support History',
+    'Referrals'
+  ];
 
   @override
   void initState() {
@@ -57,10 +62,13 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
                       : TabBarView(
                           controller: _tabController,
                           children: [
-                            _buildOverviewTab(context, theme, maya, state, isDesktop),
-                            _buildCasesTab(context, theme, maya, state.cases, isDesktop),
+                            _buildOverviewTab(
+                                context, theme, maya, state, isDesktop),
+                            _buildCasesTab(
+                                context, theme, maya, state.cases, isDesktop),
                             _buildHistoryTab(context, theme, maya, state.cases),
-                            _buildReferralsTab(context, theme, maya, state.cases),
+                            _buildReferralsTab(
+                                context, theme, maya, state.cases),
                           ],
                         ),
             ),
@@ -119,13 +127,16 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
                     Row(
                       children: [
                         Text('Student Wellness & Support Center',
-                            style: theme.textTheme.headlineSmall
-                                ?.copyWith(fontWeight: FontWeight.bold, letterSpacing: -0.5)),
+                            style: theme.textTheme.headlineSmall?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: -0.5)),
                         const SizedBox(width: 10),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF10B981).withValues(alpha: 0.12),
+                            color:
+                                const Color(0xFF10B981).withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: const Text('CONFIDENTIAL IEP & TRIAGE',
@@ -138,7 +149,8 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
                       ],
                     ),
                     const SizedBox(height: 2),
-                    Text('Manage student interventions, IEP review schedules, and wellbeing check-ins',
+                    Text(
+                        'Manage student interventions, IEP review schedules, and wellbeing check-ins',
                         style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.textTheme.bodySmall?.color
                                 ?.withValues(alpha: 0.6))),
@@ -155,13 +167,16 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF10B981),
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 14),
                     elevation: 3,
                     shadowColor: const Color(0xFF10B981).withValues(alpha: 0.4),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12)),
                   ),
                   icon: const Icon(Icons.add_task_rounded, size: 18),
-                  label: const Text('Open New Case', style: TextStyle(fontWeight: FontWeight.bold)),
+                  label: const Text('Open New Case',
+                      style: TextStyle(fontWeight: FontWeight.bold)),
                 ),
               ],
             ],
@@ -176,8 +191,10 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
           TextField(
             controller: _searchController,
             decoration: InputDecoration(
-              hintText: 'Search support cases by student name, grade, or counselor…',
-              prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFF10B981)),
+              hintText:
+                  'Search support cases by student name, grade, or counselor…',
+              prefixIcon: const Icon(Icons.search_rounded,
+                  size: 20, color: Color(0xFF10B981)),
               suffixIcon: _searchController.text.isNotEmpty
                   ? IconButton(
                       icon: const Icon(Icons.clear, size: 18),
@@ -191,23 +208,32 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
               fillColor: theme.scaffoldBackgroundColor,
               border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: theme.dividerColor.withValues(alpha: 0.2))),
+                  borderSide: BorderSide(
+                      color: theme.dividerColor.withValues(alpha: 0.2))),
               enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: theme.dividerColor.withValues(alpha: 0.2))),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  borderSide: BorderSide(
+                      color: theme.dividerColor.withValues(alpha: 0.2))),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               isDense: true,
             ),
-            onChanged: (v) => ref.read(supportProvider.notifier).setSearchQuery(v),
+            onChanged: (v) =>
+                ref.read(supportProvider.notifier).setSearchQuery(v),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildTriageCommandTiles(ThemeData theme, SupportState state, bool isDesktop) {
-    final activeCount = state.cases.where((c) => c.status != 'Resolved' && c.status != 'Closed').length;
-    final urgentCount = state.cases.where((c) => c.priority == 'Urgent' || c.priority == 'High').length;
+  Widget _buildTriageCommandTiles(
+      ThemeData theme, SupportState state, bool isDesktop) {
+    final activeCount = state.cases
+        .where((c) => c.status != 'Resolved' && c.status != 'Closed')
+        .length;
+    final urgentCount = state.cases
+        .where((c) => c.priority == 'Urgent' || c.priority == 'High')
+        .length;
     final iepCount = state.cases.where((c) => c.hasInterventionPlan).length;
     final overdueCount = state.cases.where((c) => c.isOverdue).length;
 
@@ -259,7 +285,9 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
     if (isDesktop) {
       return Row(
         children: tiles
-            .map((t) => Expanded(child: Padding(padding: const EdgeInsets.only(right: 12), child: t)))
+            .map((t) => Expanded(
+                child: Padding(
+                    padding: const EdgeInsets.only(right: 12), child: t)))
             .toList(),
       );
     }
@@ -283,25 +311,36 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
         isDense: true,
         borderRadius: BorderRadius.circular(8),
         items: priorities
-            .map((p) => DropdownMenuItem(value: p, child: Text(p, style: const TextStyle(fontSize: 13))))
+            .map((p) => DropdownMenuItem(
+                value: p, child: Text(p, style: const TextStyle(fontSize: 13))))
             .toList(),
-        onChanged: (v) => ref.read(supportProvider.notifier).setPriorityFilter(v!),
+        onChanged: (v) =>
+            ref.read(supportProvider.notifier).setPriorityFilter(v!),
       ),
     );
   }
 
   Widget _buildStatusFilter(ThemeData theme) {
     final state = ref.watch(supportProvider);
-    const statuses = ['All Statuses', 'New', 'In Progress', 'Monitoring', 'Resolved', 'Closed'];
+    const statuses = [
+      'All Statuses',
+      'New',
+      'In Progress',
+      'Monitoring',
+      'Resolved',
+      'Closed'
+    ];
     return DropdownButtonHideUnderline(
       child: DropdownButton<String>(
         value: state.statusFilter,
         isDense: true,
         borderRadius: BorderRadius.circular(8),
         items: statuses
-            .map((s) => DropdownMenuItem(value: s, child: Text(s, style: const TextStyle(fontSize: 13))))
+            .map((s) => DropdownMenuItem(
+                value: s, child: Text(s, style: const TextStyle(fontSize: 13))))
             .toList(),
-        onChanged: (v) => ref.read(supportProvider.notifier).setStatusFilter(v!),
+        onChanged: (v) =>
+            ref.read(supportProvider.notifier).setStatusFilter(v!),
       ),
     );
   }
@@ -317,7 +356,8 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
         tabAlignment: TabAlignment.start,
         dividerColor: Colors.transparent,
         labelColor: Colors.white,
-        unselectedLabelColor: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
+        unselectedLabelColor:
+            theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
         indicator: BoxDecoration(
           color: const Color(0xFF10B981),
           borderRadius: BorderRadius.circular(20),
@@ -339,8 +379,12 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
   // ── TAB 0: OVERVIEW ───────────────────────────────────────────────────────
   Widget _buildOverviewTab(BuildContext context, ThemeData theme,
       MayaColors maya, SupportState state, bool isDesktop) {
-    final activeCases = state.cases.where((c) => c.status != 'Resolved' && c.status != 'Closed').length;
-    final urgentCases = state.cases.where((c) => c.priority == 'Urgent' || c.priority == 'High').length;
+    final activeCases = state.cases
+        .where((c) => c.status != 'Resolved' && c.status != 'Closed')
+        .length;
+    final urgentCases = state.cases
+        .where((c) => c.priority == 'Urgent' || c.priority == 'High')
+        .length;
     final iepPlans = state.cases.where((c) => c.hasInterventionPlan).length;
     final overdue = state.cases.where((c) => c.isOverdue).length;
 
@@ -351,16 +395,33 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
         children: [
           _SupportStatsRow(
             stats: [
-              _StatCard(label: 'Active Cases', value: activeCases, color: const Color(0xFF3B82F6), icon: Icons.folder_shared_outlined),
-              _StatCard(label: 'High / Urgent Priority', value: urgentCases, color: const Color(0xFFEF4444), icon: Icons.priority_high),
-              _StatCard(label: 'Intervention Plans (IEP)', value: iepPlans, color: const Color(0xFF10B981), icon: Icons.psychology_outlined),
-              _StatCard(label: 'Overdue Follow-ups', value: overdue, color: const Color(0xFFF59E0B), icon: Icons.alarm_on),
+              _StatCard(
+                  label: 'Active Cases',
+                  value: activeCases,
+                  color: const Color(0xFF3B82F6),
+                  icon: Icons.folder_shared_outlined),
+              _StatCard(
+                  label: 'High / Urgent Priority',
+                  value: urgentCases,
+                  color: const Color(0xFFEF4444),
+                  icon: Icons.priority_high),
+              _StatCard(
+                  label: 'Intervention Plans (IEP)',
+                  value: iepPlans,
+                  color: const Color(0xFF10B981),
+                  icon: Icons.psychology_outlined),
+              _StatCard(
+                  label: 'Overdue Follow-ups',
+                  value: overdue,
+                  color: const Color(0xFFF59E0B),
+                  icon: Icons.alarm_on),
             ],
             isDesktop: isDesktop,
           ),
           const SizedBox(height: 24),
           Text('Recent Cases Requiring Attention',
-              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           ...state.cases.take(4).map((c) => Padding(
                 padding: const EdgeInsets.only(bottom: 10),
@@ -372,8 +433,8 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
   }
 
   // ── TAB 1: ACTIVE CASES ──────────────────────────────────────────────────
-  Widget _buildCasesTab(BuildContext context, ThemeData theme,
-      MayaColors maya, List<SupportCase> allCases, bool isDesktop) {
+  Widget _buildCasesTab(BuildContext context, ThemeData theme, MayaColors maya,
+      List<SupportCase> allCases, bool isDesktop) {
     final filtered = ref.read(supportProvider.notifier).filteredCases;
     if (filtered.isEmpty) {
       return Center(
@@ -382,13 +443,21 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
           children: [
             Container(
               padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(color: const Color(0xFF10B981).withValues(alpha: 0.08), shape: BoxShape.circle),
-              child: const Icon(Icons.check_circle_outline, size: 48, color: Color(0xFF10B981)),
+              decoration: BoxDecoration(
+                  color: const Color(0xFF10B981).withValues(alpha: 0.08),
+                  shape: BoxShape.circle),
+              child: const Icon(Icons.check_circle_outline,
+                  size: 48, color: Color(0xFF10B981)),
             ),
             const SizedBox(height: 16),
-            Text('No support cases found', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+            Text('No support cases found',
+                style: theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 6),
-            Text('Try adjusting your search criteria or triage filters above.', style: TextStyle(color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6))),
+            Text('Try adjusting your search criteria or triage filters above.',
+                style: TextStyle(
+                    color: theme.textTheme.bodySmall?.color
+                        ?.withValues(alpha: 0.6))),
           ],
         ),
       );
@@ -400,7 +469,9 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(flex: 6, child: _buildDesktopCaseTable(context, theme, filtered)),
+            Expanded(
+                flex: 6,
+                child: _buildDesktopCaseTable(context, theme, filtered)),
             const SizedBox(width: 24),
             Expanded(flex: 4, child: _buildDetailPanel(context, theme)),
           ],
@@ -412,25 +483,31 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
       padding: const EdgeInsets.all(16),
       itemCount: filtered.length,
       separatorBuilder: (_, __) => const SizedBox(height: 12),
-      itemBuilder: (context, i) => _buildCaseCard(context, theme, filtered[i], i),
+      itemBuilder: (context, i) =>
+          _buildCaseCard(context, theme, filtered[i], i),
     );
   }
 
   // ── TAB 2: SUPPORT HISTORY ───────────────────────────────────────────────
   Widget _buildHistoryTab(BuildContext context, ThemeData theme,
       MayaColors maya, List<SupportCase> allCases) {
-    final resolved = allCases.where((c) => c.status == 'Resolved' || c.status == 'Closed').toList();
+    final resolved = allCases
+        .where((c) => c.status == 'Resolved' || c.status == 'Closed')
+        .toList();
     if (resolved.isEmpty) {
       return Center(
         child: Text('No resolved or closed cases yet.',
-            style: TextStyle(color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.5))),
+            style: TextStyle(
+                color:
+                    theme.textTheme.bodySmall?.color?.withValues(alpha: 0.5))),
       );
     }
     return ListView.separated(
       padding: const EdgeInsets.all(24),
       itemCount: resolved.length,
       separatorBuilder: (_, __) => const SizedBox(height: 12),
-      itemBuilder: (context, i) => _buildCaseCard(context, theme, resolved[i], i),
+      itemBuilder: (context, i) =>
+          _buildCaseCard(context, theme, resolved[i], i),
     );
   }
 
@@ -444,17 +521,25 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
       separatorBuilder: (_, __) => const SizedBox(height: 12),
       itemBuilder: (context, i) {
         final c = referrals[i];
-        return _buildCaseCard(context, theme, c, i, trailing: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          decoration: BoxDecoration(color: const Color(0xFF8B5CF6).withValues(alpha: 0.12), borderRadius: BorderRadius.circular(6)),
-          child: Text('Referred by ${c.referralSource}', style: const TextStyle(color: Color(0xFF8B5CF6), fontSize: 11, fontWeight: FontWeight.bold)),
-        ));
+        return _buildCaseCard(context, theme, c, i,
+            trailing: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(
+                  color: const Color(0xFF8B5CF6).withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(6)),
+              child: Text('Referred by ${c.referralSource}',
+                  style: const TextStyle(
+                      color: Color(0xFF8B5CF6),
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold)),
+            ));
       },
     );
   }
 
   // ── DESKTOP CASE TABLE ───────────────────────────────────────────────────
-  Widget _buildDesktopCaseTable(BuildContext context, ThemeData theme, List<SupportCase> cases) {
+  Widget _buildDesktopCaseTable(
+      BuildContext context, ThemeData theme, List<SupportCase> cases) {
     final selectedId = ref.watch(supportProvider).selectedCaseId;
     final dateFormat = DateFormat('MMM d');
     return Container(
@@ -462,7 +547,12 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
         color: theme.cardColor,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: theme.dividerColor.withValues(alpha: 0.15)),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.02), blurRadius: 8, offset: const Offset(0, 2))],
+        boxShadow: [
+          BoxShadow(
+              color: Colors.black.withValues(alpha: 0.02),
+              blurRadius: 8,
+              offset: const Offset(0, 2))
+        ],
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
@@ -471,17 +561,30 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
           child: ConstrainedBox(
             constraints: const BoxConstraints(minWidth: 700),
             child: DataTable(
-              headingRowColor: WidgetStateProperty.all(theme.scaffoldBackgroundColor),
+              headingRowColor:
+                  WidgetStateProperty.all(theme.scaffoldBackgroundColor),
               showCheckboxColumn: false,
               dataRowMaxHeight: 66,
               dataRowMinHeight: 54,
               columns: const [
-                DataColumn(label: Text('Student & Priority', style: TextStyle(fontWeight: FontWeight.bold))),
-                DataColumn(label: Text('Type', style: TextStyle(fontWeight: FontWeight.bold))),
-                DataColumn(label: Text('Priority', style: TextStyle(fontWeight: FontWeight.bold))),
-                DataColumn(label: Text('Status', style: TextStyle(fontWeight: FontWeight.bold))),
-                DataColumn(label: Text('Assigned Counselor', style: TextStyle(fontWeight: FontWeight.bold))),
-                DataColumn(label: Text('Follow-up', style: TextStyle(fontWeight: FontWeight.bold))),
+                DataColumn(
+                    label: Text('Student & Priority',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                DataColumn(
+                    label: Text('Type',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                DataColumn(
+                    label: Text('Priority',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                DataColumn(
+                    label: Text('Status',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                DataColumn(
+                    label: Text('Assigned Counselor',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                DataColumn(
+                    label: Text('Follow-up',
+                        style: TextStyle(fontWeight: FontWeight.bold))),
                 DataColumn(label: Text('')),
               ],
               rows: cases.map((c) {
@@ -489,10 +592,13 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
                 final isOverdue = c.isOverdue;
                 return DataRow(
                   selected: isSelected,
-                  onSelectChanged: (_) => ref.read(supportProvider.notifier).selectCase(c.id),
+                  onSelectChanged: (_) =>
+                      ref.read(supportProvider.notifier).selectCase(c.id),
                   color: WidgetStateProperty.resolveWith((states) {
-                    if (isSelected) return const Color(0xFF10B981).withValues(alpha: 0.1);
-                    if (states.contains(WidgetState.hovered)) return const Color(0xFF10B981).withValues(alpha: 0.04);
+                    if (isSelected)
+                      return const Color(0xFF10B981).withValues(alpha: 0.1);
+                    if (states.contains(WidgetState.hovered))
+                      return const Color(0xFF10B981).withValues(alpha: 0.04);
                     return null;
                   }),
                   cells: [
@@ -505,8 +611,15 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(c.studentName, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
-                              Text(c.grade, style: TextStyle(color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6), fontSize: 11)),
+                              Text(c.studentName,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 13)),
+                              Text(c.grade,
+                                  style: TextStyle(
+                                      color: theme.textTheme.bodySmall?.color
+                                          ?.withValues(alpha: 0.6),
+                                      fontSize: 11)),
                             ],
                           ),
                         ],
@@ -515,23 +628,34 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
                     DataCell(_buildTypeChip(c.supportType)),
                     DataCell(_buildPriorityChip(c.priority)),
                     DataCell(_buildStatusChip(c.status)),
-                    DataCell(Text(c.assignedTo, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500))),
+                    DataCell(Text(c.assignedTo,
+                        style: const TextStyle(
+                            fontSize: 12, fontWeight: FontWeight.w500))),
                     DataCell(
                       c.nextFollowUp != null
                           ? Text(
                               dateFormat.format(c.nextFollowUp!),
                               style: TextStyle(
                                 fontSize: 12,
-                                color: isOverdue ? const Color(0xFFEF4444) : null,
-                                fontWeight: isOverdue ? FontWeight.bold : FontWeight.normal,
+                                color:
+                                    isOverdue ? const Color(0xFFEF4444) : null,
+                                fontWeight: isOverdue
+                                    ? FontWeight.bold
+                                    : FontWeight.normal,
                               ),
                             )
-                          : Text('—', style: TextStyle(color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.4), fontSize: 12)),
+                          : Text('—',
+                              style: TextStyle(
+                                  color: theme.textTheme.bodySmall?.color
+                                      ?.withValues(alpha: 0.4),
+                                  fontSize: 12)),
                     ),
                     DataCell(
                       IconButton(
-                        icon: const Icon(Icons.arrow_forward_ios_rounded, size: 14),
-                        onPressed: () => ref.read(supportProvider.notifier).selectCase(c.id),
+                        icon: const Icon(Icons.arrow_forward_ios_rounded,
+                            size: 14),
+                        onPressed: () =>
+                            ref.read(supportProvider.notifier).selectCase(c.id),
                         splashRadius: 18,
                       ),
                     ),
@@ -546,7 +670,9 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
   }
 
   // ── CASE CARD (Mobile / Overview) ────────────────────────────────────────
-  Widget _buildCaseCard(BuildContext context, ThemeData theme, SupportCase c, int index, {Widget? trailing}) {
+  Widget _buildCaseCard(
+      BuildContext context, ThemeData theme, SupportCase c, int index,
+      {Widget? trailing}) {
     final notifier = ref.read(supportProvider.notifier);
     final selectedId = ref.watch(supportProvider).selectedCaseId;
     final isSelected = selectedId == c.id;
@@ -570,8 +696,17 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
             width: isSelected ? 2 : 1,
           ),
           boxShadow: isSelected
-              ? [BoxShadow(color: const Color(0xFF10B981).withValues(alpha: 0.15), blurRadius: 8)]
-              : [BoxShadow(color: Colors.black.withValues(alpha: 0.02), blurRadius: 6, offset: const Offset(0, 2))],
+              ? [
+                  BoxShadow(
+                      color: const Color(0xFF10B981).withValues(alpha: 0.15),
+                      blurRadius: 8)
+                ]
+              : [
+                  BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.02),
+                      blurRadius: 6,
+                      offset: const Offset(0, 2))
+                ],
         ),
         child: InkWell(
           onTap: () => notifier.selectCase(isSelected ? null : c.id),
@@ -590,16 +725,21 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(c.studentName,
-                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 14)),
                           Text(c.grade,
                               style: TextStyle(
                                   fontSize: 12,
-                                  color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6))),
+                                  color: theme.textTheme.bodySmall?.color
+                                      ?.withValues(alpha: 0.6))),
                         ],
                       ),
                     ),
                     _buildStatusChip(c.status),
-                    if (trailing != null) ...[const SizedBox(width: 6), trailing],
+                    if (trailing != null) ...[
+                      const SizedBox(width: 6),
+                      trailing
+                    ],
                   ],
                 ),
                 const SizedBox(height: 10),
@@ -611,12 +751,18 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
                     if (c.hasInterventionPlan) ...[
                       const SizedBox(width: 6),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF10B981).withValues(alpha: 0.12),
+                          color:
+                              const Color(0xFF10B981).withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(6),
                         ),
-                        child: const Text('IEP ACTIVE', style: TextStyle(color: Color(0xFF10B981), fontSize: 10, fontWeight: FontWeight.bold)),
+                        child: const Text('IEP ACTIVE',
+                            style: TextStyle(
+                                color: Color(0xFF10B981),
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold)),
                       ),
                     ],
                   ],
@@ -627,29 +773,46 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                         fontSize: 12,
-                        color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.75))),
+                        color: theme.textTheme.bodyMedium?.color
+                            ?.withValues(alpha: 0.75))),
                 const SizedBox(height: 12),
                 Divider(color: theme.dividerColor.withValues(alpha: 0.1)),
                 const SizedBox(height: 4),
                 Row(
                   children: [
-                    Icon(Icons.person_outline, size: 14, color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.5)),
+                    Icon(Icons.person_outline,
+                        size: 14,
+                        color: theme.textTheme.bodySmall?.color
+                            ?.withValues(alpha: 0.5)),
                     const SizedBox(width: 4),
-                    Text(c.assignedTo, style: TextStyle(fontSize: 11, color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6))),
+                    Text(c.assignedTo,
+                        style: TextStyle(
+                            fontSize: 11,
+                            color: theme.textTheme.bodySmall?.color
+                                ?.withValues(alpha: 0.6))),
                     const Spacer(),
                     if (c.nextFollowUp != null) ...[
                       Icon(
-                        isOverdue ? Icons.alarm_on : Icons.calendar_today_outlined,
+                        isOverdue
+                            ? Icons.alarm_on
+                            : Icons.calendar_today_outlined,
                         size: 14,
-                        color: isOverdue ? const Color(0xFFEF4444) : theme.textTheme.bodySmall?.color?.withValues(alpha: 0.5),
+                        color: isOverdue
+                            ? const Color(0xFFEF4444)
+                            : theme.textTheme.bodySmall?.color
+                                ?.withValues(alpha: 0.5),
                       ),
                       const SizedBox(width: 4),
                       Text(
                         dateFormat.format(c.nextFollowUp!),
                         style: TextStyle(
                           fontSize: 11,
-                          color: isOverdue ? const Color(0xFFEF4444) : theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6),
-                          fontWeight: isOverdue ? FontWeight.bold : FontWeight.normal,
+                          color: isOverdue
+                              ? const Color(0xFFEF4444)
+                              : theme.textTheme.bodySmall?.color
+                                  ?.withValues(alpha: 0.6),
+                          fontWeight:
+                              isOverdue ? FontWeight.bold : FontWeight.normal,
                         ),
                       ),
                     ],
@@ -661,21 +824,27 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
                     children: [
                       OutlinedButton.icon(
                         style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 6),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8)),
                         ),
                         icon: const Icon(Icons.note_add_outlined, size: 14),
-                        label: const Text('Add Note', style: TextStyle(fontSize: 12)),
+                        label: const Text('Add Note',
+                            style: TextStyle(fontSize: 12)),
                         onPressed: () => _showAddNoteSheet(context, c),
                       ),
                       const SizedBox(width: 8),
                       OutlinedButton.icon(
                         style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 6),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8)),
                         ),
                         icon: const Icon(Icons.swap_horiz, size: 14),
-                        label: const Text('Status', style: TextStyle(fontSize: 12)),
+                        label: const Text('Status',
+                            style: TextStyle(fontSize: 12)),
                         onPressed: () => _showStatusSheet(context, c),
                       ),
                     ],
@@ -689,7 +858,8 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
     );
   }
 
-  bool _isDesktop(BuildContext context) => MediaQuery.of(context).size.width >= 900;
+  bool _isDesktop(BuildContext context) =>
+      MediaQuery.of(context).size.width >= 900;
 
   // ── DETAIL PANEL (desktop) ────────────────────────────────────────────────
   Widget _buildDetailPanel(BuildContext context, ThemeData theme) {
@@ -706,10 +876,15 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.touch_app_outlined, size: 48, color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.3)),
+              Icon(Icons.touch_app_outlined,
+                  size: 48,
+                  color:
+                      theme.textTheme.bodySmall?.color?.withValues(alpha: 0.3)),
               const SizedBox(height: 12),
               Text('Select a student case to view intervention details',
-                  style: theme.textTheme.bodyMedium?.copyWith(color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.5)),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.textTheme.bodySmall?.color
+                          ?.withValues(alpha: 0.5)),
                   textAlign: TextAlign.center),
             ],
           ),
@@ -718,8 +893,12 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
     }
     return _CaseDetailPanel(
       supportCase: selectedCase,
-      onAddNote: (content) => ref.read(supportProvider.notifier).addNote(selectedCase.id, content, 'Admin'),
-      onStatusChange: (status) => ref.read(supportProvider.notifier).updateStatus(selectedCase.id, status),
+      onAddNote: (content) => ref
+          .read(supportProvider.notifier)
+          .addNote(selectedCase.id, content, 'Admin'),
+      onStatusChange: (status) => ref
+          .read(supportProvider.notifier)
+          .updateStatus(selectedCase.id, status),
       onSnack: (msg) => _showSnack(context, msg),
     );
   }
@@ -730,7 +909,8 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
     return Container(
       width: 4,
       height: 42,
-      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2)),
+      decoration:
+          BoxDecoration(color: color, borderRadius: BorderRadius.circular(2)),
     );
   }
 
@@ -743,7 +923,8 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(priority,
-          style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 11)),
+          style: TextStyle(
+              color: color, fontWeight: FontWeight.bold, fontSize: 11)),
     );
   }
 
@@ -766,7 +947,11 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
         border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Text(status.toUpperCase(),
-          style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 10, letterSpacing: 0.5)),
+          style: TextStyle(
+              color: color,
+              fontWeight: FontWeight.bold,
+              fontSize: 10,
+              letterSpacing: 0.5)),
     );
   }
 
@@ -795,7 +980,9 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
         color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(6),
       ),
-      child: Text(type, style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.bold)),
+      child: Text(type,
+          style: TextStyle(
+              color: color, fontSize: 11, fontWeight: FontWeight.bold)),
     );
   }
 
@@ -812,15 +999,20 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setS) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: Row(children: [
             Container(
               padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(color: const Color(0xFF10B981).withValues(alpha: 0.12), borderRadius: BorderRadius.circular(8)),
-              child: const Icon(Icons.add_task_rounded, color: Color(0xFF10B981), size: 20),
+              decoration: BoxDecoration(
+                  color: const Color(0xFF10B981).withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(8)),
+              child: const Icon(Icons.add_task_rounded,
+                  color: Color(0xFF10B981), size: 20),
             ),
             const SizedBox(width: 12),
-            const Text('Open New Support Case', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const Text('Open New Support Case',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           ]),
           content: SingleChildScrollView(
             child: SizedBox(
@@ -828,67 +1020,133 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  TextField(controller: studentNameCtrl, decoration: InputDecoration(labelText: 'Student Name *', hintText: 'e.g. Liam Smith', border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)), contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12))),
+                  TextField(
+                      controller: studentNameCtrl,
+                      decoration: InputDecoration(
+                          labelText: 'Student Name *',
+                          hintText: 'e.g. Liam Smith',
+                          border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10)),
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 14, vertical: 12))),
                   const SizedBox(height: 14),
-                  TextField(controller: gradeCtrl, decoration: InputDecoration(labelText: 'Grade / Class', hintText: 'e.g. Grade 6B', border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)), contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12))),
+                  TextField(
+                      controller: gradeCtrl,
+                      decoration: InputDecoration(
+                          labelText: 'Grade / Class',
+                          hintText: 'e.g. Grade 6B',
+                          border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(10)),
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 14, vertical: 12))),
                   const SizedBox(height: 14),
                   DropdownButtonFormField<String>(
-                    value: selectedType,
-                    decoration: InputDecoration(labelText: 'Support Category', border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)), contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12)),
-                    items: ['Academic', 'Behavioral', 'Emotional', 'Medical', 'Language', 'Social'].map((t) => DropdownMenuItem(value: t, child: Text(t))).toList(),
+                    initialValue: selectedType,
+                    decoration: InputDecoration(
+                        labelText: 'Support Category',
+                        border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10)),
+                        contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 12)),
+                    items: [
+                      'Academic',
+                      'Behavioral',
+                      'Emotional',
+                      'Medical',
+                      'Language',
+                      'Social'
+                    ]
+                        .map((t) => DropdownMenuItem(value: t, child: Text(t)))
+                        .toList(),
                     onChanged: (v) => setS(() => selectedType = v!),
                   ),
                   const SizedBox(height: 14),
                   DropdownButtonFormField<String>(
-                    value: selectedPriority,
-                    decoration: InputDecoration(labelText: 'Triage Priority Level', border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)), contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12)),
-                    items: ['Low', 'Medium', 'High', 'Urgent'].map((p) => DropdownMenuItem(value: p, child: Text(p))).toList(),
+                    initialValue: selectedPriority,
+                    decoration: InputDecoration(
+                        labelText: 'Triage Priority Level',
+                        border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10)),
+                        contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 12)),
+                    items: ['Low', 'Medium', 'High', 'Urgent']
+                        .map((p) => DropdownMenuItem(value: p, child: Text(p)))
+                        .toList(),
                     onChanged: (v) => setS(() => selectedPriority = v!),
                   ),
                   const SizedBox(height: 14),
                   DropdownButtonFormField<String>(
-                    value: selectedAssignee,
-                    decoration: InputDecoration(labelText: 'Assign Specialist / Counselor', border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)), contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12)),
-                    items: ['School Counsellor', 'Ms. Chen', 'Dr. Vance', 'Mr. Rivera', 'Ms. Thorne', 'School Nurse', 'Speech Therapist'].map((a) => DropdownMenuItem(value: a, child: Text(a))).toList(),
+                    initialValue: selectedAssignee,
+                    decoration: InputDecoration(
+                        labelText: 'Assign Specialist / Counselor',
+                        border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10)),
+                        contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 12)),
+                    items: [
+                      'School Counsellor',
+                      'Ms. Chen',
+                      'Dr. Vance',
+                      'Mr. Rivera',
+                      'Ms. Thorne',
+                      'School Nurse',
+                      'Speech Therapist'
+                    ]
+                        .map((a) => DropdownMenuItem(value: a, child: Text(a)))
+                        .toList(),
                     onChanged: (v) => setS(() => selectedAssignee = v!),
                   ),
                   const SizedBox(height: 14),
                   TextField(
                     controller: descriptionCtrl,
                     maxLines: 3,
-                    decoration: InputDecoration(labelText: 'Concern Description / Goals *', hintText: 'Detail background observed and initial goals…', border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)), contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12)),
+                    decoration: InputDecoration(
+                        labelText: 'Concern Description / Goals *',
+                        hintText:
+                            'Detail background observed and initial goals…',
+                        border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10)),
+                        contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 12)),
                   ),
                 ],
               ),
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+            TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Cancel')),
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF10B981),
                 foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10)),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
               ),
               icon: const Icon(Icons.save_outlined, size: 18),
-              label: const Text('Create Case', style: TextStyle(fontWeight: FontWeight.bold)),
+              label: const Text('Create Case',
+                  style: TextStyle(fontWeight: FontWeight.bold)),
               onPressed: () async {
-                if (studentNameCtrl.text.isEmpty || descriptionCtrl.text.isEmpty) {
+                if (studentNameCtrl.text.isEmpty ||
+                    descriptionCtrl.text.isEmpty) {
                   _showSnack(context, 'Please fill in required fields');
                   return;
                 }
                 Navigator.pop(ctx);
                 await ref.read(supportProvider.notifier).createCase(
-                  studentName: studentNameCtrl.text,
-                  studentId: '',
-                  grade: gradeCtrl.text,
-                  supportType: selectedType,
-                  priority: selectedPriority,
-                  description: descriptionCtrl.text,
-                  assignedTo: selectedAssignee,
-                );
-                if (context.mounted) _showSnack(context, 'Support case opened successfully');
+                      studentName: studentNameCtrl.text,
+                      studentId: '',
+                      grade: gradeCtrl.text,
+                      supportType: selectedType,
+                      priority: selectedPriority,
+                      description: descriptionCtrl.text,
+                      assignedTo: selectedAssignee,
+                    );
+                if (context.mounted)
+                  _showSnack(context, 'Support case opened successfully');
               },
             ),
           ],
@@ -902,22 +1160,31 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom + 24, left: 24, right: 24, top: 24),
+        padding: EdgeInsets.only(
+            bottom: MediaQuery.of(ctx).viewInsets.bottom + 24,
+            left: 24,
+            right: 24,
+            top: 24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Add Observation Note – ${c.studentName}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            Text('Add Observation Note – ${c.studentName}',
+                style:
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
             const SizedBox(height: 12),
             TextField(
               controller: _noteController,
               maxLines: 4,
               autofocus: true,
               decoration: InputDecoration(
-                hintText: 'Enter intervention observation, parent contact note, or progress update…',
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                hintText:
+                    'Enter intervention observation, parent contact note, or progress update…',
+                border:
+                    OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                 contentPadding: const EdgeInsets.all(14),
               ),
             ),
@@ -928,16 +1195,20 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF10B981),
                   foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12)),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
                 onPressed: () {
                   if (_noteController.text.isEmpty) return;
                   Navigator.pop(ctx);
-                  ref.read(supportProvider.notifier).addNote(c.id, _noteController.text, 'Admin');
+                  ref
+                      .read(supportProvider.notifier)
+                      .addNote(c.id, _noteController.text, 'Admin');
                   _showSnack(context, 'Observation note saved');
                 },
-                child: const Text('Save Note', style: TextStyle(fontWeight: FontWeight.bold)),
+                child: const Text('Save Note',
+                    style: TextStyle(fontWeight: FontWeight.bold)),
               ),
             ),
           ],
@@ -950,17 +1221,21 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
     const statuses = ['New', 'In Progress', 'Monitoring', 'Resolved', 'Closed'];
     showModalBottomSheet(
       context: context,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Update Case Status – ${c.studentName}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            Text('Update Case Status – ${c.studentName}',
+                style:
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
             const SizedBox(height: 12),
             ...statuses.map((s) => ListTile(
-                  title: Text(s, style: const TextStyle(fontWeight: FontWeight.w600)),
+                  title: Text(s,
+                      style: const TextStyle(fontWeight: FontWeight.w600)),
                   leading: _buildStatusChip(s),
                   selected: c.status == s,
                   onTap: () {
@@ -991,7 +1266,9 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
         children: [
           const Icon(Icons.error_outline, size: 48, color: Color(0xFFEF4444)),
           const SizedBox(height: 16),
-          Text('Failed to load support cases', style: theme.textTheme.titleMedium?.copyWith(color: const Color(0xFFEF4444))),
+          Text('Failed to load support cases',
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(color: const Color(0xFFEF4444))),
           const SizedBox(height: 16),
           ElevatedButton.icon(
             onPressed: () => ref.read(supportProvider.notifier).fetchCases(),
@@ -1062,9 +1339,19 @@ class _TriageTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(count, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: color)),
-                  Text(title, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
-                  Text(subtitle, style: TextStyle(fontSize: 10, color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6))),
+                  Text(count,
+                      style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: color)),
+                  Text(title,
+                      style: const TextStyle(
+                          fontSize: 12, fontWeight: FontWeight.w600)),
+                  Text(subtitle,
+                      style: TextStyle(
+                          fontSize: 10,
+                          color: theme.textTheme.bodySmall?.color
+                              ?.withValues(alpha: 0.6))),
                 ],
               ),
             ),
@@ -1086,7 +1373,9 @@ class _SupportStatsRow extends StatelessWidget {
     if (isDesktop) {
       return Row(
         children: stats
-            .map((s) => Expanded(child: Padding(padding: const EdgeInsets.only(right: 12), child: s)))
+            .map((s) => Expanded(
+                child: Padding(
+                    padding: const EdgeInsets.only(right: 12), child: s)))
             .toList(),
       );
     }
@@ -1107,7 +1396,11 @@ class _StatCard extends StatelessWidget {
   final int value;
   final Color color;
   final IconData icon;
-  const _StatCard({required this.label, required this.value, required this.color, required this.icon});
+  const _StatCard(
+      {required this.label,
+      required this.value,
+      required this.color,
+      required this.icon});
 
   @override
   Widget build(BuildContext context) {
@@ -1135,9 +1428,13 @@ class _StatCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text('$value',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: color)),
+                  style: TextStyle(
+                      fontSize: 22, fontWeight: FontWeight.bold, color: color)),
               Text(label,
-                  style: TextStyle(fontSize: 11, color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6))),
+                  style: TextStyle(
+                      fontSize: 11,
+                      color: theme.textTheme.bodySmall?.color
+                          ?.withValues(alpha: 0.6))),
             ],
           ),
         ],
@@ -1152,7 +1449,11 @@ class _CaseDetailPanel extends StatefulWidget {
   final void Function(String) onAddNote;
   final void Function(String) onStatusChange;
   final void Function(String) onSnack;
-  const _CaseDetailPanel({required this.supportCase, required this.onAddNote, required this.onStatusChange, required this.onSnack});
+  const _CaseDetailPanel(
+      {required this.supportCase,
+      required this.onAddNote,
+      required this.onStatusChange,
+      required this.onSnack});
 
   @override
   State<_CaseDetailPanel> createState() => _CaseDetailPanelState();
@@ -1162,7 +1463,10 @@ class _CaseDetailPanelState extends State<_CaseDetailPanel> {
   final _noteCtrl = TextEditingController();
 
   @override
-  void dispose() { _noteCtrl.dispose(); super.dispose(); }
+  void dispose() {
+    _noteCtrl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1185,30 +1489,46 @@ class _CaseDetailPanelState extends State<_CaseDetailPanel> {
           Row(
             children: [
               CircleAvatar(
-                backgroundColor: const Color(0xFF10B981).withValues(alpha: 0.15),
+                backgroundColor:
+                    const Color(0xFF10B981).withValues(alpha: 0.15),
                 radius: 24,
                 child: Text(c.studentName.isNotEmpty ? c.studentName[0] : '?',
-                    style: const TextStyle(color: Color(0xFF10B981), fontWeight: FontWeight.bold, fontSize: 18)),
+                    style: const TextStyle(
+                        color: Color(0xFF10B981),
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18)),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(c.studentName, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                    Text('${c.grade} · Case ID: ${c.id}', style: TextStyle(fontSize: 12, color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6))),
+                    Text(c.studentName,
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 16)),
+                    Text('${c.grade} · Case ID: ${c.id}',
+                        style: TextStyle(
+                            fontSize: 12,
+                            color: theme.textTheme.bodySmall?.color
+                                ?.withValues(alpha: 0.6))),
                   ],
                 ),
               ),
               if (c.hasInterventionPlan)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
                     color: const Color(0xFF10B981).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: const Color(0xFF10B981).withValues(alpha: 0.3)),
+                    border: Border.all(
+                        color: const Color(0xFF10B981).withValues(alpha: 0.3)),
                   ),
-                  child: const Text('IEP ACTIVE', style: TextStyle(color: Color(0xFF10B981), fontSize: 11, fontWeight: FontWeight.bold)),
+                  child: const Text('IEP ACTIVE',
+                      style: TextStyle(
+                          color: Color(0xFF10B981),
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold)),
                 ),
             ],
           ),
@@ -1217,17 +1537,22 @@ class _CaseDetailPanelState extends State<_CaseDetailPanel> {
           const SizedBox(height: 12),
 
           // Key info
-          _detailRow(theme, Icons.category_outlined, 'Support Type', c.supportType),
-          _detailRow(theme, Icons.person_outline, 'Assigned Counselor', c.assignedTo),
-          _detailRow(theme, Icons.source_outlined, 'Referral Source', c.referralSource ?? 'Internal Assessment'),
+          _detailRow(
+              theme, Icons.category_outlined, 'Support Type', c.supportType),
+          _detailRow(
+              theme, Icons.person_outline, 'Assigned Counselor', c.assignedTo),
+          _detailRow(theme, Icons.source_outlined, 'Referral Source',
+              c.referralSource ?? 'Internal Assessment'),
           if (c.nextFollowUp != null)
-            _detailRow(theme, Icons.calendar_today_outlined, 'Next Scheduled Review',
-                followUpFormat.format(c.nextFollowUp!),
+            _detailRow(theme, Icons.calendar_today_outlined,
+                'Next Scheduled Review', followUpFormat.format(c.nextFollowUp!),
                 highlight: c.isOverdue),
           const SizedBox(height: 12),
 
           // Description
-          Text('Case Goals & Concern Description', style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Case Goals & Concern Description',
+              style: theme.textTheme.labelMedium
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
           Container(
             padding: const EdgeInsets.all(12),
@@ -1235,12 +1560,15 @@ class _CaseDetailPanelState extends State<_CaseDetailPanel> {
               color: theme.scaffoldBackgroundColor,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Text(c.description, style: theme.textTheme.bodySmall?.copyWith(height: 1.5)),
+            child: Text(c.description,
+                style: theme.textTheme.bodySmall?.copyWith(height: 1.5)),
           ),
           const SizedBox(height: 16),
 
           // Status update
-          Text('Update Case Status', style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Update Case Status',
+              style: theme.textTheme.labelMedium
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           Wrap(
             spacing: 6,
@@ -1252,11 +1580,13 @@ class _CaseDetailPanelState extends State<_CaseDetailPanel> {
                 onTap: () => widget.onStatusChange(s),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 150),
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
                     color: isActive ? color : color.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: color.withValues(alpha: isActive ? 0 : 0.3)),
+                    border: Border.all(
+                        color: color.withValues(alpha: isActive ? 0 : 0.3)),
                   ),
                   child: Text(s,
                       style: TextStyle(
@@ -1271,35 +1601,46 @@ class _CaseDetailPanelState extends State<_CaseDetailPanel> {
 
           // History
           Text('Intervention Timeline & Notes (${c.history.length})',
-              style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.bold)),
+              style: theme.textTheme.labelMedium
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           if (c.history.isEmpty)
-            Text('No timeline notes recorded yet.', style: theme.textTheme.bodySmall?.copyWith(color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.5)))
+            Text('No timeline notes recorded yet.',
+                style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.textTheme.bodySmall?.color
+                        ?.withValues(alpha: 0.5)))
           else
             ...c.history.map((n) => Container(
-              margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: theme.scaffoldBackgroundColor,
-                borderRadius: BorderRadius.circular(10),
-                border: Border(left: BorderSide(color: const Color(0xFF10B981), width: 3)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+                  margin: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: theme.scaffoldBackgroundColor,
+                    borderRadius: BorderRadius.circular(10),
+                    border: const Border(
+                        left: BorderSide(color: Color(0xFF10B981), width: 3)),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(n.author, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
-                      const Spacer(),
-                      Text(dateFormat.format(n.createdAt),
-                          style: TextStyle(fontSize: 10, color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.5))),
+                      Row(
+                        children: [
+                          Text(n.author,
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 12)),
+                          const Spacer(),
+                          Text(dateFormat.format(n.createdAt),
+                              style: TextStyle(
+                                  fontSize: 10,
+                                  color: theme.textTheme.bodySmall?.color
+                                      ?.withValues(alpha: 0.5))),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Text(n.content,
+                          style: const TextStyle(fontSize: 12, height: 1.4)),
                     ],
                   ),
-                  const SizedBox(height: 4),
-                  Text(n.content, style: const TextStyle(fontSize: 12, height: 1.4)),
-                ],
-              ),
-            )),
+                )),
 
           const SizedBox(height: 14),
           // Add note
@@ -1307,8 +1648,10 @@ class _CaseDetailPanelState extends State<_CaseDetailPanel> {
             controller: _noteCtrl,
             maxLines: 3,
             decoration: InputDecoration(
-              hintText: 'Add new session progress, parent communication, or follow-up note…',
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+              hintText:
+                  'Add new session progress, parent communication, or follow-up note…',
+              border:
+                  OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
               contentPadding: const EdgeInsets.all(12),
               isDense: true,
             ),
@@ -1320,11 +1663,13 @@ class _CaseDetailPanelState extends State<_CaseDetailPanel> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF10B981),
                 foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10)),
                 padding: const EdgeInsets.symmetric(vertical: 12),
               ),
               icon: const Icon(Icons.send_rounded, size: 16),
-              label: const Text('Save Observation Note', style: TextStyle(fontWeight: FontWeight.bold)),
+              label: const Text('Save Observation Note',
+                  style: TextStyle(fontWeight: FontWeight.bold)),
               onPressed: () {
                 if (_noteCtrl.text.isEmpty) return;
                 widget.onAddNote(_noteCtrl.text);
@@ -1338,14 +1683,21 @@ class _CaseDetailPanelState extends State<_CaseDetailPanel> {
     );
   }
 
-  Widget _detailRow(ThemeData theme, IconData icon, String label, String value, {bool highlight = false}) {
+  Widget _detailRow(ThemeData theme, IconData icon, String label, String value,
+      {bool highlight = false}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
-          Icon(icon, size: 14, color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.5)),
+          Icon(icon,
+              size: 14,
+              color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.5)),
           const SizedBox(width: 8),
-          Text('$label: ', style: TextStyle(fontSize: 12, color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6))),
+          Text('$label: ',
+              style: TextStyle(
+                  fontSize: 12,
+                  color: theme.textTheme.bodySmall?.color
+                      ?.withValues(alpha: 0.6))),
           Expanded(
             child: Text(value,
                 style: TextStyle(
@@ -1386,12 +1738,17 @@ class _SupportSkeletonCardState extends State<_SupportSkeletonCard>
   @override
   void initState() {
     super.initState();
-    _ctrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 1200))..repeat(reverse: true);
+    _ctrl = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 1200))
+      ..repeat(reverse: true);
     _anim = CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut);
   }
 
   @override
-  void dispose() { _ctrl.dispose(); super.dispose(); }
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1401,7 +1758,8 @@ class _SupportSkeletonCardState extends State<_SupportSkeletonCard>
         margin: const EdgeInsets.only(bottom: 12),
         height: 110,
         decoration: BoxDecoration(
-          color: Color.lerp(widget.theme.cardColor, widget.theme.dividerColor.withValues(alpha: 0.15), _anim.value),
+          color: Color.lerp(widget.theme.cardColor,
+              widget.theme.dividerColor.withValues(alpha: 0.15), _anim.value),
           borderRadius: BorderRadius.circular(12),
         ),
       ),

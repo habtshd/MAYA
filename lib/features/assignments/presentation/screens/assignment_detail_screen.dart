@@ -68,8 +68,23 @@ class AssignmentDetailScreen extends ConsumerWidget {
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: theme.dividerColor.withAlpha(25)),
                     ),
-                    child: Center(
-                      child: Text('Coming soon.', style: TextStyle(color: Colors.grey.withAlpha(150))),
+                    child: ListView.separated(
+                      itemCount: 4,
+                      separatorBuilder: (context, index) => const Divider(height: 1),
+                      itemBuilder: (context, index) {
+                        final studentNames = ['Alice Cooper', 'Bob Marley', 'Charlie Chaplin', 'Diana Prince'];
+                        final statuses = ['Submitted', 'Graded', 'Pending', 'Late'];
+                        final colors = [Colors.blue, Colors.green, Colors.orange, Colors.red];
+                        return ListTile(
+                          leading: CircleAvatar(
+                            backgroundColor: theme.primaryColor.withAlpha(30),
+                            child: Text(studentNames[index][0], style: TextStyle(color: theme.primaryColor)),
+                          ),
+                          title: Text(studentNames[index]),
+                          subtitle: Text('Status: ${statuses[index]}', style: TextStyle(color: colors[index])),
+                          trailing: const Icon(Icons.chevron_right, size: 16),
+                        );
+                      },
                     ),
                   ),
                 ),

@@ -48,174 +48,7 @@ final apiClientProvider = Provider<Dio>((ref) {
           Response(
             requestOptions: options,
             statusCode: 200,
-            data: {
-              "kpis": {
-                "totalStudents": 200,
-                "activeStudents": 195,
-                "totalTeachers": 28,
-                "attendanceToday": 94.5,
-                "attendanceTrend": 1.2,
-                "pendingPayments": 18,
-                "outstandingAmount": 12450.0,
-                "supportStudents": 11,
-                "activeClasses": 14,
-                "upcomingEventsCount": 6,
-                "openTasks": 8
-              },
-              "scheduleToday": [
-                {"subject": "Mathematics", "grade": "Grade 7", "time": "09:00 AM", "teacher": "Mr. Rivera", "room": "Room 204", "status": "In Progress"},
-                {"subject": "English", "grade": "Grade 5", "time": "10:00 AM", "teacher": "Ms. Thorne", "room": "Room 112", "status": "Upcoming"},
-                {"subject": "Science", "grade": "Grade 8", "time": "11:00 AM", "teacher": "Dr. Vance", "room": "Lab 3", "status": "Upcoming"},
-                {"subject": "Early Years Art", "grade": "Early Years", "time": "01:30 PM", "teacher": "Ms. Chen", "room": "Studio A", "status": "Upcoming"}
-              ],
-              "attendanceStats": {
-                "present": 184,
-                "absent": 10,
-                "late": 6,
-                "percentage": 92.0
-              },
-              "studentDistribution": [
-                {"label": "Early Years", "value": 32.0},
-                {"label": "Primary", "value": 78.0},
-                {"label": "Middle School", "value": 54.0},
-                {"label": "High School", "value": 36.0}
-              ],
-              "financialOverview": {
-                "collectedThisMonth": 45200.0,
-                "pendingPayments": 12450.0,
-                "overduePayments": 3200.0
-              },
-              "alertsCategorized": {
-                "critical": [
-                  "3 students have overdue payments",
-                  "2 teachers have missing reports",
-                  "1 system issue detected"
-                ],
-                "needsAttention": [
-                  "5 students have low attendance",
-                  "8 pending parent requests",
-                  "4 reports awaiting approval"
-                ],
-                "completed": [
-                  "Monthly attendance submitted",
-                  "All classes scheduled"
-                ]
-              },
-              "alerts": [
-                {"id": "al1", "tone": "destructive", "title": "3 overdue tuition accounts", "body": "\$3,200 overdue payments requiring follow-up.", "cta": "Review"},
-                {"id": "al2", "tone": "warning", "title": "5 students with low attendance", "body": "Weekly attendance dropped below 85% threshold.", "cta": "Open"},
-                {"id": "al3", "tone": "info", "title": "4 reports awaiting approval", "body": "Term 2 teacher assessments submitted for review.", "cta": "Approve"}
-              ],
-              "recentActivity": [
-                {"id": "1", "kind": "registration", "title": "New student registered — Sophia Al-Mansoor", "meta": "Grade 5 · Primary Division", "time": "10:32 AM"},
-                {"id": "2", "kind": "report", "title": "Teacher submitted Grade 5 report", "meta": "Mr. Rivera · Term 2 assessment", "time": "10:15 AM"},
-                {"id": "3", "kind": "message", "title": "Parent sent a message — Re: School transportation", "meta": "Mrs. Thorne · Inquiry", "time": "09:48 AM"},
-                {"id": "4", "kind": "payment", "title": "Payment received — \$1,450 tuition installment", "meta": "Al-Farsi account · Online Portal", "time": "09:30 AM"},
-                {"id": "5", "kind": "announcement", "title": "Announcement published — Parent-Teacher Meeting", "meta": "Sent to all parents · 42 views", "time": "09:12 AM"}
-              ],
-              "announcements": [
-                {"id": "a1", "title": "📢 Parent-Teacher Meeting", "body": "📅 July 25, 2026 — Term 2 discussions.\n👥 42 parents have viewed this announcement.", "audience": "All parents", "pinned": true, "date": "July 25, 2026", "views": 42},
-                {"id": "a2", "title": "🎭 Winter Concert Auditions", "body": "Auditions open for Year 3 to Year 6 in the main hall.", "audience": "Students & staff", "pinned": false, "date": "July 28, 2026", "views": 85}
-              ],
-              "upcomingEvents": [
-                {"id": "e1", "title": "Parent-Teacher Meeting", "when": "July 25, 2026 · 14:00", "tag": "Academic"},
-                {"id": "e2", "title": "Annual Sports Day", "when": "August 2, 2026 · 09:00", "tag": "Event"},
-                {"id": "e3", "title": "Term 2 Exam Week", "when": "August 15, 2026 · All week", "tag": "Exams"}
-              ],
-              "attendanceTrend": [
-                {"label": "Mon", "value": 95.1},
-                {"label": "Tue", "value": 96.4},
-                {"label": "Wed", "value": 94.8},
-                {"label": "Thu", "value": 97.2},
-                {"label": "Fri", "value": 96.4}
-              ],
-              "enrollmentByGrade": [
-                {"label": "Early", "value": 32.0},
-                {"label": "Primary", "value": 78.0},
-                {"label": "Middle", "value": 54.0},
-                {"label": "High", "value": 36.0}
-              ],
-              "paymentBreakdown": [
-                {"label": "Collected", "value": 45200.0, "color": "0xFF70B35B"},
-                {"label": "Pending", "value": 12450.0, "color": "0xFFE58D52"},
-                {"label": "Overdue", "value": 3200.0, "color": "0xFFEF4444"}
-              ],
-              "healthInfo": {
-                "healthScore": 87.0,
-                "retentionRate": 94.2,
-                "studentTeacherRatio": "7.1 : 1",
-                "capacityUtilization": 88.5,
-                "parentSatisfaction": 82.0
-              },
-              "academicIntelligence": {
-                "mathPerformanceChange": -12.0,
-                "studentsBelowExpected": 14,
-                "studentsExceeding": 42,
-                "interventionNeeded": 18,
-                "alertMessage": "Grade 6 Mathematics performance decreased by 12% compared with the previous term."
-              },
-              "staffSummary": {
-                "lessonPlansSubmitted": 96.0,
-                "reportsSubmitted": 91.0,
-                "staffAttendance": 98.0,
-                "classCoverageRate": 100
-              },
-              "safeguarding": {
-                "openCases": 3,
-                "underReview": 2,
-                "resolvedThisMonth": 8,
-                "accessPolicy": "Strict RBAC · Authorized Personnel Only"
-              },
-              "inclusion": {
-                "supportPlans": 10,
-                "activeIeps": 8,
-                "pendingReviews": 2,
-                "summaryText": "Specialist therapy and language accommodations active across Early Years and Primary."
-              },
-              "internationalStats": {
-                "nationalities": 18,
-                "homeLanguages": 12,
-                "ealStudents": 24,
-                "expiringDocumentsCount": 5,
-                "complianceAlert": "5 student passports/visas expire within 30 days."
-              },
-              "operationsSummary": {
-                "openMaintenanceRequests": 7,
-                "availableClassrooms": 4,
-                "equipmentIssues": 3,
-                "liveBusStatus": "Bus 03: Arriving in 8 minutes"
-              },
-              "brightAiRecommendations": [
-                {
-                  "id": "ai1",
-                  "query": "Which students have declining attendance?",
-                  "finding": "5 students in Grade 8 have dropped below 85% attendance over the last 14 days.",
-                  "recommendedAction": "Trigger automated counselor outreach and schedule parent check-in calls.",
-                  "severity": "warning"
-                },
-                {
-                  "id": "ai2",
-                  "query": "Which grades have declining academic performance?",
-                  "finding": "Grade 6 Mathematics average decreased by 12% compared to Term 1 assessments.",
-                  "recommendedAction": "Schedule curriculum review with Head of Mathematics and assign support tutors.",
-                  "severity": "critical"
-                },
-                {
-                  "id": "ai3",
-                  "query": "Which teachers have overdue reports?",
-                  "finding": "2 teachers in Primary Division have not finalized Term 2 progress reports due yesterday.",
-                  "recommendedAction": "Send polite reminder notice via portal and notify Primary Coordinator.",
-                  "severity": "info"
-                },
-                {
-                  "id": "ai4",
-                  "query": "What are the biggest operational problems this month?",
-                  "finding": "Air conditioning servicing pending in 3 classrooms; Bus 02 route delayed twice this week.",
-                  "recommendedAction": "Prioritize HVAC maintenance ticket #104 and adjust Bus 02 morning departure by 10 minutes.",
-                  "severity": "warning"
-                }
-              ]
-            },
+            data: mockDashboardData,
           ),
         );
       }
@@ -268,7 +101,7 @@ final apiClientProvider = Provider<Dio>((ref) {
         );
       }
 
-      if (options.path == '/students') {
+      if (options.path == '/students' && options.method == 'GET') {
         return handler.resolve(
           Response(
             requestOptions: options,
@@ -277,6 +110,47 @@ final apiClientProvider = Provider<Dio>((ref) {
           ),
         );
       }
+
+      if (options.path == '/teachers' && options.method == 'GET') {
+        return handler.resolve(
+          Response(
+            requestOptions: options,
+            statusCode: 200,
+            data: mockTeachersList,
+          ),
+        );
+      }
+
+      if (options.path == '/teachers' && options.method == 'POST') {
+        final newTeacher = Map<String, dynamic>.from(options.data);
+        if (!newTeacher.containsKey('id') || newTeacher['id'].toString().isEmpty) {
+          newTeacher['id'] = 'MIS-T-${(mockTeachersList.length + 1).toString().padLeft(3, '0')}';
+        }
+        mockTeachersList.add(newTeacher);
+        return handler.resolve(
+          Response(
+            requestOptions: options,
+            statusCode: 200,
+            data: newTeacher,
+          ),
+        );
+      }
+
+      if (options.path == '/students' && options.method == 'POST') {
+        final newStudent = Map<String, dynamic>.from(options.data);
+        if (!newStudent.containsKey('id') || newStudent['id'].toString().isEmpty) {
+          newStudent['id'] = 'MY${(mockStudentsList.length + 1).toString().padLeft(4, '0')}';
+        }
+        mockStudentsList.add(newStudent);
+        return handler.resolve(
+          Response(
+            requestOptions: options,
+            statusCode: 200,
+            data: newStudent,
+          ),
+        );
+      }
+
 
       if (options.path.startsWith('/students/')) {
         final id = options.path.split('/').last;
@@ -288,6 +162,178 @@ final apiClientProvider = Provider<Dio>((ref) {
           ),
         );
       }
+
+      // ── PARENTS mock ───────────────────────────────────────────────
+      if (options.path == '/parents' && options.method == 'GET') {
+        // Derive parents from mock students for initial load
+        final List<Map<String, dynamic>> parentsList = [];
+        final Map<String, Map<String, dynamic>> parentsMap = {};
+
+        for (final student in mockStudentsList) {
+          final guardians = student['guardians'] as List<dynamic>? ?? [];
+          for (final guardian in guardians) {
+            final key = guardian['email'] as String? ?? guardian['name'] as String? ?? 'unknown';
+            
+            final connectedStudent = {
+              "studentId": student['id'],
+              "fullName": student['fullName'],
+              "grade": student['grade'],
+              "className": student['section'],
+            };
+
+            if (parentsMap.containsKey(key)) {
+              final existing = parentsMap[key]!;
+              (existing['connectedStudents'] as List).add(connectedStudent);
+              if (guardian['isEmergencyContact'] == true) {
+                existing['isEmergencyContact'] = true;
+              }
+            } else {
+              parentsMap[key] = {
+                "id": "P-${key.hashCode.abs()}",
+                "fullName": guardian['name'] ?? '',
+                "relation": guardian['relation'] ?? 'Parent',
+                "email": guardian['email'] ?? '',
+                "phone": guardian['phone'] ?? '',
+                "communicationPreference": "Email",
+                "isEmergencyContact": guardian['isEmergencyContact'] ?? false,
+                "connectedStudents": [connectedStudent],
+              };
+            }
+          }
+        }
+        parentsList.addAll(parentsMap.values);
+
+        return handler.resolve(
+          Response(
+            requestOptions: options,
+            statusCode: 200,
+            data: parentsList,
+          ),
+        );
+      }
+
+      if (options.path == '/parents' && options.method == 'POST') {
+        return handler.resolve(
+          Response(
+            requestOptions: options,
+            statusCode: 200,
+            data: {
+              ...options.data,
+              'id': 'P-${DateTime.now().millisecondsSinceEpoch}',
+            },
+          ),
+        );
+      }
+
+      // ── STAFF mock ───────────────────────────────────────────────
+      if (options.path == '/staff' && options.method == 'GET') {
+        final mockStaffList = [
+          {
+            "id": "MIS-S-001", "firstName": "Alice", "lastName": "Cooper", "fullName": "Alice Cooper",
+            "email": "alice.cooper@maya-school.org", "phone": "+971 50 111 2222", "jobTitle": "School Administrator",
+            "department": "Administration", "employmentStatus": "Full-time", "dateJoined": "2018-08-01",
+            "status": "active", "workLocation": "Main Campus", "avatarUrl": ""
+          },
+          {
+            "id": "MIS-S-002", "firstName": "Bob", "lastName": "Marley", "fullName": "Bob Marley",
+            "email": "bob.marley@maya-school.org", "phone": "+971 50 222 3333", "jobTitle": "IT Support Specialist",
+            "department": "IT", "employmentStatus": "Full-time", "dateJoined": "2020-01-15",
+            "status": "active", "workLocation": "Main Campus", "avatarUrl": ""
+          },
+          {
+            "id": "MIS-S-003", "firstName": "Charlie", "lastName": "Chaplin", "fullName": "Charlie Chaplin",
+            "email": "charlie.chaplin@maya-school.org", "phone": "+971 50 333 4444", "jobTitle": "Head Receptionist",
+            "department": "Front Office", "employmentStatus": "Full-time", "dateJoined": "2021-09-01",
+            "status": "active", "workLocation": "Main Campus", "avatarUrl": ""
+          },
+          {
+            "id": "MIS-S-004", "firstName": "Diana", "lastName": "Prince", "fullName": "Diana Prince",
+            "email": "diana.prince@maya-school.org", "phone": "+971 50 444 5555", "jobTitle": "Finance Officer",
+            "department": "Finance", "employmentStatus": "Full-time", "dateJoined": "2019-05-20",
+            "status": "active", "workLocation": "Main Campus", "avatarUrl": ""
+          },
+        ];
+        return handler.resolve(
+          Response(requestOptions: options, statusCode: 200, data: mockStaffList),
+        );
+      }
+
+      if (options.path == '/staff' && options.method == 'POST') {
+        return handler.resolve(
+          Response(
+            requestOptions: options,
+            statusCode: 200,
+            data: {
+              ...options.data,
+              'id': 'MIS-S-${DateTime.now().millisecondsSinceEpoch.toString().substring(8)}',
+            },
+          ),
+        );
+      }
+
+      // ── TIMETABLE mock ───────────────────────────────────────────────
+      if (options.path == '/timetable' && options.method == 'GET') {
+        final mockTimetable = [
+          { "id": "T1", "classId": "Grade 6A", "subjectId": "Mathematics", "teacherId": "TCH-001", "roomId": "Room 101", "dayOfWeek": 1, "startTime": "08:00", "endTime": "09:00", "type": "Lecture" },
+          { "id": "T2", "classId": "Grade 6A", "subjectId": "Science", "teacherId": "TCH-002", "roomId": "Lab 1", "dayOfWeek": 1, "startTime": "09:00", "endTime": "10:00", "type": "Lab" },
+          { "id": "T3", "classId": "Grade 6A", "subjectId": "Break", "teacherId": "", "roomId": "Cafeteria", "dayOfWeek": 1, "startTime": "10:00", "endTime": "10:30", "type": "Break" },
+          { "id": "T4", "classId": "Grade 6A", "subjectId": "English", "teacherId": "TCH-003", "roomId": "Room 101", "dayOfWeek": 1, "startTime": "10:30", "endTime": "11:30", "type": "Lecture" },
+          
+          { "id": "T5", "classId": "Grade 6B", "subjectId": "Science", "teacherId": "TCH-002", "roomId": "Lab 1", "dayOfWeek": 1, "startTime": "08:00", "endTime": "09:00", "type": "Lab" },
+          { "id": "T6", "classId": "Grade 6B", "subjectId": "Mathematics", "teacherId": "TCH-001", "roomId": "Room 102", "dayOfWeek": 1, "startTime": "09:00", "endTime": "10:00", "type": "Lecture" },
+        ];
+        return handler.resolve(
+          Response(requestOptions: options, statusCode: 200, data: mockTimetable),
+        );
+      }
+
+      if (options.path == '/timetable' && options.method == 'POST') {
+        return handler.resolve(
+          Response(
+            requestOptions: options,
+            statusCode: 200,
+            data: {
+              ...options.data,
+              'id': 'T-${DateTime.now().millisecondsSinceEpoch}',
+            },
+          ),
+        );
+      }
+
+      // ── TRANSPORT mock ───────────────────────────────────────────────
+      if (options.path == '/transport' && options.method == 'GET') {
+        final mockRoutes = [
+          {
+            "id": "R1", "routeName": "Downtown Express", "busNumber": "B-101",
+            "driverName": "John Smith", "driverPhone": "+971 50 111 2222",
+            "capacity": 30, "studentIds": ["STU001", "STU002", "STU003"],
+            "stops": ["Main St", "Oak Ave", "Pine St"]
+          },
+          {
+            "id": "R2", "routeName": "Uptown Local", "busNumber": "B-102",
+            "driverName": "Sarah Connor", "driverPhone": "+971 50 333 4444",
+            "capacity": 20, "studentIds": ["STU004", "STU005"],
+            "stops": ["Elm St", "Maple Dr"]
+          },
+        ];
+        return handler.resolve(
+          Response(requestOptions: options, statusCode: 200, data: mockRoutes),
+        );
+      }
+
+      if (options.path == '/transport' && options.method == 'POST') {
+        return handler.resolve(
+          Response(
+            requestOptions: options,
+            statusCode: 200,
+            data: {
+              ...options.data,
+              'id': 'R-${DateTime.now().millisecondsSinceEpoch}',
+            },
+          ),
+        );
+      }
+
 
       // ── REPORTS mock ───────────────────────────────────────────────
       if (options.path == '/reports') {

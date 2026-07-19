@@ -10,7 +10,8 @@ class PaymentsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final isMobile = MediaQuery.of(context).size.width < 1024; // Use tablet breakpoint for side-by-side
+    final isMobile = MediaQuery.of(context).size.width <
+        1024; // Use tablet breakpoint for side-by-side
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
@@ -26,12 +27,16 @@ class PaymentsScreen extends ConsumerWidget {
                 child: isMobile
                     ? CustomScrollView(
                         slivers: [
-                          SliverToBoxAdapter(child: PaymentsRevenueDashboard(isMobile: isMobile)),
+                          SliverToBoxAdapter(
+                              child:
+                                  PaymentsRevenueDashboard(isMobile: isMobile)),
                           const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                          SliverToBoxAdapter(child: PaymentsTransactionLedger(isMobile: isMobile)),
+                          SliverToBoxAdapter(
+                              child: PaymentsTransactionLedger(
+                                  isMobile: isMobile)),
                         ],
                       )
-                    : Row(
+                    : const Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Expanded(
@@ -40,7 +45,7 @@ class PaymentsScreen extends ConsumerWidget {
                               child: PaymentsTransactionLedger(isMobile: false),
                             ),
                           ),
-                          const SizedBox(width: 24),
+                          SizedBox(width: 24),
                           Expanded(
                             flex: 4,
                             child: SingleChildScrollView(

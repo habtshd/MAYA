@@ -23,7 +23,9 @@ class AiInsightsPanel extends ConsumerWidget {
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: theme.cardColor,
-            border: Border(bottom: BorderSide(color: theme.dividerColor.withValues(alpha: 0.15))),
+            border: Border(
+                bottom: BorderSide(
+                    color: theme.dividerColor.withValues(alpha: 0.15))),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,10 +38,12 @@ class AiInsightsPanel extends ConsumerWidget {
                       Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
+                          color:
+                              const Color(0xFF3B82F6).withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Icon(Icons.insights, color: Color(0xFF3B82F6), size: 20),
+                        child: const Icon(Icons.insights,
+                            color: Color(0xFF3B82F6), size: 20),
                       ),
                       const SizedBox(width: 12),
                       Column(
@@ -57,7 +61,8 @@ class AiInsightsPanel extends ConsumerWidget {
                             'Real-time anomalies, risks, and proactive recommendations',
                             style: TextStyle(
                               fontSize: 12,
-                              color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.7),
+                              color: theme.textTheme.bodySmall?.color
+                                  ?.withValues(alpha: 0.7),
                             ),
                           ),
                         ],
@@ -67,7 +72,9 @@ class AiInsightsPanel extends ConsumerWidget {
                   IconButton(
                     icon: const Icon(Icons.refresh, size: 20),
                     tooltip: 'Refresh Insights',
-                    onPressed: () => ref.read(mayaAiInsightsProvider.notifier).loadInsights(),
+                    onPressed: () => ref
+                        .read(mayaAiInsightsProvider.notifier)
+                        .loadInsights(),
                   ),
                 ],
               ),
@@ -77,20 +84,71 @@ class AiInsightsPanel extends ConsumerWidget {
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
-                    const Text('Priority: ', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                    const Text('Priority: ',
+                        style: TextStyle(
+                            fontSize: 12, fontWeight: FontWeight.bold)),
                     const SizedBox(width: 6),
-                    _buildPriorityChip(ref, theme, 'All', null, insightsState.selectedPriorityFilter == null),
-                    _buildPriorityChip(ref, theme, 'High Priority', AiInsightPriority.high, insightsState.selectedPriorityFilter == AiInsightPriority.high, color: Colors.red),
-                    _buildPriorityChip(ref, theme, 'Medium Priority', AiInsightPriority.medium, insightsState.selectedPriorityFilter == AiInsightPriority.medium, color: const Color(0xFFDB8750)),
-                    _buildPriorityChip(ref, theme, 'Low Priority', AiInsightPriority.low, insightsState.selectedPriorityFilter == AiInsightPriority.low, color: const Color(0xFF3B82F6)),
+                    _buildPriorityChip(ref, theme, 'All', null,
+                        insightsState.selectedPriorityFilter == null),
+                    _buildPriorityChip(
+                        ref,
+                        theme,
+                        'High Priority',
+                        AiInsightPriority.high,
+                        insightsState.selectedPriorityFilter ==
+                            AiInsightPriority.high,
+                        color: Colors.red),
+                    _buildPriorityChip(
+                        ref,
+                        theme,
+                        'Medium Priority',
+                        AiInsightPriority.medium,
+                        insightsState.selectedPriorityFilter ==
+                            AiInsightPriority.medium,
+                        color: const Color(0xFFDB8750)),
+                    _buildPriorityChip(
+                        ref,
+                        theme,
+                        'Low Priority',
+                        AiInsightPriority.low,
+                        insightsState.selectedPriorityFilter ==
+                            AiInsightPriority.low,
+                        color: const Color(0xFF3B82F6)),
                     const SizedBox(width: 16),
-                    const Text('Category: ', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                    const Text('Category: ',
+                        style: TextStyle(
+                            fontSize: 12, fontWeight: FontWeight.bold)),
                     const SizedBox(width: 6),
-                    _buildCategoryChip(ref, theme, 'All Categories', null, insightsState.selectedCategoryFilter == null),
-                    _buildCategoryChip(ref, theme, 'Academic', AiInsightCategory.academic, insightsState.selectedCategoryFilter == AiInsightCategory.academic),
-                    _buildCategoryChip(ref, theme, 'Attendance', AiInsightCategory.attendance, insightsState.selectedCategoryFilter == AiInsightCategory.attendance),
-                    _buildCategoryChip(ref, theme, 'Financial', AiInsightCategory.financial, insightsState.selectedCategoryFilter == AiInsightCategory.financial),
-                    _buildCategoryChip(ref, theme, 'Operations', AiInsightCategory.operations, insightsState.selectedCategoryFilter == AiInsightCategory.operations),
+                    _buildCategoryChip(ref, theme, 'All Categories', null,
+                        insightsState.selectedCategoryFilter == null),
+                    _buildCategoryChip(
+                        ref,
+                        theme,
+                        'Academic',
+                        AiInsightCategory.academic,
+                        insightsState.selectedCategoryFilter ==
+                            AiInsightCategory.academic),
+                    _buildCategoryChip(
+                        ref,
+                        theme,
+                        'Attendance',
+                        AiInsightCategory.attendance,
+                        insightsState.selectedCategoryFilter ==
+                            AiInsightCategory.attendance),
+                    _buildCategoryChip(
+                        ref,
+                        theme,
+                        'Financial',
+                        AiInsightCategory.financial,
+                        insightsState.selectedCategoryFilter ==
+                            AiInsightCategory.financial),
+                    _buildCategoryChip(
+                        ref,
+                        theme,
+                        'Operations',
+                        AiInsightCategory.operations,
+                        insightsState.selectedCategoryFilter ==
+                            AiInsightCategory.operations),
                   ],
                 ),
               ),
@@ -107,11 +165,19 @@ class AiInsightsPanel extends ConsumerWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.check_circle_outline, size: 48, color: Colors.green.withValues(alpha: 0.6)),
+                          Icon(Icons.check_circle_outline,
+                              size: 48,
+                              color: Colors.green.withValues(alpha: 0.6)),
                           const SizedBox(height: 12),
-                          const Text('No insights requiring attention right now.', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                          const Text(
+                              'No insights requiring attention right now.',
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 15)),
                           const SizedBox(height: 4),
-                          Text('All systems operating normally under current filters.', style: TextStyle(fontSize: 13, color: Colors.grey[600])),
+                          Text(
+                              'All systems operating normally under current filters.',
+                              style: TextStyle(
+                                  fontSize: 13, color: Colors.grey[600])),
                         ],
                       ),
                     )
@@ -128,37 +194,55 @@ class AiInsightsPanel extends ConsumerWidget {
     );
   }
 
-  Widget _buildPriorityChip(WidgetRef ref, ThemeData theme, String label, AiInsightPriority? priority, bool isSelected, {Color? color}) {
+  Widget _buildPriorityChip(WidgetRef ref, ThemeData theme, String label,
+      AiInsightPriority? priority, bool isSelected,
+      {Color? color}) {
     return Padding(
       padding: const EdgeInsets.only(right: 8),
       child: FilterChip(
-        label: Text(label, style: TextStyle(fontSize: 11, color: isSelected ? Colors.white : theme.textTheme.bodyMedium?.color)),
+        label: Text(label,
+            style: TextStyle(
+                fontSize: 11,
+                color: isSelected
+                    ? Colors.white
+                    : theme.textTheme.bodyMedium?.color)),
         selected: isSelected,
         selectedColor: color ?? const Color(0xFF3B82F6),
         backgroundColor: theme.scaffoldBackgroundColor,
-        onSelected: (_) => ref.read(mayaAiInsightsProvider.notifier).setPriorityFilter(priority),
+        onSelected: (_) => ref
+            .read(mayaAiInsightsProvider.notifier)
+            .setPriorityFilter(priority),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
       ),
     );
   }
 
-  Widget _buildCategoryChip(WidgetRef ref, ThemeData theme, String label, AiInsightCategory? category, bool isSelected) {
+  Widget _buildCategoryChip(WidgetRef ref, ThemeData theme, String label,
+      AiInsightCategory? category, bool isSelected) {
     return Padding(
       padding: const EdgeInsets.only(right: 8),
       child: FilterChip(
-        label: Text(label, style: TextStyle(fontSize: 11, color: isSelected ? Colors.white : theme.textTheme.bodyMedium?.color)),
+        label: Text(label,
+            style: TextStyle(
+                fontSize: 11,
+                color: isSelected
+                    ? Colors.white
+                    : theme.textTheme.bodyMedium?.color)),
         selected: isSelected,
         selectedColor: const Color(0xFFDB8750),
         backgroundColor: theme.scaffoldBackgroundColor,
-        onSelected: (_) => ref.read(mayaAiInsightsProvider.notifier).setCategoryFilter(category),
+        onSelected: (_) => ref
+            .read(mayaAiInsightsProvider.notifier)
+            .setCategoryFilter(category),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
       ),
     );
   }
 
-  Widget _buildInsightCard(BuildContext context, WidgetRef ref, AiInsight insight, ThemeData theme) {
+  Widget _buildInsightCard(
+      BuildContext context, WidgetRef ref, AiInsight insight, ThemeData theme) {
     final color = insight.priority == AiInsightPriority.high
         ? Colors.red
         : insight.priority == AiInsightPriority.medium
@@ -200,7 +284,8 @@ class AiInsightsPanel extends ConsumerWidget {
               Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
                       color: color.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(6),
@@ -219,21 +304,28 @@ class AiInsightsPanel extends ConsumerWidget {
                         const SizedBox(width: 4),
                         Text(
                           priorityLabel,
-                          style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: color),
+                          style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                              color: color),
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(width: 10),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
                       color: theme.dividerColor.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
                       insight.category.name.toUpperCase(),
-                      style: const TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: Colors.grey),
+                      style: const TextStyle(
+                          fontSize: 9,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.grey),
                     ),
                   ),
                 ],
@@ -241,17 +333,24 @@ class AiInsightsPanel extends ConsumerWidget {
               Row(
                 children: [
                   if (insight.relatedEntity != null) ...[
-                    Icon(Icons.label_outline, size: 14, color: theme.textTheme.bodySmall?.color),
+                    Icon(Icons.label_outline,
+                        size: 14, color: theme.textTheme.bodySmall?.color),
                     const SizedBox(width: 4),
                     Text(
                       insight.relatedEntity!,
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: theme.textTheme.bodySmall?.color),
+                      style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: theme.textTheme.bodySmall?.color),
                     ),
                     const SizedBox(width: 12),
                   ],
                   Text(
                     DateFormat.MMMd().format(insight.dateGenerated),
-                    style: TextStyle(fontSize: 11, color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6)),
+                    style: TextStyle(
+                        fontSize: 11,
+                        color: theme.textTheme.bodySmall?.color
+                            ?.withValues(alpha: 0.6)),
                   ),
                   const SizedBox(width: 8),
                   IconButton(
@@ -259,7 +358,9 @@ class AiInsightsPanel extends ConsumerWidget {
                     tooltip: 'Dismiss Insight',
                     constraints: const BoxConstraints(),
                     padding: const EdgeInsets.all(4),
-                    onPressed: () => ref.read(mayaAiInsightsProvider.notifier).dismissInsight(insight.id),
+                    onPressed: () => ref
+                        .read(mayaAiInsightsProvider.notifier)
+                        .dismissInsight(insight.id),
                   ),
                 ],
               ),
@@ -297,7 +398,10 @@ class AiInsightsPanel extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     'Recommended Action: ${insight.recommendedAction}',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: color),
+                    style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: color),
                   ),
                 ),
               ],
@@ -308,23 +412,29 @@ class AiInsightsPanel extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               if (isActioned)
-                Row(
+                const Row(
                   children: [
-                    const Icon(Icons.check_circle, color: Colors.green, size: 16),
-                    const SizedBox(width: 6),
-                    const Text('Action Triggered', style: TextStyle(color: Colors.green, fontSize: 12, fontWeight: FontWeight.bold)),
-                    const SizedBox(width: 16),
+                    Icon(Icons.check_circle, color: Colors.green, size: 16),
+                    SizedBox(width: 6),
+                    Text('Action Triggered',
+                        style: TextStyle(
+                            color: Colors.green,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold)),
+                    SizedBox(width: 16),
                   ],
                 ),
               OutlinedButton.icon(
                 icon: const Icon(Icons.chat_outlined, size: 16),
-                label: const Text('Discuss in MayaAI Chat', style: TextStyle(fontSize: 12)),
+                label: const Text('Discuss in MayaAI Chat',
+                    style: TextStyle(fontSize: 12)),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: const Color(0xFF3B82F6),
                   side: const BorderSide(color: Color(0xFF3B82F6)),
                 ),
                 onPressed: () {
-                  final prompt = 'Tell me more about this insight: "${insight.title}". Recommended action is "${insight.recommendedAction}". How should I proceed?';
+                  final prompt =
+                      'Tell me more about this insight: "${insight.title}". Recommended action is "${insight.recommendedAction}". How should I proceed?';
                   ref.read(mayaAiChatProvider.notifier).sendMessage(prompt);
                   if (onExecuteInChat != null) {
                     onExecuteInChat!(prompt);
@@ -333,17 +443,22 @@ class AiInsightsPanel extends ConsumerWidget {
               ),
               const SizedBox(width: 10),
               ElevatedButton.icon(
-                icon: Icon(isActioned ? Icons.check : Icons.play_arrow, size: 16),
-                label: Text(isActioned ? 'Re-execute Action' : 'Execute Action', style: const TextStyle(fontSize: 12)),
+                icon:
+                    Icon(isActioned ? Icons.check : Icons.play_arrow, size: 16),
+                label: Text(isActioned ? 'Re-execute Action' : 'Execute Action',
+                    style: const TextStyle(fontSize: 12)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: color,
                   foregroundColor: Colors.white,
                 ),
                 onPressed: () {
-                  ref.read(mayaAiInsightsProvider.notifier).markActioned(insight.id);
+                  ref
+                      .read(mayaAiInsightsProvider.notifier)
+                      .markActioned(insight.id);
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Action triggered: ${insight.recommendedAction}'),
+                      content: Text(
+                          'Action triggered: ${insight.recommendedAction}'),
                       backgroundColor: color,
                     ),
                   );

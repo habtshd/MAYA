@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/providers/auth_provider.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
+import '../../features/auth/presentation/screens/unauthorized_screen.dart';
 import '../../features/dashboard/presentation/screens/admin_dashboard.dart';
 import '../../features/messaging/presentation/screens/messaging_screen.dart';
 import '../../features/messaging/presentation/screens/chat_room_screen.dart';
@@ -20,6 +21,12 @@ import '../../features/classes/presentation/screens/add_class_screen.dart';
 import '../../features/academics/presentation/screens/academics_screen.dart';
 import '../../features/parents/presentation/screens/parents_directory_screen.dart';
 import '../../features/parents/presentation/screens/parent_profile.dart';
+import '../../features/parents/presentation/screens/add_parent_screen.dart';
+import '../../features/staff/presentation/screens/staff_directory_screen.dart';
+import '../../features/staff/presentation/screens/staff_profile_screen.dart';
+import '../../features/staff/presentation/screens/add_staff_screen.dart';
+import '../../features/timetable/presentation/screens/timetable_screen.dart';
+import '../../features/transport/presentation/screens/transport_screen.dart';
 import '../../features/academics/presentation/screens/add_academic_item_screen.dart';
 import '../../features/academics/presentation/screens/wizards/add_year_wizard.dart';
 import '../../features/academics/presentation/screens/wizards/add_term_wizard.dart';
@@ -50,6 +57,7 @@ import '../../features/reports/presentation/screens/reports_screen.dart';
 import '../../features/documents/presentation/screens/documents_screen.dart';
 import '../../features/support/presentation/screens/support_screen.dart';
 import '../../features/maya_ai/presentation/screens/maya_ai_screen.dart';
+import '../../features/notifications/presentation/screens/notifications_screen.dart';
 import '../presentation/app_shell.dart';
 
 CustomTransitionPage _buildPageTransition(Widget child) {
@@ -82,6 +90,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final isAuth = authState.isAuthenticated;
       final isLoginRoute = state.uri.path == '/login';
+      final isUnauthorizedRoute = state.uri.path == '/unauthorized';
 
       if (!isAuth && !isLoginRoute) {
         return '/login';
@@ -89,12 +98,24 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       if (isAuth && isLoginRoute) {
         return '/';
       }
+      if (isAuth && authState.user != null) {
+        if (authState.user!.role != 'admin' && !isUnauthorizedRoute) {
+          return '/unauthorized';
+        }
+        if (authState.user!.role == 'admin' && isUnauthorizedRoute) {
+          return '/';
+        }
+      }
       return null;
     },
     routes: [
       GoRoute(
         path: '/login',
         builder: (context, state) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: '/unauthorized',
+        builder: (context, state) => const UnauthorizedScreen(),
       ),
       ShellRoute(
         builder: (context, state, child) {
@@ -158,9 +179,29 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 _buildPageTransition(const ParentsDirectoryScreen()),
             routes: [
               GoRoute(
+                path: 'add',
+                pageBuilder: (context, state) => _buildPageTransition(const AddParentScreen()),
+              ),
+              GoRoute(
                 path: ':id',
                 pageBuilder: (context, state) => _buildPageTransition(
                     ParentProfileScreen(parentId: state.pathParameters['id']!)),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/staff',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const StaffDirectoryScreen()),
+            routes: [
+              GoRoute(
+                path: 'add',
+                pageBuilder: (context, state) => _buildPageTransition(const AddStaffScreen()),
+              ),
+              GoRoute(
+                path: ':id',
+                pageBuilder: (context, state) => _buildPageTransition(
+                    StaffProfileScreen(staffId: state.pathParameters['id']!)),
               ),
             ],
           ),
@@ -179,6 +220,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     ClassProfileScreen(classId: state.pathParameters['id']!)),
               ),
             ],
+          ),
+          GoRoute(
+            path: '/timetable',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const TimetableScreen()),
+          ),
+          GoRoute(
+            path: '/transport',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const TransportScreen()),
           ),
           GoRoute(
             path: '/academics',
@@ -275,6 +326,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     MobileChatScreen(conversationId: state.pathParameters['id']!)),
               ),
             ],
+          ),
+          GoRoute(
+            path: '/notifications',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const NotificationsScreen()),
           ),
           GoRoute(
             path: '/announcements',

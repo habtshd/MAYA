@@ -102,7 +102,7 @@ class _ParentsDirectoryScreenState
             children: [
               Expanded(
                 child: ElevatedButton.icon(
-                  onPressed: () {},
+                  onPressed: () => context.go('/parents/add'),
                   icon: const Icon(Icons.add),
                   label: const Text('Add Parent'),
                   style: ElevatedButton.styleFrom(
@@ -152,7 +152,7 @@ class _ParentsDirectoryScreenState
             ),
             const SizedBox(width: 12),
             ElevatedButton.icon(
-              onPressed: () {},
+              onPressed: () => context.go('/parents/add'),
               icon: const Icon(Icons.add),
               label: const Text('Add Parent'),
               style: ElevatedButton.styleFrom(
@@ -167,7 +167,8 @@ class _ParentsDirectoryScreenState
   }
 
   Widget _buildSummaryCards(WidgetRef ref, ThemeData theme, bool isMobile) {
-    final parents = ref.watch(parentsProvider);
+    final parentsState = ref.watch(parentsProvider);
+    final parents = parentsState.parents;
 
     // Fallback if loading
     if (parents.isEmpty) return const SizedBox();
@@ -650,7 +651,7 @@ class _ParentsDirectoryScreenState
               ),
               const SizedBox(width: 16),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () => context.go('/parents/add'),
                 style: ElevatedButton.styleFrom(
                     backgroundColor: AppTheme.primaryColor,
                     foregroundColor: Colors.white),

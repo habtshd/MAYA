@@ -21,8 +21,9 @@ class MonthView extends ConsumerWidget {
 
     // Calculate days to pad before the 1st
     int daysBefore = firstDayOfMonth.weekday % 7;
-    if (daysBefore == 0)
+    if (daysBefore == 0) {
       daysBefore = 7; // Assuming Sunday is first day (0 offset)
+    }
 
     final int totalCells = daysBefore + lastDayOfMonth.day;
     final int totalRows = (totalCells / 7).ceil();

@@ -66,8 +66,9 @@ class _AcademicsSubjectsTabState extends ConsumerState<AcademicsSubjectsTab> {
                     s.department.toLowerCase().contains(q);
               }).toList();
 
-              if (filtered.isEmpty)
+              if (filtered.isEmpty) {
                 return const Center(child: Text('No subjects found.'));
+              }
 
               return SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 24),

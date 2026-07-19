@@ -198,7 +198,7 @@ class _TeachersDirectoryScreenState
               ],
             );
           },
-          loading: () => const SizedBox(height: 80), // Placeholder height
+          loading: () => const Center(child: Padding(padding: EdgeInsets.all(32), child: CircularProgressIndicator())),
           error: (_, __) => const SizedBox(),
         );
   }

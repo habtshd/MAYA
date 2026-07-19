@@ -65,8 +65,25 @@ class StudentAttendanceDetailScreen extends ConsumerWidget {
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: theme.dividerColor.withAlpha(25)),
                     ),
-                    child: Center(
-                      child: Text('Coming soon.', style: TextStyle(color: Colors.grey.withAlpha(150))),
+                    child: ListView.separated(
+                      itemCount: 5,
+                      separatorBuilder: (context, index) => const Divider(height: 1),
+                      itemBuilder: (context, index) {
+                        final date = DateTime.now().subtract(Duration(days: index + 1));
+                        final isAbsent = index == 2; // Make one day absent for variety
+                        return ListTile(
+                          leading: CircleAvatar(
+                            backgroundColor: isAbsent ? Colors.red.withAlpha(30) : Colors.green.withAlpha(30),
+                            child: Icon(
+                              isAbsent ? Icons.close : Icons.check,
+                              color: isAbsent ? Colors.red : Colors.green,
+                            ),
+                          ),
+                          title: Text('${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}'),
+                          subtitle: Text(isAbsent ? 'Absent (Unexcused)' : 'Present'),
+                          trailing: const Icon(Icons.chevron_right, size: 16),
+                        );
+                      },
                     ),
                   ),
                 ),

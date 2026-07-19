@@ -16,7 +16,7 @@ class ParentProfileScreen extends ConsumerWidget {
     final parents = ref.watch(parentsProvider);
 
     // Find the parent by ID
-    final parentIndex = parents.indexWhere((p) => p.id == parentId);
+    final parentIndex = parents.parents.indexWhere((p) => p.id == parentId);
     if (parentIndex == -1) {
       return Scaffold(
         appBar: AppBar(title: const Text('Parent Not Found')),
@@ -39,7 +39,7 @@ class ParentProfileScreen extends ConsumerWidget {
       );
     }
 
-    final parent = parents[parentIndex];
+    final parent = parents.parents[parentIndex];
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,

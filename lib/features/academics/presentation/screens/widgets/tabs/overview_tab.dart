@@ -23,8 +23,9 @@ class AcademicsOverviewTab extends ConsumerWidget {
           const SizedBox(height: 16),
           curriculaAsync.when(
             data: (curricula) {
-              if (curricula.isEmpty)
+              if (curricula.isEmpty) {
                 return const Text('No curriculum data available.');
+              }
               return Wrap(
                 spacing: 16,
                 runSpacing: 16,
@@ -43,8 +44,9 @@ class AcademicsOverviewTab extends ConsumerWidget {
           const SizedBox(height: 16),
           subjectsAsync.when(
             data: (subjects) {
-              if (subjects.isEmpty)
+              if (subjects.isEmpty) {
                 return const Text('No subjects data available.');
+              }
               // Derive grouped grades
               final allGrades =
                   subjects.expand((s) => s.gradeLevels).toSet().toList();
