@@ -9,6 +9,7 @@ import 'package:maya_flutter/features/notifications/presentation/widgets/notific
 import 'package:maya_flutter/core/presentation/widgets/admin_profile_dialog.dart';
 import 'package:maya_flutter/shared/widgets/maya_button.dart';
 import '../widgets/dashboard_charts.dart';
+import '../widgets/dashboard_pulse_sections.dart';
 
 class AdminDashboardScreen extends ConsumerStatefulWidget {
   final int initialTab;
@@ -103,6 +104,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                         _buildSelectedTabContent(context, data, colors, theme),
                   ),
                 ),
+                const SizedBox(height: 24),
+                DashboardPulseSections(data: data),
                 const SizedBox(
                     height:
                         180), // Extra space to clear the giant floating action button
@@ -2982,9 +2985,91 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        _buildAdminPortalFeaturesSection(context, theme, colors),
+        const SizedBox(height: 32),
         _buildTab0SchoolHealth(context, data, colors, theme),
         const SizedBox(height: 32),
         _buildTab7MayaAiAnalysis(context, data, colors, theme),
+      ],
+    );
+  }
+
+  Widget _buildAdminPortalFeaturesSection(BuildContext context, ThemeData theme, MayaColors colors) {
+    final features = [
+      {'title': 'Document Center', 'desc': 'Manage all institution documents securely', 'icon': Icons.folder_copy_outlined, 'color': Colors.brown, 'route': '/documents'},
+      {'title': 'Transport Management', 'desc': 'Live GPS and bus route assignment', 'icon': Icons.directions_bus_outlined, 'color': Colors.amber.shade700, 'route': '/transport'},
+      {'title': 'Reports Engine', 'desc': 'Generate multi-dimensional analytics', 'icon': Icons.analytics_outlined, 'color': Colors.cyan, 'route': '/reports'},
+      {'title': 'Support Desk', 'desc': 'IT and maintenance ticketing system', 'icon': Icons.support_agent_outlined, 'color': Colors.deepOrange, 'route': '/support'},
+      {'title': 'System Settings', 'desc': 'Configure core platform variables', 'icon': Icons.settings_outlined, 'color': Colors.blueGrey, 'route': '/settings'},
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: AppTheme.primaryColor.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: const Icon(Icons.dashboard_customize_outlined, color: AppTheme.primaryColor, size: 24),
+            ),
+            const SizedBox(width: 12),
+            Text('Admin Portal Integration', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold, letterSpacing: -0.5)),
+          ],
+        ),
+        const SizedBox(height: 16),
+        GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+            maxCrossAxisExtent: 320,
+            crossAxisSpacing: 16,
+            mainAxisSpacing: 16,
+            childAspectRatio: 1.6,
+          ),
+          itemCount: features.length,
+          itemBuilder: (context, index) {
+            final f = features[index];
+            final color = f['color'] as Color;
+            return Card(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              elevation: 0,
+              color: theme.cardColor,
+              child: InkWell(
+                onTap: () => context.go(f['route'] as String),
+                borderRadius: BorderRadius.circular(16),
+                child: Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: color.withValues(alpha: 0.2)),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: color.withValues(alpha: 0.1),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(f['icon'] as IconData, color: color, size: 26),
+                      ),
+                      const Spacer(),
+                      Text(f['title'] as String, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      const SizedBox(height: 4),
+                      Text(f['desc'] as String, style: const TextStyle(fontSize: 12, color: Colors.grey), maxLines: 2, overflow: TextOverflow.ellipsis),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
       ],
     );
   }
