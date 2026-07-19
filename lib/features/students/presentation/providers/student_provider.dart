@@ -34,6 +34,19 @@ class StudentsNotifier extends StateNotifier<StudentsState> {
       state = state.copyWith(isLoading: false, error: e.toString());
     }
   }
+
+  Future<void> addStudent(Map<String, dynamic> data) async {
+    state = state.copyWith(isLoading: true, error: null);
+    try {
+      final newStudent = await _repo.createStudent(data);
+      state = state.copyWith(
+        isLoading: false,
+        students: [newStudent, ...state.students],
+      );
+    } catch (e) {
+      state = state.copyWith(isLoading: false, error: e.toString());
+    }
+  }
 }
 
 final studentsProvider = StateNotifierProvider<StudentsNotifier, StudentsState>((ref) {

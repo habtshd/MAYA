@@ -129,3 +129,15 @@ final filteredTimetableProvider = Provider<List<TimetableSession>>((ref) {
     }
   }).toList();
 });
+
+// Rooms Provider
+final timetableRoomsProvider = FutureProvider<List<dynamic>>((ref) async {
+  final repo = ref.watch(timetableRepositoryProvider);
+  return repo.getRooms();
+});
+
+// Periods Provider
+final timetablePeriodsProvider = FutureProvider<List<dynamic>>((ref) async {
+  final repo = ref.watch(timetableRepositoryProvider);
+  return repo.getPeriods();
+});

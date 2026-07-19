@@ -1,86 +1,163 @@
-import 'package:dio/dio.dart';
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/network/api_client.dart';
 import '../models/ai_conversation_model.dart';
 import '../models/ai_insight_model.dart';
 import '../models/ai_history_model.dart';
 import '../models/ai_tool_model.dart';
+import '../../../../core/network/mock_maya_ai_data.dart';
 
 final mayaAiRepositoryProvider = Provider<MayaAiRepository>((ref) {
-  final dio = ref.watch(apiClientProvider);
-  return MayaAiRepository(dio);
+  return MayaAiRepository();
 });
 
 class MayaAiRepository {
-  final Dio _dio;
+  MayaAiRepository();
 
-  MayaAiRepository(this._dio);
+  Future<List<Map<String, dynamic>>> _getRawData(String key, dynamic mockSeed) async {
+    final prefs = await SharedPreferences.getInstance();
+    String? raw = prefs.getString(key);
+    if (raw == null) {
+      await prefs.setString(key, jsonEncode(mockSeed));
+      raw = prefs.getString(key);
+    }
+    return (jsonDecode(raw!) as List).cast<Map<String, dynamic>>();
+  }
+  
+  Future<Map<String, dynamic>> _getRawDataMap(String key, dynamic mockSeed) async {
+    final prefs = await SharedPreferences.getInstance();
+    String? raw = prefs.getString(key);
+    if (raw == null) {
+      await prefs.setString(key, jsonEncode(mockSeed));
+      raw = prefs.getString(key);
+    }
+    return (jsonDecode(raw!) as Map).cast<String, dynamic>();
+  }
+
+  Future<void> _saveRawData(String key, dynamic data) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(key, jsonEncode(data));
+  }
 
   // ─── Conversations ────────────────────────────────────────────────────────
 
   Future<List<AiConversation>> getConversations() async {
-    final response = await _dio.get('/ai/conversations');
-    final list = response.data as List? ?? [];
-    return list.map((e) => AiConversation.fromJson(e as Map<String, dynamic>)).toList();
+    final data = await _getRawData('maya_ai_conversations', mockAiConversations);
+    return data.map((e) => AiConversation.fromJson(e)).toList();
   }
 
   Future<AiConversation> createConversation(String title) async {
-    final response = await _dio.post('/ai/conversations', data: {'title': title});
-    return AiConversation.fromJson(response.data as Map<String, dynamic>);
+    final data = await _getRawData('maya_ai_conversations', mockAiConversations);
+    final newConv = {
+      'id': 'CONV-${DateTime.now().millisecondsSinceEpoch}',
+      'title': title,
+      'createdAt': DateTime.now().toIso8601String(),
+      'updatedAt': DateTime.now().toIso8601String(),
+      'messageCount': 0,
+      'contextTags': <String>[],
+    };
+    data.add(newConv);
+    await _saveRawData('maya_ai_conversations', data);
+    return AiConversation.fromJson(newConv);
   }
 
   Future<void> renameConversation(String id, String newTitle) async {
-    await _dio.patch('/ai/conversations/$id', data: {'title': newTitle});
+    final data = await _getRawData('maya_ai_conversations', mockAiConversations);
+    final index = data.indexWhere((c) => c['id'] == id);
+    if (index != -1) {
+      data[index]['title'] = newTitle;
+      data[index]['updatedAt'] = DateTime.now().toIso8601String();
+      await _saveRawData('maya_ai_conversations', data);
+    }
   }
 
   Future<void> deleteConversation(String id) async {
-    await _dio.delete('/ai/conversations/$id');
+    final data = await _getRawData('maya_ai_conversations', mockAiConversations);
+    data.removeWhere((c) => c['id'] == id);
+    await _saveRawData('maya_ai_conversations', data);
+    
+    final messagesMap = await _getRawDataMap('maya_ai_messages', mockAiMessages);
+    if (messagesMap.containsKey(id)) {
+      messagesMap.remove(id);
+      await _saveRawData('maya_ai_messages', messagesMap);
+    }
   }
 
   // ─── Messages ─────────────────────────────────────────────────────────────
 
   Future<List<AiMessage>> getMessages(String conversationId) async {
-    final response = await _dio.get('/ai/conversations/$conversationId/messages');
-    final list = response.data as List? ?? [];
+    final messagesMap = await _getRawDataMap('maya_ai_messages', mockAiMessages);
+    final list = messagesMap[conversationId] as List? ?? [];
     return list.map((e) => AiMessage.fromJson(e as Map<String, dynamic>)).toList();
   }
 
   Future<AiMessage> sendMessage(String conversationId, String content) async {
-    final response = await _dio.post(
-      '/ai/conversations/$conversationId/messages',
-      data: {'content': content, 'role': 'user'},
-    );
-    return AiMessage.fromJson(response.data as Map<String, dynamic>);
+    final messagesMap = await _getRawDataMap('maya_ai_messages', mockAiMessages);
+    final list = (messagesMap[conversationId] as List?)?.cast<Map<String, dynamic>>() ?? [];
+    
+    final newUserMsg = {
+      'id': 'MSG-${DateTime.now().millisecondsSinceEpoch}',
+      'conversationId': conversationId,
+      'role': 'user',
+      'content': content,
+      'timestamp': DateTime.now().toIso8601String(),
+    };
+    list.add(newUserMsg);
+    
+    final newAiMsg = {
+      'id': 'MSG-${DateTime.now().millisecondsSinceEpoch + 1}',
+      'conversationId': conversationId,
+      'role': 'ai',
+      'content': 'I am Maya, your local assistant. I have logged your message: "$content"',
+      'timestamp': DateTime.now().add(const Duration(seconds: 1)).toIso8601String(),
+    };
+    list.add(newAiMsg);
+    
+    messagesMap[conversationId] = list;
+    await _saveRawData('maya_ai_messages', messagesMap);
+    
+    final convData = await _getRawData('maya_ai_conversations', mockAiConversations);
+    final convIndex = convData.indexWhere((c) => c['id'] == conversationId);
+    if (convIndex != -1) {
+      convData[convIndex]['messageCount'] = (convData[convIndex]['messageCount'] as int) + 2;
+      convData[convIndex]['updatedAt'] = DateTime.now().toIso8601String();
+      await _saveRawData('maya_ai_conversations', convData);
+    }
+
+    return AiMessage.fromJson(newAiMsg);
   }
 
   // ─── Insights ─────────────────────────────────────────────────────────────
 
   Future<List<AiInsight>> getInsights() async {
-    final response = await _dio.get('/ai/insights');
-    final list = response.data as List? ?? [];
-    return list.map((e) => AiInsight.fromJson(e as Map<String, dynamic>)).toList();
+    final data = await _getRawData('maya_ai_insights', mockAiInsights);
+    return data.where((i) => i['status'] != 'dismissed').map((e) => AiInsight.fromJson(e)).toList();
   }
 
   Future<void> dismissInsight(String id) async {
-    await _dio.patch('/ai/insights/$id', data: {'status': 'dismissed'});
+    final data = await _getRawData('maya_ai_insights', mockAiInsights);
+    final index = data.indexWhere((i) => i['id'] == id);
+    if (index != -1) {
+      data[index]['status'] = 'dismissed';
+      await _saveRawData('maya_ai_insights', data);
+    }
   }
 
   // ─── Tools ────────────────────────────────────────────────────────────────
 
   Future<AiToolResult> executeAiTool(String toolId, Map<String, String> input) async {
-    final response = await _dio.post('/ai/tools/$toolId/run', data: {'input': input});
-    return AiToolResult.fromJson(response.data as Map<String, dynamic>);
+    return AiToolResult.fromJson({
+      'success': true,
+      'message': 'Tool $toolId executed locally with input.',
+      'data': input
+    });
   }
 
   // ─── History ──────────────────────────────────────────────────────────────
 
   Future<List<AiHistoryEntry>> getHistory({int page = 1, int pageSize = 20}) async {
-    final response = await _dio.get(
-      '/ai/history',
-      queryParameters: {'page': page, 'pageSize': pageSize},
-    );
-    final list = response.data as List? ?? [];
-    return list.map((e) => AiHistoryEntry.fromJson(e as Map<String, dynamic>)).toList();
+    final data = await _getRawData('maya_ai_history', mockAiHistory);
+    return data.map((e) => AiHistoryEntry.fromJson(e)).toList();
   }
 
   // ─── Feedback ─────────────────────────────────────────────────────────────
@@ -91,18 +168,12 @@ class MayaAiRepository {
     String? feedbackText,
     bool reportInaccurate = false,
   }) async {
-    await _dio.post('/ai/feedback', data: {
-      'messageId': messageId,
-      'rating': rating,
-      'feedbackText': feedbackText,
-      'reportInaccurate': reportInaccurate,
-    });
+    // Fire and forget, no local persistence needed for mock feedback
   }
 
   // ─── System Status ────────────────────────────────────────────────────────
 
   Future<AiSystemStatus> getSystemStatus() async {
-    final response = await _dio.get('/ai/status');
-    return AiSystemStatus.fromJson(response.data as Map<String, dynamic>);
+    return AiSystemStatus.fromJson(mockAiSystemStatus);
   }
 }

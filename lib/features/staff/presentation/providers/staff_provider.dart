@@ -154,3 +154,50 @@ final filteredStaffProvider = Provider<List<StaffModel>>((ref) {
 
   return filtered;
 });
+
+// Departments Provider
+final departmentsProvider = FutureProvider<List<dynamic>>((ref) async {
+  final repo = ref.watch(staffRepositoryProvider);
+  return repo.getDepartments();
+});
+
+// Leave Requests Provider
+class LeaveRequestsNotifier extends StateNotifier<AsyncValue<List<dynamic>>> {
+  final StaffRepository _repo;
+
+  LeaveRequestsNotifier(this._repo) : super(const AsyncValue.loading()) {
+    fetchLeaves();
+  }
+
+  Future<void> fetchLeaves() async {
+    state = const AsyncValue.loading();
+    try {
+      final leaves = await _repo.getLeaveRequests();
+      state = AsyncValue.data(leaves);
+    } catch (e, stack) {
+      state = AsyncValue.error(e, stack);
+    }
+  }
+
+  Future<void> submitLeaveRequest(dynamic request) async {
+    try {
+      await _repo.submitLeaveRequest(request);
+      fetchLeaves();
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<void> updateLeaveStatus(String id, String status, String reviewerId) async {
+    try {
+      await _repo.updateLeaveStatus(id, status, reviewerId);
+      fetchLeaves();
+    } catch (e) {
+      rethrow;
+    }
+  }
+}
+
+final leaveRequestsProvider = StateNotifierProvider<LeaveRequestsNotifier, AsyncValue<List<dynamic>>>((ref) {
+  return LeaveRequestsNotifier(ref.watch(staffRepositoryProvider));
+});

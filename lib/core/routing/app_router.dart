@@ -25,6 +25,8 @@ import '../../features/parents/presentation/screens/add_parent_screen.dart';
 import '../../features/staff/presentation/screens/staff_directory_screen.dart';
 import '../../features/staff/presentation/screens/staff_profile_screen.dart';
 import '../../features/staff/presentation/screens/add_staff_screen.dart';
+import '../../features/staff/presentation/screens/departments_screen.dart';
+import '../../features/staff/presentation/screens/leave_management_screen.dart';
 import '../../features/timetable/presentation/screens/timetable_screen.dart';
 import '../../features/transport/presentation/screens/transport_screen.dart';
 import '../../features/academics/presentation/screens/add_academic_item_screen.dart';
@@ -58,6 +60,27 @@ import '../../features/documents/presentation/screens/documents_screen.dart';
 import '../../features/support/presentation/screens/support_screen.dart';
 import '../../features/maya_ai/presentation/screens/maya_ai_screen.dart';
 import '../../features/notifications/presentation/screens/notifications_screen.dart';
+import '../../features/library/presentation/screens/library_dashboard_screen.dart';
+import '../../features/library/presentation/screens/circulation_screen.dart';
+import '../../features/library/presentation/screens/catalog_screen.dart';
+import '../../features/library/presentation/screens/inventory_screen.dart';
+import '../../features/library/presentation/screens/acquisitions_screen.dart';
+import '../../features/library/presentation/screens/add_book_screen.dart';
+import '../../features/library/presentation/screens/book_details_screen.dart';
+import '../../features/hostel/presentation/screens/hostel_dashboard_screen.dart';
+import '../../features/hostel/presentation/screens/hostel_detail_screen.dart';
+import '../../features/discipline/presentation/screens/discipline_dashboard_screen.dart';
+import '../../features/exams/presentation/screens/exams_dashboard_screen.dart';
+import '../../features/canteen/presentation/screens/canteen_dashboard_screen.dart';
+import '../../features/visitors/presentation/screens/visitor_dashboard_screen.dart';
+import '../../features/visitors/presentation/screens/visitor_check_in_screen.dart';
+import '../../features/alumni/presentation/screens/alumni_directory_screen.dart';
+import '../../features/inventory/presentation/screens/inventory_screen.dart' as school_inventory;
+import '../../features/inventory/presentation/screens/maintenance_screen.dart';
+import '../../features/payroll/presentation/screens/payroll_dashboard_screen.dart';
+import '../../features/support/presentation/screens/support_screen.dart';
+import '../../features/reports/presentation/screens/reports_screen.dart';
+import '../../features/maya_ai/presentation/screens/maya_ai_screen.dart';
 import '../presentation/app_shell.dart';
 
 CustomTransitionPage _buildPageTransition(Widget child) {
@@ -98,13 +121,60 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       if (isAuth && isLoginRoute) {
         return '/';
       }
+      
       if (isAuth && authState.user != null) {
-        if (authState.user!.role != 'admin' && !isUnauthorizedRoute) {
-          return '/unauthorized';
+        final role = authState.user!.role.toLowerCase();
+        final path = state.uri.path;
+
+        if (isUnauthorizedRoute) return null; // Always allow viewing the unauthorized screen if logged in
+
+        // Admin has full access
+        if (role == 'admin') return null;
+
+        // Teacher access
+        if (role == 'teacher') {
+          final allowedPrefixes = ['/', '/students', '/classes', '/attendance', '/grades', '/assignments', '/timetable', '/messages', '/calendar', '/announcements', '/library', '/documents', '/maya-ai'];
+          bool allowed = false;
+          for (var prefix in allowedPrefixes) {
+            if (path == prefix || path.startsWith('$prefix/')) {
+              allowed = true;
+              break;
+            }
+          }
+          if (!allowed) return '/unauthorized';
+          return null;
         }
-        if (authState.user!.role == 'admin' && isUnauthorizedRoute) {
-          return '/';
+
+        // Parent access
+        if (role == 'parent') {
+          final allowedPrefixes = ['/', '/students', '/payments', '/messages', '/calendar', '/announcements', '/documents', '/attendance', '/grades'];
+          bool allowed = false;
+          for (var prefix in allowedPrefixes) {
+            if (path == prefix || path.startsWith('$prefix/')) {
+              allowed = true;
+              break;
+            }
+          }
+          if (!allowed) return '/unauthorized';
+          return null;
         }
+        
+        // Student access
+        if (role == 'student') {
+          final allowedPrefixes = ['/', '/grades', '/assignments', '/timetable', '/calendar', '/announcements', '/library'];
+          bool allowed = false;
+          for (var prefix in allowedPrefixes) {
+            if (path == prefix || path.startsWith('$prefix/')) {
+              allowed = true;
+              break;
+            }
+          }
+          if (!allowed) return '/unauthorized';
+          return null;
+        }
+
+        // If role doesn't match known roles, deny access
+        return '/unauthorized';
       }
       return null;
     },
@@ -136,6 +206,49 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 path: ':section',
                 pageBuilder: (context, state) => _buildPageTransition(
                     MayaAiScreen(initialSection: state.pathParameters['section'])),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/bright-ai',
+            pageBuilder: (context, state) => _buildPageTransition(
+                MayaAiScreen(initialSection: state.uri.queryParameters['section'])),
+            routes: [
+              GoRoute(
+                path: ':section',
+                pageBuilder: (context, state) => _buildPageTransition(
+                    MayaAiScreen(initialSection: state.pathParameters['section'])),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/library',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const LibraryDashboardScreen()),
+            routes: [
+              GoRoute(
+                path: 'add',
+                pageBuilder: (context, state) => _buildPageTransition(const AddBookScreen()),
+              ),
+              GoRoute(
+                path: 'book/:id',
+                pageBuilder: (context, state) => _buildPageTransition(BookDetailsScreen(bookId: state.pathParameters['id']!)),
+              ),
+              GoRoute(
+                path: 'circulation',
+                pageBuilder: (context, state) => _buildPageTransition(const CirculationScreen()),
+              ),
+              GoRoute(
+                path: 'catalog',
+                pageBuilder: (context, state) => _buildPageTransition(const CatalogScreen()),
+              ),
+              GoRoute(
+                path: 'inventory',
+                pageBuilder: (context, state) => _buildPageTransition(const InventoryScreen()),
+              ),
+              GoRoute(
+                path: 'acquisitions',
+                pageBuilder: (context, state) => _buildPageTransition(const AcquisitionsScreen()),
               ),
             ],
           ),
@@ -190,13 +303,41 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             ],
           ),
           GoRoute(
+            path: '/support',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const SupportScreen()),
+          ),
+          GoRoute(
+            path: '/reports',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const ReportsScreen()),
+          ),
+          GoRoute(
+            path: '/maya-ai',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const MayaAiScreen()),
+          ),
+          GoRoute(
             path: '/staff',
             pageBuilder: (context, state) =>
                 _buildPageTransition(const StaffDirectoryScreen()),
             routes: [
               GoRoute(
+                path: 'payroll',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const PayrollDashboardScreen()),
+              ),
+              GoRoute(
                 path: 'add',
                 pageBuilder: (context, state) => _buildPageTransition(const AddStaffScreen()),
+              ),
+              GoRoute(
+                path: 'departments',
+                pageBuilder: (context, state) => _buildPageTransition(const DepartmentsScreen()),
+              ),
+              GoRoute(
+                path: 'leave',
+                pageBuilder: (context, state) => _buildPageTransition(const LeaveManagementScreen()),
               ),
               GoRoute(
                 path: ':id',
@@ -227,9 +368,65 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 _buildPageTransition(const TimetableScreen()),
           ),
           GoRoute(
+            path: '/inventory',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const school_inventory.InventoryScreen()),
+            routes: [
+              GoRoute(
+                path: 'maintenance',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const MaintenanceScreen()),
+              ),
+            ],
+          ),
+          GoRoute(
             path: '/transport',
             pageBuilder: (context, state) =>
                 _buildPageTransition(const TransportScreen()),
+          ),
+          GoRoute(
+            path: '/hostels',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const HostelDashboardScreen()),
+            routes: [
+              GoRoute(
+                path: ':id',
+                pageBuilder: (context, state) => _buildPageTransition(
+                    HostelDetailScreen(hostelId: state.pathParameters['id']!)),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/discipline',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const DisciplineDashboardScreen()),
+          ),
+          GoRoute(
+            path: '/exams',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const ExamsDashboardScreen()),
+          ),
+          GoRoute(
+            path: '/canteen',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const CanteenDashboardScreen()),
+          ),
+          GoRoute(
+            path: '/visitors',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const VisitorDashboardScreen()),
+            routes: [
+              GoRoute(
+                path: 'check-in',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const VisitorCheckInScreen()),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/alumni',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const AlumniDirectoryScreen()),
           ),
           GoRoute(
             path: '/academics',

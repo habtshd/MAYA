@@ -360,3 +360,138 @@ Map<String, dynamic> get mockDashboardData {
     ]
   };
 }
+
+final List<Map<String, dynamic>> mockClassesList = [
+  {
+    "id": "CLS-001",
+    "className": "Grade 6A",
+    "classCode": "G6A",
+    "gradeLevel": "Grade 6",
+    "section": "A",
+    "academicYear": "2025-2026",
+    "teachers": [
+      {
+        "id": "TCH-001",
+        "name": "Sarah Connor",
+        "role": "Homeroom Teacher",
+        "avatarUrl": ""
+      },
+      {
+        "id": "TCH-002",
+        "name": "Daniel Rivera",
+        "role": "Mathematics Teacher",
+        "avatarUrl": ""
+      }
+    ],
+    "studentCount": 24,
+    "capacity": 25,
+    "room": "Room 101",
+    "subjects": ["Mathematics", "Science", "English", "History"]
+  },
+  {
+    "id": "CLS-002",
+    "className": "Grade 6B",
+    "classCode": "G6B",
+    "gradeLevel": "Grade 6",
+    "section": "B",
+    "academicYear": "2025-2026",
+    "teachers": [
+      {
+        "id": "TCH-003",
+        "name": "Marcus Aurelius",
+        "role": "Homeroom Teacher",
+        "avatarUrl": ""
+      }
+    ],
+    "studentCount": 22,
+    "capacity": 25,
+    "room": "Room 102",
+    "subjects": ["Mathematics", "Science", "English", "Geography"]
+  }
+];
+
+final List<Map<String, dynamic>> mockNotificationsList = [
+  {
+    "id": "notif1",
+    "title": "Welcome to Maya Platform",
+    "body": "Your account has been successfully set up.",
+    "time": "Just now",
+    "unread": true,
+  },
+  {
+    "id": "notif2",
+    "title": "New Assignment",
+    "body": "Mathematics Chapter 5 assignment has been published.",
+    "time": "2 hours ago",
+    "unread": true,
+  },
+  {
+    "id": "notif3",
+    "title": "Meeting Reminder",
+    "body": "Parent-Teacher meeting scheduled for tomorrow at 10:00 AM.",
+    "time": "1 day ago",
+    "unread": false,
+  }
+];
+
+final List<Map<String, dynamic>> mockChatRoomsList = [
+  {
+    "id": "room1",
+    "name": "Sarah Connor",
+    "lastMessage": "See you in class tomorrow!",
+    "lastMessageTime": "10:30 AM",
+    "unreadCount": 2,
+    "isGroup": false,
+  },
+  {
+    "id": "room2",
+    "name": "Grade 6 Parents Group",
+    "lastMessage": "Please check the updated timetable.",
+    "lastMessageTime": "Yesterday",
+    "unreadCount": 0,
+    "isGroup": true,
+  }
+];
+
+final Map<String, List<Map<String, dynamic>>> mockChatMessagesMap = {
+  "room1": [
+    {
+      "id": "msg1",
+      "roomId": "room1",
+      "senderId": "TCH-001",
+      "text": "Hello, don't forget the assignment is due.",
+      "timestamp": "10:25 AM",
+      "isMe": false,
+      "read": true,
+    },
+    {
+      "id": "msg2",
+      "roomId": "room1",
+      "senderId": "me",
+      "text": "I will submit it today. Thanks!",
+      "timestamp": "10:28 AM",
+      "isMe": true,
+      "read": true,
+    },
+    {
+      "id": "msg3",
+      "roomId": "room1",
+      "senderId": "TCH-001",
+      "text": "See you in class tomorrow!",
+      "timestamp": "10:30 AM",
+      "isMe": false,
+      "read": false,
+    }
+  ],
+  "room2": [
+    {
+      "id": "msg4",
+      "roomId": "room2",
+      "senderId": "TCH-002",
+      "text": "Please check the updated timetable.",
+      "timestamp": "Yesterday",
+      "isMe": false,
+      "read": true,
+    }
+  ]
+};

@@ -1,35 +1,57 @@
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/grade_model.dart';
+import '../../../../core/error/failure.dart';
+import '../../../../core/network/mock_grades_data.dart';
+
+final gradesRepositoryProvider = Provider<GradesRepository>((ref) {
+  return GradesRepository();
+});
 
 class GradesRepository {
-  final List<AssessmentModel> _mockAssessments = [
-    AssessmentModel(id: 'AS1', name: 'Midterm Exam', subject: 'Mathematics', classId: 'Grade 10 - A', maxScore: 100, date: DateTime.now().subtract(const Duration(days: 10)), category: 'Exam', weight: 30),
-    AssessmentModel(id: 'AS2', name: 'History Essay', subject: 'History', classId: 'Grade 10 - A', maxScore: 50, date: DateTime.now().subtract(const Duration(days: 5)), category: 'Homework', weight: 15),
-  ];
+  GradesRepository();
 
-  final List<GradeEntryModel> _mockGrades = [
-    const GradeEntryModel(id: 'G1', studentId: 'S1', studentName: 'Alice Johnson', avatarUrl: '', classId: 'Grade 10 - A', subject: 'Mathematics', assessmentId: 'AS1', assessmentName: 'Midterm Exam', score: 85, maxScore: 100, status: 'Published'),
-    const GradeEntryModel(id: 'G2', studentId: 'S2', studentName: 'Bob Williams', avatarUrl: '', classId: 'Grade 10 - A', subject: 'Mathematics', assessmentId: 'AS1', assessmentName: 'Midterm Exam', score: 92, maxScore: 100, status: 'Published'),
-    const GradeEntryModel(id: 'G3', studentId: 'S3', studentName: 'Charlie Brown', avatarUrl: '', classId: 'Grade 10 - A', subject: 'Mathematics', assessmentId: 'AS1', assessmentName: 'Midterm Exam', score: 76, maxScore: 100, status: 'Draft'),
-    const GradeEntryModel(id: 'G4', studentId: 'S4', studentName: 'Diana Prince', avatarUrl: '', classId: 'Grade 10 - A', subject: 'History', assessmentId: 'AS2', assessmentName: 'History Essay', score: 45, maxScore: 50, status: 'Not Graded'),
-  ];
+  Future<List<Map<String, dynamic>>> _getRawData(String key, List<Map<String, dynamic>> mockSeed) async {
+    final prefs = await SharedPreferences.getInstance();
+    String? raw = prefs.getString(key);
+    if (raw == null) {
+      await prefs.setString(key, jsonEncode(mockSeed));
+      raw = prefs.getString(key);
+    }
+    return (jsonDecode(raw!) as List).cast<Map<String, dynamic>>();
+  }
+
+  Future<void> _saveRawData(String key, List<Map<String, dynamic>> data) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(key, jsonEncode(data));
+  }
 
   Future<List<GradeEntryModel>> getGrades({String? classFilter, String? termFilter, String? yearFilter}) async {
-    await Future.delayed(const Duration(milliseconds: 600));
-    var results = List<GradeEntryModel>.from(_mockGrades);
-    if (classFilter != null && classFilter != 'All Classes') {
-      results = results.where((g) => g.classId == classFilter).toList();
+    try {
+      final data = await _getRawData('grades_entries', mockGradesList);
+      var results = data.map((x) => GradeEntryModel.fromJson(x)).toList();
+      
+      if (classFilter != null && classFilter != 'All Classes') {
+        results = results.where((g) => g.classId == classFilter).toList();
+      }
+      return results;
+    } catch (e) {
+      throw Failure(message: e.toString());
     }
-    return results;
   }
   
   Future<List<AssessmentModel>> getAssessments() async {
-    await Future.delayed(const Duration(milliseconds: 300));
-    return List.from(_mockAssessments);
+    try {
+      final data = await _getRawData('grades_assessments', mockAssessmentsList);
+      return data.map((x) => AssessmentModel.fromJson(x)).toList();
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
   }
 
   Future<GradeSummary> getSummary() async {
-    await Future.delayed(const Duration(milliseconds: 400));
+    // Derived logically or mocked
     return const GradeSummary(
       totalStudents: 124,
       averageGrade: 84.5,
@@ -40,7 +62,7 @@ class GradesRepository {
   }
 
   Future<GradeAnalytics> getAnalytics() async {
-    await Future.delayed(const Duration(milliseconds: 800));
+    // Derived logically or mocked
     return const GradeAnalytics(
       gradeDistribution: [
         DistributionPoint(gradeLabel: 'A', count: 45),
@@ -60,35 +82,35 @@ class GradesRepository {
   }
 
   Future<void> updateGrade(String id, double newScore, String newStatus, String? feedback) async {
-    await Future.delayed(const Duration(milliseconds: 400));
-    final index = _mockGrades.indexWhere((g) => g.id == id);
-    if (index != -1) {
-      _mockGrades[index] = _mockGrades[index].copyWith(score: newScore, status: newStatus, feedback: feedback);
+    try {
+      final grades = await _getRawData('grades_entries', mockGradesList);
+      final index = grades.indexWhere((g) => g['id'] == id);
+      if (index != -1) {
+        grades[index]['score'] = newScore;
+        grades[index]['status'] = newStatus;
+        if (feedback != null) {
+          grades[index]['feedback'] = feedback;
+        }
+        await _saveRawData('grades_entries', grades);
+      }
+    } catch (e) {
+      throw Failure(message: e.toString());
     }
   }
 
   Future<AssessmentModel> createAssessment(AssessmentModel assessment) async {
-    await Future.delayed(const Duration(milliseconds: 800));
-    _mockAssessments.insert(0, assessment);
-    // Auto-generate empty grades for students in that class
-    final newGrades = ['Alice Johnson', 'Bob Williams', 'Charlie Brown', 'Diana Prince'].asMap().entries.map((e) => GradeEntryModel(
-      id: 'G_${assessment.id}_${e.key}',
-      studentId: 'S${e.key}',
-      studentName: e.value,
-      avatarUrl: '',
-      classId: assessment.classId,
-      subject: assessment.subject,
-      assessmentId: assessment.id,
-      assessmentName: assessment.name,
-      score: 0,
-      maxScore: assessment.maxScore,
-      status: 'Not Graded',
-    )).toList();
-    _mockGrades.addAll(newGrades);
-    return assessment;
+    try {
+      final assessments = await _getRawData('grades_assessments', mockAssessmentsList);
+      
+      final newAssessment = assessment.toJson();
+      newAssessment['id'] = 'AS-${DateTime.now().millisecondsSinceEpoch}';
+      
+      assessments.add(newAssessment);
+      await _saveRawData('grades_assessments', assessments);
+      
+      return AssessmentModel.fromJson(newAssessment);
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
   }
 }
-
-final gradesRepositoryProvider = Provider<GradesRepository>((ref) {
-  return GradesRepository();
-});

@@ -27,6 +27,40 @@ class GradeEntryModel {
     this.feedback,
   });
 
+  factory GradeEntryModel.fromJson(Map<String, dynamic> json) {
+    return GradeEntryModel(
+      id: json['id'] as String? ?? '',
+      studentId: json['studentId'] as String? ?? '',
+      studentName: json['studentName'] as String? ?? '',
+      avatarUrl: json['avatarUrl'] as String? ?? '',
+      classId: json['classId'] as String? ?? '',
+      subject: json['subject'] as String? ?? '',
+      assessmentId: json['assessmentId'] as String? ?? '',
+      assessmentName: json['assessmentName'] as String? ?? '',
+      score: (json['score'] as num?)?.toDouble() ?? 0.0,
+      maxScore: (json['maxScore'] as num?)?.toDouble() ?? 100.0,
+      status: json['status'] as String? ?? 'Not Graded',
+      feedback: json['feedback'] as String?,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'studentId': studentId,
+      'studentName': studentName,
+      'avatarUrl': avatarUrl,
+      'classId': classId,
+      'subject': subject,
+      'assessmentId': assessmentId,
+      'assessmentName': assessmentName,
+      'score': score,
+      'maxScore': maxScore,
+      'status': status,
+      'feedback': feedback,
+    };
+  }
+
   double get percentage => maxScore > 0 ? (score / maxScore) * 100 : 0.0;
 
   String get letterGrade {
@@ -89,6 +123,32 @@ class AssessmentModel {
     required this.category,
     required this.weight,
   });
+
+  factory AssessmentModel.fromJson(Map<String, dynamic> json) {
+    return AssessmentModel(
+      id: json['id'] as String? ?? '',
+      name: json['name'] as String? ?? '',
+      subject: json['subject'] as String? ?? '',
+      classId: json['classId'] as String? ?? '',
+      maxScore: (json['maxScore'] as num?)?.toDouble() ?? 100.0,
+      date: DateTime.tryParse(json['date'] ?? '') ?? DateTime.now(),
+      category: json['category'] as String? ?? '',
+      weight: (json['weight'] as num?)?.toDouble() ?? 0.0,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'subject': subject,
+      'classId': classId,
+      'maxScore': maxScore,
+      'date': date.toIso8601String(),
+      'category': category,
+      'weight': weight,
+    };
+  }
 }
 
 class GradeSummary {
@@ -105,6 +165,26 @@ class GradeSummary {
     required this.lowestGrade,
     required this.pendingAssessments,
   });
+
+  factory GradeSummary.fromJson(Map<String, dynamic> json) {
+    return GradeSummary(
+      totalStudents: json['totalStudents'] as int? ?? 0,
+      averageGrade: (json['averageGrade'] as num?)?.toDouble() ?? 0.0,
+      highestGrade: (json['highestGrade'] as num?)?.toDouble() ?? 0.0,
+      lowestGrade: (json['lowestGrade'] as num?)?.toDouble() ?? 0.0,
+      pendingAssessments: json['pendingAssessments'] as int? ?? 0,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'totalStudents': totalStudents,
+      'averageGrade': averageGrade,
+      'highestGrade': highestGrade,
+      'lowestGrade': lowestGrade,
+      'pendingAssessments': pendingAssessments,
+    };
+  }
 }
 
 class GradeAnalytics {
@@ -119,6 +199,24 @@ class GradeAnalytics {
     required this.topPerformers,
     required this.needsSupport,
   });
+
+  factory GradeAnalytics.fromJson(Map<String, dynamic> json) {
+    return GradeAnalytics(
+      gradeDistribution: (json['gradeDistribution'] as List?)?.map((e) => DistributionPoint.fromJson(e)).toList() ?? [],
+      averageTrend: (json['averageTrend'] as List?)?.map((e) => TrendPoint.fromJson(e)).toList() ?? [],
+      topPerformers: (json['topPerformers'] as List?)?.map((e) => e.toString()).toList() ?? [],
+      needsSupport: (json['needsSupport'] as List?)?.map((e) => e.toString()).toList() ?? [],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'gradeDistribution': gradeDistribution.map((e) => e.toJson()).toList(),
+      'averageTrend': averageTrend.map((e) => e.toJson()).toList(),
+      'topPerformers': topPerformers,
+      'needsSupport': needsSupport,
+    };
+  }
 }
 
 class DistributionPoint {
@@ -126,6 +224,20 @@ class DistributionPoint {
   final int count;
 
   const DistributionPoint({required this.gradeLabel, required this.count});
+
+  factory DistributionPoint.fromJson(Map<String, dynamic> json) {
+    return DistributionPoint(
+      gradeLabel: json['gradeLabel'] as String? ?? '',
+      count: json['count'] as int? ?? 0,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'gradeLabel': gradeLabel,
+      'count': count,
+    };
+  }
 }
 
 class TrendPoint {
@@ -133,4 +245,18 @@ class TrendPoint {
   final double average;
 
   const TrendPoint({required this.period, required this.average});
+
+  factory TrendPoint.fromJson(Map<String, dynamic> json) {
+    return TrendPoint(
+      period: json['period'] as String? ?? '',
+      average: (json['average'] as num?)?.toDouble() ?? 0.0,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'period': period,
+      'average': average,
+    };
+  }
 }

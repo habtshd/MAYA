@@ -62,4 +62,40 @@ class CalendarEvent {
       color: color ?? this.color,
     );
   }
+
+  factory CalendarEvent.fromJson(Map<String, dynamic> json) {
+    return CalendarEvent(
+      id: json['id'] as String? ?? '',
+      title: json['title'] as String? ?? '',
+      description: json['description'] as String? ?? '',
+      startTime: json['startTime'] != null ? DateTime.parse(json['startTime']) : DateTime.now(),
+      endTime: json['endTime'] != null ? DateTime.parse(json['endTime']) : DateTime.now(),
+      isAllDay: json['isAllDay'] as bool? ?? false,
+      category: json['category'] as String? ?? 'General',
+      location: json['location'] as String? ?? '',
+      status: json['status'] as String? ?? 'Scheduled',
+      participants: (json['participants'] as List<dynamic>?)?.map((e) => e.toString()).toList() ?? const [],
+      studentId: json['studentId'] as String?,
+      staffId: json['staffId'] as String?,
+      color: json['color'] != null ? Color(json['color'] as int) : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'description': description,
+      'startTime': startTime.toIso8601String(),
+      'endTime': endTime.toIso8601String(),
+      'isAllDay': isAllDay,
+      'category': category,
+      'location': location,
+      'status': status,
+      'participants': participants,
+      'studentId': studentId,
+      'staffId': staffId,
+      'color': color?.value,
+    };
+  }
 }

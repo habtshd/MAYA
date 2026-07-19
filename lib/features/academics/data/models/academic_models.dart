@@ -22,6 +22,16 @@ class AcademicYear {
       isActive: json['isActive'] as bool? ?? false,
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'startDate': startDate.toIso8601String(),
+      'endDate': endDate.toIso8601String(),
+      'isActive': isActive,
+    };
+  }
 }
 
 class AcademicTerm {
@@ -48,6 +58,16 @@ class AcademicTerm {
       endDate: DateTime.tryParse(json['endDate'] ?? '') ?? DateTime.now(),
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'yearId': yearId,
+      'name': name,
+      'startDate': startDate.toIso8601String(),
+      'endDate': endDate.toIso8601String(),
+    };
+  }
 }
 
 class CurriculumModel {
@@ -73,6 +93,16 @@ class CurriculumModel {
       supportedGrades: (json['supportedGrades'] as List?)?.map((e) => e.toString()).toList() ?? [],
       subjectCount: json['subjectCount'] as int? ?? 0,
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'description': description,
+      'supportedGrades': supportedGrades,
+      'subjectCount': subjectCount,
+    };
   }
 }
 
@@ -108,6 +138,19 @@ class AcademicSubject {
       classCount: json['classCount'] as int? ?? 0,
       assessmentType: json['assessmentType'] as String? ?? 'Mixed',
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'code': code,
+      'name': name,
+      'department': department,
+      'gradeLevels': gradeLevels,
+      'teacherCount': teacherCount,
+      'classCount': classCount,
+      'assessmentType': assessmentType,
+    };
   }
 }
 
@@ -155,6 +198,24 @@ class AcademicAssessment {
       status: json['status'] as String? ?? 'Upcoming',
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'academicYear': academicYear,
+      'term': term,
+      'maxScore': maxScore,
+      'gradingMethod': gradingMethod,
+      'type': type,
+      'subject': subject,
+      'gradeLevel': gradeLevel,
+      'className': className,
+      'date': date.toIso8601String(),
+      'teacher': teacher,
+      'status': status,
+    };
+  }
 }
 
 class GradingScale {
@@ -180,6 +241,16 @@ class GradingScale {
       gpa: json['gpa'] as String? ?? '',
       description: json['description'] as String? ?? '',
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'grade': grade,
+      'minPercentage': minPercentage,
+      'maxPercentage': maxPercentage,
+      'gpa': gpa,
+      'description': description,
+    };
   }
 }
 
@@ -219,6 +290,20 @@ class SubjectPerformance {
       trend: json['trend'] as String? ?? 'Stable',
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'subjectName': subjectName,
+      'gradeLevel': gradeLevel,
+      'className': className,
+      'averageScore': averageScore,
+      'studentsAssessed': studentsAssessed,
+      'totalStudents': totalStudents,
+      'completionRate': completionRate,
+      'trend': trend,
+    };
+  }
 }
 
 class GradeLevelModel {
@@ -237,4 +322,26 @@ class GradeLevelModel {
     required this.curriculum,
     required this.ageRange,
   });
+
+  factory GradeLevelModel.fromJson(Map<String, dynamic> json) {
+    return GradeLevelModel(
+      id: json['id'] as String? ?? '',
+      name: json['name'] as String? ?? '',
+      code: json['code'] as String? ?? '',
+      section: json['section'] as String? ?? '',
+      curriculum: json['curriculum'] as String? ?? '',
+      ageRange: json['ageRange'] as String? ?? '',
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'code': code,
+      'section': section,
+      'curriculum': curriculum,
+      'ageRange': ageRange,
+    };
+  }
 }

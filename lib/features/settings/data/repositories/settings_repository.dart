@@ -80,14 +80,37 @@ class SettingsRepository {
     }));
   }
 
-  // ─── Managed Users (mock) ─────────────────────────────────────────────────
-  List<ManagedUser> getManagedUsers() => const [
-        ManagedUser(id: 'U-1', name: 'Admin User', email: 'admin@maya.app', role: 'admin', isActive: true, lastLogin: 'Today, 09:12 AM'),
-        ManagedUser(id: 'U-2', name: 'Daniel Rivera', email: 'daniel.r@maya.app', role: 'teacher', isActive: true, lastLogin: 'Today, 08:45 AM'),
-        ManagedUser(id: 'U-3', name: 'Ms. Chen', email: 'ms.chen@maya.app', role: 'teacher', isActive: true, lastLogin: 'Yesterday'),
-        ManagedUser(id: 'U-4', name: 'Parent Portal User', email: 'parent@maya.app', role: 'parent', isActive: true, lastLogin: '3 days ago'),
-        ManagedUser(id: 'U-5', name: 'Inactive Staff', email: 'inactive@maya.app', role: 'teacher', isActive: false, lastLogin: '2 months ago'),
-      ];
+  // ─── Managed Users ────────────────────────────────────────────────────────
+  List<ManagedUser> getManagedUsers() {
+    final raw = _prefs.getString('managed_users');
+    if (raw != null) {
+      try {
+        final list = jsonDecode(raw) as List<dynamic>;
+        return list.map((e) => ManagedUser(
+          id: e['id'] as String? ?? '',
+          name: e['name'] as String? ?? '',
+          email: e['email'] as String? ?? '',
+          role: e['role'] as String? ?? '',
+          isActive: e['isActive'] as bool? ?? true,
+          lastLogin: e['lastLogin'] as String? ?? '',
+        )).toList();
+      } catch (_) {}
+    }
+    // Initial default seed
+    return const [
+      ManagedUser(id: 'U-1', name: 'Admin User', email: 'admin@maya.app', role: 'admin', isActive: true, lastLogin: 'Today, 09:12 AM'),
+      ManagedUser(id: 'U-2', name: 'Daniel Rivera', email: 'daniel.r@maya.app', role: 'teacher', isActive: true, lastLogin: 'Today, 08:45 AM'),
+      ManagedUser(id: 'U-3', name: 'Ms. Chen', email: 'ms.chen@maya.app', role: 'teacher', isActive: true, lastLogin: 'Yesterday'),
+      ManagedUser(id: 'U-4', name: 'Parent Portal User', email: 'parent@maya.app', role: 'parent', isActive: true, lastLogin: '3 days ago'),
+      ManagedUser(id: 'U-5', name: 'Inactive Staff', email: 'inactive@maya.app', role: 'teacher', isActive: false, lastLogin: '2 months ago'),
+    ];
+  }
+
+  Future<void> saveManagedUsers(List<ManagedUser> users) async {
+    await _prefs.setString('managed_users', jsonEncode(users.map((u) => {
+      'id': u.id, 'name': u.name, 'email': u.email, 'role': u.role, 'isActive': u.isActive, 'lastLogin': u.lastLogin,
+    }).toList()));
+  }
 
   // ─── Integrations ─────────────────────────────────────────────────────────
   List<IntegrationStatus> loadIntegrations() {
@@ -127,20 +150,57 @@ class SettingsRepository {
     }).toList()));
   }
 
-  // ─── Audit Logs (mock) ────────────────────────────────────────────────────
-  List<AuditLogEntry> getAuditLogs() => const [
-        AuditLogEntry(id: 'al1', actor: 'Admin User', action: 'Updated organization settings', target: 'School Name', time: 'Today, 09:12 AM', severity: 'info'),
-        AuditLogEntry(id: 'al2', actor: 'Admin User', action: 'Deactivated user account', target: 'inactive@maya.app', time: 'Yesterday, 02:30 PM', severity: 'warning'),
-        AuditLogEntry(id: 'al3', actor: 'Daniel Rivera', action: 'Changed password', target: 'Own account', time: 'Yesterday, 11:15 AM', severity: 'info'),
-        AuditLogEntry(id: 'al4', actor: 'System', action: 'Automatic backup completed', target: 'Full database snapshot', time: '2 days ago, 03:00 AM', severity: 'success'),
-        AuditLogEntry(id: 'al5', actor: 'Admin User', action: 'Connected integration', target: 'Push Notifications (FCM)', time: '3 days ago, 10:05 AM', severity: 'info'),
-        AuditLogEntry(id: 'al6', actor: 'Admin User', action: 'Exported student data', target: 'Students CSV (200 records)', time: '5 days ago, 14:20 PM', severity: 'warning'),
-      ];
+  // ─── Audit Logs ────────────────────────────────────────────────────────────
+  List<AuditLogEntry> getAuditLogs() {
+    final raw = _prefs.getString('audit_logs');
+    if (raw != null) {
+      try {
+        final list = jsonDecode(raw) as List<dynamic>;
+        return list.map((e) => AuditLogEntry(
+          id: e['id'] as String? ?? '',
+          actor: e['actor'] as String? ?? '',
+          action: e['action'] as String? ?? '',
+          target: e['target'] as String? ?? '',
+          time: e['time'] as String? ?? '',
+          severity: e['severity'] as String? ?? '',
+        )).toList();
+      } catch (_) {}
+    }
+    // Initial default seed
+    return const [
+      AuditLogEntry(id: 'al1', actor: 'Admin User', action: 'Updated organization settings', target: 'School Name', time: 'Today, 09:12 AM', severity: 'info'),
+      AuditLogEntry(id: 'al2', actor: 'Admin User', action: 'Deactivated user account', target: 'inactive@maya.app', time: 'Yesterday, 02:30 PM', severity: 'warning'),
+      AuditLogEntry(id: 'al3', actor: 'Daniel Rivera', action: 'Changed password', target: 'Own account', time: 'Yesterday, 11:15 AM', severity: 'info'),
+      AuditLogEntry(id: 'al4', actor: 'System', action: 'Automatic backup completed', target: 'Full database snapshot', time: '2 days ago, 03:00 AM', severity: 'success'),
+      AuditLogEntry(id: 'al5', actor: 'Admin User', action: 'Connected integration', target: 'Push Notifications (FCM)', time: '3 days ago, 10:05 AM', severity: 'info'),
+      AuditLogEntry(id: 'al6', actor: 'Admin User', action: 'Exported student data', target: 'Students CSV (200 records)', time: '5 days ago, 14:20 PM', severity: 'warning'),
+    ];
+  }
 
-  // ─── Active Sessions (mock) ───────────────────────────────────────────────
-  List<Map<String, String>> getActiveSessions() => [
-        {'device': 'Chrome — Windows', 'location': 'Dubai, UAE', 'ip': '192.168.1.1', 'lastActive': 'Now (current session)', 'isCurrent': 'true'},
-        {'device': 'Safari — iPhone 15', 'location': 'Dubai, UAE', 'ip': '192.168.1.55', 'lastActive': '2 hours ago', 'isCurrent': 'false'},
-        {'device': 'Chrome — MacBook Pro', 'location': 'Abu Dhabi, UAE', 'ip': '10.0.0.12', 'lastActive': 'Yesterday', 'isCurrent': 'false'},
-      ];
+  Future<void> saveAuditLogs(List<AuditLogEntry> logs) async {
+    await _prefs.setString('audit_logs', jsonEncode(logs.map((l) => {
+      'id': l.id, 'actor': l.actor, 'action': l.action, 'target': l.target, 'time': l.time, 'severity': l.severity,
+    }).toList()));
+  }
+
+  // ─── Active Sessions ───────────────────────────────────────────────────────
+  List<Map<String, String>> getActiveSessions() {
+    final raw = _prefs.getString('active_sessions');
+    if (raw != null) {
+      try {
+        final list = jsonDecode(raw) as List<dynamic>;
+        return list.map((e) => Map<String, String>.from(e as Map)).toList();
+      } catch (_) {}
+    }
+    // Initial default seed
+    return [
+      {'device': 'Chrome — Windows', 'location': 'Dubai, UAE', 'ip': '192.168.1.1', 'lastActive': 'Now (current session)', 'isCurrent': 'true'},
+      {'device': 'Safari — iPhone 15', 'location': 'Dubai, UAE', 'ip': '192.168.1.55', 'lastActive': '2 hours ago', 'isCurrent': 'false'},
+      {'device': 'Chrome — MacBook Pro', 'location': 'Abu Dhabi, UAE', 'ip': '10.0.0.12', 'lastActive': 'Yesterday', 'isCurrent': 'false'},
+    ];
+  }
+
+  Future<void> saveActiveSessions(List<Map<String, String>> sessions) async {
+    await _prefs.setString('active_sessions', jsonEncode(sessions));
+  }
 }

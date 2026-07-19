@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:maya_flutter/features/dashboard/presentation/providers/dashboard_provider.dart';
 import 'package:maya_flutter/features/dashboard/data/models/dashboard_model.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
@@ -244,11 +245,23 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           child: Row(
             children: [
               _buildQuickActionChip(context, Icons.person_add_outlined,
-                  '+ Add Student', AppTheme.primaryColor, () {}),
+                  '+ Add Student', AppTheme.primaryColor, () => context.go('/students')),
               _buildQuickActionChip(context, Icons.badge_outlined,
-                  '+ Add Teacher', Colors.green, () {}),
+                  '+ Add Teacher', Colors.green, () => context.go('/teachers')),
               _buildQuickActionChip(context, Icons.how_to_reg_outlined,
                   '+ View Admissions Waitlist', AppTheme.primaryColor, () {}),
+              _buildQuickActionChip(context, Icons.apartment,
+                  '+ Hostel Management', Colors.purple, () => context.go('/hostels')),
+              _buildQuickActionChip(context, Icons.gavel,
+                  '+ Discipline Tracking', Colors.red, () => context.go('/discipline')),
+              _buildQuickActionChip(context, Icons.assignment,
+                  '+ Formal Exams', Colors.orange, () => context.go('/exams')),
+              _buildQuickActionChip(context, Icons.restaurant,
+                  '+ Canteen & Meals', Colors.teal, () => context.go('/canteen')),
+              _buildQuickActionChip(context, Icons.how_to_reg,
+                  '+ Visitor Kiosk', Colors.blueGrey, () => context.go('/visitors')),
+              _buildQuickActionChip(context, Icons.school,
+                  '+ Alumni Directory', Colors.indigo, () => context.go('/alumni')),
               _buildQuickActionChip(context, Icons.campaign_outlined,
                   '+ Create Announcement', AppTheme.primaryColor, () {}),
               _buildQuickActionChip(context, Icons.warning_amber_rounded,
@@ -256,11 +269,21 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               _buildQuickActionChip(context, Icons.flight_takeoff_outlined,
                   '+ Approve Excursion', AppTheme.primaryColor, () {}),
               _buildQuickActionChip(context, Icons.event_note_outlined,
-                  '+ Create Schedule', AppTheme.primaryColor, () {}),
+                  '+ Create Schedule', AppTheme.primaryColor, () => context.go('/calendar')),
               _buildQuickActionChip(context, Icons.payments_outlined,
-                  '+ Record Payment', AppTheme.primaryColor, () {}),
+                  '+ Record Payment', AppTheme.primaryColor, () => context.go('/payments')),
               _buildQuickActionChip(context, Icons.send_outlined,
-                  '+ Send Message', AppTheme.primaryColor, () {}),
+                  '+ Send Message', AppTheme.primaryColor, () => context.go('/messaging')),
+              _buildQuickActionChip(context, Icons.folder_outlined,
+                  '+ Document Center', Colors.brown, () => context.go('/documents')),
+              _buildQuickActionChip(context, Icons.directions_bus_outlined,
+                  '+ Transport Management', Colors.amber.shade700, () => context.go('/transport')),
+              _buildQuickActionChip(context, Icons.analytics_outlined,
+                  '+ Generate Report', Colors.cyan, () => context.go('/reports')),
+              _buildQuickActionChip(context, Icons.support_agent_outlined,
+                  '+ Support Tickets', Colors.deepOrange, () => context.go('/support')),
+              _buildQuickActionChip(context, Icons.settings_outlined,
+                  '+ System Settings', Colors.blueGrey, () => context.go('/settings')),
             ],
           ),
         ),

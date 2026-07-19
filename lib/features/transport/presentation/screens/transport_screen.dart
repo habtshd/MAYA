@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../providers/transport_provider.dart';
 import '../../data/models/transport_model.dart';
+import '../widgets/add_route_dialog.dart';
 
 class TransportScreen extends ConsumerWidget {
   const TransportScreen({super.key});
@@ -26,7 +27,7 @@ class TransportScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _buildHeader(theme, isMobile),
+                      _buildHeader(context, theme, isMobile),
                       const SizedBox(height: 24),
                       _buildSummaryCards(ref, theme, isMobile),
                       const SizedBox(height: 32),
@@ -55,7 +56,7 @@ class TransportScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildHeader(ThemeData theme, bool isMobile) {
+  Widget _buildHeader(BuildContext context, ThemeData theme, bool isMobile) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -72,7 +73,12 @@ class TransportScreen extends ConsumerWidget {
         ),
         if (!isMobile)
           ElevatedButton.icon(
-            onPressed: () {}, // Future: Add Route Wizard
+            onPressed: () {
+              showDialog(
+                context: context,
+                builder: (context) => const AddRouteDialog(),
+              );
+            },
             icon: const Icon(Icons.add),
             label: const Text('Add Route'),
             style: ElevatedButton.styleFrom(

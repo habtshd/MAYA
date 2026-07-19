@@ -1,23 +1,36 @@
-import 'package:dio/dio.dart';
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/network/api_client.dart';
 import '../models/notification_model.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/network/mock_data.dart';
 
 final notificationRepositoryProvider = Provider<NotificationRepository>((ref) {
-  final dio = ref.watch(apiClientProvider);
-  return NotificationRepository(dio);
+  return NotificationRepository();
 });
 
 class NotificationRepository {
-  final Dio _dio;
+  NotificationRepository();
 
-  NotificationRepository(this._dio);
+  Future<List<Map<String, dynamic>>> _getRawNotifications() async {
+    final prefs = await SharedPreferences.getInstance();
+    String? raw = prefs.getString('notifications_data');
+    if (raw == null) {
+      await prefs.setString('notifications_data', jsonEncode(mockNotificationsList));
+      raw = prefs.getString('notifications_data');
+    }
+    return (jsonDecode(raw!) as List).cast<Map<String, dynamic>>();
+  }
+
+  Future<void> _saveRawNotifications(List<Map<String, dynamic>> notifications) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('notifications_data', jsonEncode(notifications));
+  }
 
   Future<List<NotificationModel>> getNotifications() async {
     try {
-      final response = await _dio.get('/notifications');
-      return (response.data as List).map((x) => NotificationModel.fromJson(x)).toList();
+      final data = await _getRawNotifications();
+      return data.map((x) => NotificationModel.fromJson(x)).toList();
     } catch (e) {
       throw Failure(message: e.toString());
     }
@@ -25,7 +38,11 @@ class NotificationRepository {
 
   Future<void> markAllAsRead() async {
     try {
-      await _dio.post('/notifications/read-all');
+      final notifications = await _getRawNotifications();
+      for (var notif in notifications) {
+        notif['unread'] = false;
+      }
+      await _saveRawNotifications(notifications);
     } catch (e) {
       throw Failure(message: e.toString());
     }

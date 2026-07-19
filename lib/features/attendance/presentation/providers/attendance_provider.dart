@@ -60,7 +60,7 @@ class AttendanceNotifier extends StateNotifier<AttendanceState> {
   Future<void> fetchData() async {
     state = state.copyWith(isLoading: true, error: null);
     try {
-      final records = await _repo.getAttendanceForDate(state.selectedDate, classFilter: state.classFilter);
+      final records = await _repo.getAttendanceRecords(state.selectedDate, classFilter: state.classFilter);
       final summary = await _repo.getAttendanceSummary(state.selectedDate);
       final analytics = await _repo.getAttendanceAnalytics();
       

@@ -130,19 +130,23 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
 
   // ─── User Management ────────────────────────────────────────────────────
   Future<void> toggleUserActive(String userId) async {
+    if (_repo == null) return;
     final users = state.managedUsers.map((u) {
       if (u.id == userId) return u.copyWith(isActive: !u.isActive);
       return u;
     }).toList();
+    await _repo!.saveManagedUsers(users);
     state = state.copyWith(managedUsers: users, successMessage: 'User status updated.');
     _clearSuccessAfterDelay();
   }
 
   Future<void> changeUserRole(String userId, String newRole) async {
+    if (_repo == null) return;
     final users = state.managedUsers.map((u) {
       if (u.id == userId) return u.copyWith(role: newRole);
       return u;
     }).toList();
+    await _repo!.saveManagedUsers(users);
     state = state.copyWith(managedUsers: users, successMessage: 'Role updated successfully.');
     _clearSuccessAfterDelay();
   }

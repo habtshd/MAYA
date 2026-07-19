@@ -8,7 +8,8 @@ import '../../data/models/student_model.dart';
 import '../widgets/profile_tabs/overview_tab.dart';
 import '../widgets/profile_tabs/academic_tab.dart';
 import '../widgets/profile_tabs/attendance_tab.dart';
-import '../widgets/profile_tabs/behavior_tab.dart';
+import '../widgets/profile_tabs/student_discipline_tab.dart';
+import '../widgets/profile_tabs/student_canteen_tab.dart';
 import '../widgets/profile_tabs/support_tab.dart';
 import '../widgets/profile_tabs/health_tab.dart';
 import '../widgets/profile_tabs/sessions_tab.dart';
@@ -36,6 +37,7 @@ class _StudentProfileScreenState extends ConsumerState<StudentProfileScreen>
     'Behavior & Wellbeing',
     'Support & Inclusion',
     'Health & Medical',
+    'Canteen',
     'Sessions',
     'Reports',
     'Documents',
@@ -135,9 +137,10 @@ class _StudentProfileScreenState extends ConsumerState<StudentProfileScreen>
               OverviewTab(details: details),
               AcademicTab(details: details),
               AttendanceTab(details: details),
-              BehaviorTab(details: details),
+              StudentDisciplineTab(studentId: student.id),
               SupportTab(details: details),
               HealthTab(details: details),
+              StudentCanteenTab(studentId: student.id),
               SessionsTab(details: details),
               ReportsTab(details: details),
               DocumentsTab(details: details),

@@ -1,31 +1,48 @@
-import 'package:dio/dio.dart';
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/network/api_client.dart';
 import '../../../../core/error/failure.dart';
 import '../models/support_model.dart';
+import '../../../../core/network/mock_support_data.dart';
 
 final supportRepositoryProvider = Provider<SupportRepository>((ref) {
-  final dio = ref.watch(apiClientProvider);
-  return SupportRepository(dio);
+  return SupportRepository();
 });
 
 class SupportRepository {
-  final Dio _dio;
+  SupportRepository();
 
-  SupportRepository(this._dio);
+  Future<List<Map<String, dynamic>>> _getRawData() async {
+    final prefs = await SharedPreferences.getInstance();
+    String? raw = prefs.getString('support_cases');
+    if (raw == null) {
+      await prefs.setString('support_cases', jsonEncode(mockSupportCases));
+      raw = prefs.getString('support_cases');
+    }
+    return (jsonDecode(raw!) as List).cast<Map<String, dynamic>>();
+  }
+
+  Future<void> _saveRawData(List<Map<String, dynamic>> data) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('support_cases', jsonEncode(data));
+  }
 
   Future<List<SupportCase>> getSupportCases({
     String? status,
     String? priority,
   }) async {
     try {
-      final response = await _dio.get('/support', queryParameters: {
-        if (status != null && status != 'All Statuses') 'status': status,
-        if (priority != null && priority != 'All Priorities') 'priority': priority,
-      });
-      return (response.data as List)
-          .map((e) => SupportCase.fromJson(e as Map<String, dynamic>))
-          .toList();
+      final data = await _getRawData();
+      var results = data.map((e) => SupportCase.fromJson(e)).toList();
+
+      if (status != null && status != 'All Statuses') {
+        results = results.where((c) => c.status == status).toList();
+      }
+      if (priority != null && priority != 'All Priorities') {
+        results = results.where((c) => c.priority == priority).toList();
+      }
+
+      return results;
     } catch (e) {
       throw Failure(message: e.toString());
     }
@@ -42,17 +59,29 @@ class SupportRepository {
     DateTime? nextFollowUp,
   }) async {
     try {
-      final response = await _dio.post('/support', data: {
+      final data = await _getRawData();
+      
+      final newCase = {
+        'id': 'SUP-${DateTime.now().millisecondsSinceEpoch}',
         'studentName': studentName,
         'studentId': studentId,
         'grade': grade,
         'supportType': supportType,
         'priority': priority,
-        'description': description,
+        'status': 'New',
         'assignedTo': assignedTo,
-        if (nextFollowUp != null) 'nextFollowUp': nextFollowUp.toIso8601String(),
-      });
-      return SupportCase.fromJson(response.data as Map<String, dynamic>);
+        'description': description,
+        'nextFollowUp': nextFollowUp?.toIso8601String(),
+        'createdAt': DateTime.now().toIso8601String(),
+        'history': [],
+        'referralSource': 'Manual Entry',
+        'hasInterventionPlan': false,
+      };
+      
+      data.add(newCase);
+      await _saveRawData(data);
+      
+      return SupportCase.fromJson(newCase);
     } catch (e) {
       throw Failure(message: e.toString());
     }
@@ -60,7 +89,12 @@ class SupportRepository {
 
   Future<void> updateCaseStatus(String id, String status) async {
     try {
-      await _dio.patch('/support/$id', data: {'status': status});
+      final data = await _getRawData();
+      final index = data.indexWhere((c) => c['id'] == id);
+      if (index != -1) {
+        data[index]['status'] = status;
+        await _saveRawData(data);
+      }
     } catch (e) {
       throw Failure(message: e.toString());
     }
@@ -68,10 +102,19 @@ class SupportRepository {
 
   Future<void> addNote(String id, String content, String author) async {
     try {
-      await _dio.post('/support/$id/notes', data: {
-        'content': content,
-        'author': author,
-      });
+      final data = await _getRawData();
+      final index = data.indexWhere((c) => c['id'] == id);
+      if (index != -1) {
+        final List history = data[index]['history'] ?? [];
+        history.add({
+          'id': 'N-${DateTime.now().millisecondsSinceEpoch}',
+          'content': content,
+          'author': author,
+          'createdAt': DateTime.now().toIso8601String(),
+        });
+        data[index]['history'] = history;
+        await _saveRawData(data);
+      }
     } catch (e) {
       throw Failure(message: e.toString());
     }

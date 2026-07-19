@@ -1,0 +1,32 @@
+final List<Map<String, dynamic>> mockTransportRoutes = [
+  {
+    'id': 'TR-001',
+    'routeName': 'North City Route',
+    'busNumber': '101',
+    'driverName': 'Robert Johnson',
+    'driverPhone': '+1 (555) 123-4567',
+    'capacity': 40,
+    'studentIds': List.generate(35, (index) => 'STU-${index + 100}'),
+    'stops': ['Oak Street', 'Pine Avenue', 'Maple Drive', 'Main Campus'],
+  },
+  {
+    'id': 'TR-002',
+    'routeName': 'East Suburb Route',
+    'busNumber': '102',
+    'driverName': 'Sarah Williams',
+    'driverPhone': '+1 (555) 234-5678',
+    'capacity': 30,
+    'studentIds': List.generate(28, (index) => 'STU-${index + 200}'),
+    'stops': ['Cedar Lane', 'Birch Boulevard', 'Elm Street', 'Main Campus'],
+  },
+  {
+    'id': 'TR-003',
+    'routeName': 'West Valley Route',
+    'busNumber': '103',
+    'driverName': 'Michael Brown',
+    'driverPhone': '+1 (555) 345-6789',
+    'capacity': 45,
+    'studentIds': List.generate(20, (index) => 'STU-${index + 300}'),
+    'stops': ['River Road', 'Valley View', 'Sunset Boulevard', 'Main Campus'],
+  },
+];

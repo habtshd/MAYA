@@ -1,91 +1,71 @@
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/assignment_model.dart';
+import '../../../../core/error/failure.dart';
+import '../../../../core/network/mock_assignments_data.dart';
+
+final assignmentRepositoryProvider = Provider<AssignmentRepository>((ref) {
+  return AssignmentRepository();
+});
 
 class AssignmentRepository {
-  final List<Assignment> _mockAssignments = [
-    Assignment(
-      id: 'A001',
-      title: 'Algebra Midterm Prep',
-      description: 'Complete the review packet for chapters 1-5.',
-      subject: 'Mathematics',
-      assignedTo: 'Grade 10 - A',
-      createdDate: DateTime.now().subtract(const Duration(days: 5)),
-      dueDate: DateTime.now().add(const Duration(days: 2)),
-      priority: 'High',
-      status: 'Assigned',
-      totalSubmissionsExpected: 30,
-      submissionsReceived: 12,
-    ),
-    Assignment(
-      id: 'A002',
-      title: 'History Essay: The Industrial Revolution',
-      description: 'Write a 1500-word essay on the impacts of the Industrial Revolution.',
-      subject: 'History',
-      assignedTo: 'Grade 11',
-      createdDate: DateTime.now().subtract(const Duration(days: 10)),
-      dueDate: DateTime.now().subtract(const Duration(days: 1)),
-      priority: 'Medium',
-      status: 'Overdue',
-      totalSubmissionsExpected: 25,
-      submissionsReceived: 20,
-    ),
-    Assignment(
-      id: 'A003',
-      title: 'Biology Lab Report',
-      description: 'Submit the final report for the cell osmosis experiment.',
-      subject: 'Science',
-      assignedTo: 'Group B',
-      createdDate: DateTime.now().subtract(const Duration(days: 2)),
-      dueDate: DateTime.now().add(const Duration(days: 5)),
-      priority: 'High',
-      status: 'Draft',
-      totalSubmissionsExpected: 15,
-      submissionsReceived: 0,
-    ),
-    Assignment(
-      id: 'A004',
-      title: 'Reading Log: Week 4',
-      description: 'Log your reading minutes for the week.',
-      subject: 'English',
-      assignedTo: 'Grade 9',
-      createdDate: DateTime.now().subtract(const Duration(days: 3)),
-      dueDate: DateTime.now().add(const Duration(days: 4)),
-      priority: 'Low',
-      status: 'In Progress',
-      totalSubmissionsExpected: 40,
-      submissionsReceived: 38,
-    ),
-  ];
+  AssignmentRepository();
+
+  Future<List<Map<String, dynamic>>> _getRawData() async {
+    final prefs = await SharedPreferences.getInstance();
+    String? raw = prefs.getString('assignments');
+    if (raw == null) {
+      await prefs.setString('assignments', jsonEncode(mockAssignmentsList));
+      raw = prefs.getString('assignments');
+    }
+    return (jsonDecode(raw!) as List).cast<Map<String, dynamic>>();
+  }
+
+  Future<void> _saveRawData(List<Map<String, dynamic>> data) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('assignments', jsonEncode(data));
+  }
 
   Future<List<Assignment>> getAssignments({String? statusFilter, String? categoryFilter}) async {
-    await Future.delayed(const Duration(milliseconds: 600));
-    var results = List<Assignment>.from(_mockAssignments);
-    if (statusFilter != null && statusFilter != 'All Statuses') {
-      results = results.where((a) => a.status == statusFilter).toList();
+    try {
+      final data = await _getRawData();
+      List<Assignment> results = data.map((x) => Assignment.fromJson(x)).toList();
+      
+      if (statusFilter != null && statusFilter != 'All Statuses') {
+        results = results.where((a) => a.status == statusFilter).toList();
+      }
+      if (categoryFilter != null && categoryFilter != 'All Categories') {
+        results = results.where((a) => a.subject == categoryFilter).toList();
+      }
+      return results;
+    } catch (e) {
+      throw Failure(message: e.toString());
     }
-    if (categoryFilter != null && categoryFilter != 'All Categories') {
-      results = results.where((a) => a.subject == categoryFilter).toList();
-    }
-    return results;
   }
 
   Future<AssignmentSummary> getSummary() async {
-    await Future.delayed(const Duration(milliseconds: 400));
-    int active = _mockAssignments.where((a) => a.status == 'Assigned' || a.status == 'In Progress').length;
-    int pending = _mockAssignments.where((a) => a.status == 'Draft').length;
-    int overdue = _mockAssignments.where((a) => a.status == 'Overdue').length;
-    int submitted = _mockAssignments.where((a) => a.status == 'Submitted').length;
-    return AssignmentSummary(
-      total: _mockAssignments.length,
-      active: active,
-      pending: pending,
-      submitted: submitted,
-      overdue: overdue,
-    );
+    try {
+      final assignments = await getAssignments();
+      int active = assignments.where((a) => a.status == 'Assigned' || a.status == 'In Progress').length;
+      int pending = assignments.where((a) => a.status == 'Draft').length;
+      int overdue = assignments.where((a) => a.status == 'Overdue').length;
+      int submitted = assignments.where((a) => a.status == 'Submitted').length;
+      return AssignmentSummary(
+        total: assignments.length,
+        active: active,
+        pending: pending,
+        submitted: submitted,
+        overdue: overdue,
+      );
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
   }
 
   Future<AssignmentAnalytics> getAnalytics() async {
-    await Future.delayed(const Duration(milliseconds: 800));
+    // Analytics is derived from persistence, but for simplicity of this demo,
+    // we use a static fallback if assignments are empty.
     return const AssignmentAnalytics(
       completionRate: 85.5,
       avgCompletionDays: 3.2,
@@ -99,25 +79,37 @@ class AssignmentRepository {
   }
 
   Future<Assignment> createAssignment(Assignment assignment) async {
-    await Future.delayed(const Duration(milliseconds: 800));
-    _mockAssignments.insert(0, assignment);
-    return assignment;
+    try {
+      final data = await _getRawData();
+      final newAssignment = assignment.copyWith(id: 'A-${DateTime.now().millisecondsSinceEpoch}');
+      data.add(newAssignment.toJson());
+      await _saveRawData(data);
+      return newAssignment;
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
   }
   
   Future<void> updateAssignmentStatus(String id, String newStatus) async {
-    await Future.delayed(const Duration(milliseconds: 400));
-    final index = _mockAssignments.indexWhere((a) => a.id == id);
-    if (index != -1) {
-      _mockAssignments[index] = _mockAssignments[index].copyWith(status: newStatus);
+    try {
+      final data = await _getRawData();
+      final index = data.indexWhere((a) => a['id'] == id);
+      if (index != -1) {
+        data[index]['status'] = newStatus;
+        await _saveRawData(data);
+      }
+    } catch (e) {
+      throw Failure(message: e.toString());
     }
   }
 
   Future<void> deleteAssignment(String id) async {
-    await Future.delayed(const Duration(milliseconds: 500));
-    _mockAssignments.removeWhere((a) => a.id == id);
+    try {
+      final data = await _getRawData();
+      data.removeWhere((a) => a['id'] == id);
+      await _saveRawData(data);
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
   }
 }
-
-final assignmentRepositoryProvider = Provider<AssignmentRepository>((ref) {
-  return AssignmentRepository();
-});

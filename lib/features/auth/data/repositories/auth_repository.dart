@@ -1,46 +1,46 @@
-import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/network/api_client.dart';
 import '../models/user_model.dart';
 import '../../../../core/error/failure.dart';
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  final dio = ref.watch(apiClientProvider);
-  return AuthRepository(dio);
+  return AuthRepository();
 });
 
 class AuthRepository {
-  final Dio _dio;
-
-  AuthRepository(this._dio);
+  AuthRepository();
 
   Future<({String token, UserModel user})> login(String email, String password) async {
     try {
-      final response = await _dio.post('/auth/login', data: {
-        'email': email,
-        'password': password,
-      });
+      await Future.delayed(const Duration(milliseconds: 500)); // Simulate network
 
-      final data = response.data;
-      final token = data['token'] as String;
-      final user = UserModel.fromJson(data['user'] as Map<String, dynamic>);
+      // Simple mock logic for local testing without Dio intercepts
+      if (email.isEmpty || password.isEmpty) {
+        throw const Failure(message: 'Email and password are required', statusCode: 401);
+      }
+      
+      // Determine role from email for testing
+      String role = 'admin';
+      if (email.contains('teacher')) role = 'teacher';
+      if (email.contains('parent')) role = 'parent';
+      if (email.contains('student')) role = 'student';
+
+      final user = UserModel(
+        id: 'u_${DateTime.now().millisecondsSinceEpoch}',
+        name: email.split('@')[0].replaceAll('.', ' '),
+        email: email,
+        role: role,
+      );
+
+      final token = 'mock_jwt_token_${DateTime.now().millisecondsSinceEpoch}';
 
       return (token: token, user: user);
-    } on DioException catch (e) {
-      if (e.response != null && e.response?.statusCode == 401) {
-        throw const Failure(message: 'Invalid email or password', statusCode: 401);
-      }
-      throw Failure(message: e.message ?? 'Network error occurred');
     } catch (e) {
+      if (e is Failure) rethrow;
       throw Failure(message: e.toString());
     }
   }
 
   Future<void> logout() async {
-    try {
-      await _dio.post('/auth/logout');
-    } catch (_) {
-      // Ignore errors on logout
-    }
+    await Future.delayed(const Duration(milliseconds: 200));
   }
 }

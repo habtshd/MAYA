@@ -1,102 +1,171 @@
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/academic_models.dart';
+import '../../../../core/error/failure.dart';
+import '../../../../core/network/mock_academics_data.dart';
 
 final academicsRepositoryProvider = Provider<AcademicsRepository>((ref) {
   return AcademicsRepository();
 });
 
 class AcademicsRepository {
-  final List<AcademicYear> _years = [
-    AcademicYear(
-      id: 'AY-26-27',
-      name: '2026 / 2027',
-      startDate: DateTime(2026, 8, 15),
-      endDate: DateTime(2027, 6, 15),
-      isActive: true,
-    ),
-    AcademicYear(
-      id: 'AY-25-26',
-      name: '2025 / 2026',
-      startDate: DateTime(2025, 8, 15),
-      endDate: DateTime(2026, 6, 15),
-      isActive: false,
-    ),
-  ];
-  
-  final List<AcademicTerm> _terms = [
-    AcademicTerm(id: 'T1-AY-26-27', yearId: 'AY-26-27', name: 'Term 1', startDate: DateTime(2026, 8, 15), endDate: DateTime(2026, 12, 15)),
-    AcademicTerm(id: 'T2-AY-26-27', yearId: 'AY-26-27', name: 'Term 2', startDate: DateTime(2027, 1, 10), endDate: DateTime(2027, 3, 30)),
-    AcademicTerm(id: 'T3-AY-26-27', yearId: 'AY-26-27', name: 'Term 3', startDate: DateTime(2027, 4, 15), endDate: DateTime(2027, 6, 15)),
-  ];
+  AcademicsRepository();
 
-  final List<CurriculumModel> _curricula = [
-    CurriculumModel(
-      id: 'CUR-INT',
-      name: 'International Curriculum',
-      description: 'Global standard curriculum focusing on inquiry-based learning.',
-      supportedGrades: ['Early Years', '1', '2', '3', '4', '5', '6', '7', '8'],
-      subjectCount: 24,
-    ),
-    CurriculumModel(
-      id: 'CUR-IGCSE',
-      name: 'IGCSE & A-Levels',
-      description: 'British academic curriculum offering specialized subjects for senior students.',
-      supportedGrades: ['9', '10', '11', '12'],
-      subjectCount: 18,
-    ),
-  ];
-
-  final List<GradeLevelModel> _grades = [
-    GradeLevelModel(id: 'G1', name: 'Grade 1', code: 'G1', section: 'Primary', curriculum: 'International Curriculum', ageRange: '6-7'),
-    GradeLevelModel(id: 'G2', name: 'Grade 2', code: 'G2', section: 'Primary', curriculum: 'International Curriculum', ageRange: '7-8'),
-  ];
-
-  final List<AcademicSubject> _subjects = [
-    AcademicSubject(id: 'SUB-M1', code: 'MATH-01', name: 'Primary Mathematics', department: 'Mathematics', gradeLevels: ['1', '2', '3', '4', '5'], teacherCount: 6, classCount: 12, assessmentType: 'Mixed'),
-    AcademicSubject(id: 'SUB-E1', code: 'ENG-01', name: 'Primary English', department: 'English', gradeLevels: ['1', '2', '3', '4', '5'], teacherCount: 8, classCount: 12, assessmentType: 'Coursework'),
-  ];
-  
-  final List<AcademicAssessment> _assessments = [
-    AcademicAssessment(id: 'A-1', title: 'Mid-Term Math Exam', type: 'Midterm', subject: 'Primary Mathematics', gradeLevel: 'Grade 1', className: '1A', date: DateTime.now().add(const Duration(days: 14)), teacher: 'Mr. Rivera', status: 'Upcoming'),
-  ];
-
-  final List<GradingScale> _gradingScales = [
-    GradingScale(grade: 'A', minPercentage: 90, maxPercentage: 100, gpa: '4.0', description: 'Excellent'),
-    GradingScale(grade: 'B', minPercentage: 80, maxPercentage: 89, gpa: '3.0', description: 'Good'),
-    GradingScale(grade: 'C', minPercentage: 70, maxPercentage: 79, gpa: '2.0', description: 'Satisfactory'),
-  ];
-
-  final List<SubjectPerformance> _performance = [
-    SubjectPerformance(id: 'P-1', subjectName: 'Mathematics', gradeLevel: 'Grade 6', className: '6A', averageScore: 84.5, studentsAssessed: 24, totalStudents: 25, completionRate: 0.96, trend: 'Improving'),
-  ];
-
-  Future<List<AcademicYear>> getAcademicYears() async => _years;
-  Future<void> addAcademicYear(AcademicYear year) async {
-    if (year.isActive) {
-      for (var i = 0; i < _years.length; i++) {
-        _years[i] = AcademicYear(id: _years[i].id, name: _years[i].name, startDate: _years[i].startDate, endDate: _years[i].endDate, isActive: false);
-      }
+  Future<List<Map<String, dynamic>>> _getRawData(String key, List<Map<String, dynamic>> mockSeed) async {
+    final prefs = await SharedPreferences.getInstance();
+    String? raw = prefs.getString(key);
+    if (raw == null) {
+      await prefs.setString(key, jsonEncode(mockSeed));
+      raw = prefs.getString(key);
     }
-    _years.add(year);
+    return (jsonDecode(raw!) as List).cast<Map<String, dynamic>>();
   }
 
-  Future<List<AcademicTerm>> getTerms(String yearId) async => _terms.where((t) => t.yearId == yearId).toList();
-  Future<void> addTerm(AcademicTerm term) async => _terms.add(term);
+  Future<void> _saveRawData(String key, List<Map<String, dynamic>> data) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(key, jsonEncode(data));
+  }
 
-  Future<List<CurriculumModel>> getCurricula(String yearId) async => _curricula;
-  Future<void> addCurriculum(CurriculumModel curriculum) async => _curricula.add(curriculum);
+  Future<List<AcademicYear>> getAcademicYears() async {
+    try {
+      final data = await _getRawData('academics_years', mockAcademicYears);
+      return data.map((x) => AcademicYear.fromJson(x)).toList();
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
+  }
 
-  Future<List<GradeLevelModel>> getGradeLevels(String yearId) async => _grades;
-  Future<void> addGradeLevel(GradeLevelModel grade) async => _grades.add(grade);
+  Future<void> addAcademicYear(AcademicYear year) async {
+    try {
+      final data = await _getRawData('academics_years', mockAcademicYears);
+      data.add(year.toJson());
+      await _saveRawData('academics_years', data);
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
+  }
 
-  Future<List<AcademicSubject>> getSubjects(String yearId) async => _subjects;
-  Future<void> addSubject(AcademicSubject subject) async => _subjects.add(subject);
+  Future<List<AcademicTerm>> getTerms(String yearId) async {
+    try {
+      final data = await _getRawData('academics_terms', mockAcademicTerms);
+      return data.where((t) => t['yearId'] == yearId).map((x) => AcademicTerm.fromJson(x)).toList();
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
+  }
 
-  Future<List<AcademicAssessment>> getAssessments(String yearId, String termId) async => _assessments;
-  Future<void> addAssessment(AcademicAssessment assessment) async => _assessments.add(assessment);
+  Future<void> addTerm(AcademicTerm term) async {
+    try {
+      final data = await _getRawData('academics_terms', mockAcademicTerms);
+      data.add(term.toJson());
+      await _saveRawData('academics_terms', data);
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
+  }
 
-  Future<List<GradingScale>> getGradingScales() async => _gradingScales;
-  Future<void> addGradingScale(GradingScale scale) async => _gradingScales.add(scale);
+  Future<List<CurriculumModel>> getCurricula(String yearId) async {
+    try {
+      final data = await _getRawData('academics_curricula', mockCurricula);
+      return data.map((x) => CurriculumModel.fromJson(x)).toList();
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
+  }
 
-  Future<List<SubjectPerformance>> getPerformance(String yearId, String termId) async => _performance;
+  Future<void> addCurriculum(CurriculumModel curriculum) async {
+    try {
+      final data = await _getRawData('academics_curricula', mockCurricula);
+      data.add(curriculum.toJson());
+      await _saveRawData('academics_curricula', data);
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
+  }
+
+  Future<List<GradeLevelModel>> getGradeLevels(String yearId) async {
+    try {
+      final data = await _getRawData('academics_grade_levels', mockGradeLevels);
+      return data.map((x) => GradeLevelModel.fromJson(x)).toList();
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
+  }
+
+  Future<void> addGradeLevel(GradeLevelModel grade) async {
+    try {
+      final data = await _getRawData('academics_grade_levels', mockGradeLevels);
+      data.add(grade.toJson());
+      await _saveRawData('academics_grade_levels', data);
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
+  }
+
+  Future<List<AcademicSubject>> getSubjects(String yearId) async {
+    try {
+      final data = await _getRawData('academics_subjects', mockAcademicSubjects);
+      return data.map((x) => AcademicSubject.fromJson(x)).toList();
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
+  }
+
+  Future<void> addSubject(AcademicSubject subject) async {
+    try {
+      final data = await _getRawData('academics_subjects', mockAcademicSubjects);
+      data.add(subject.toJson());
+      await _saveRawData('academics_subjects', data);
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
+  }
+
+  Future<List<AcademicAssessment>> getAssessments(String yearId, String termId) async {
+    try {
+      final data = await _getRawData('academics_assessments', mockAcademicAssessments);
+      return data.map((x) => AcademicAssessment.fromJson(x)).toList();
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
+  }
+
+  Future<void> addAssessment(AcademicAssessment assessment) async {
+    try {
+      final data = await _getRawData('academics_assessments', mockAcademicAssessments);
+      data.add(assessment.toJson());
+      await _saveRawData('academics_assessments', data);
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
+  }
+
+  Future<List<GradingScale>> getGradingScales() async {
+    try {
+      final data = await _getRawData('academics_grading_scales', mockGradingScales);
+      return data.map((x) => GradingScale.fromJson(x)).toList();
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
+  }
+
+  Future<void> addGradingScale(GradingScale scale) async {
+    try {
+      final data = await _getRawData('academics_grading_scales', mockGradingScales);
+      data.add(scale.toJson());
+      await _saveRawData('academics_grading_scales', data);
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
+  }
+
+  Future<List<SubjectPerformance>> getPerformance(String yearId, String termId) async {
+    try {
+      final data = await _getRawData('academics_performance', mockSubjectPerformance);
+      return data.map((x) => SubjectPerformance.fromJson(x)).toList();
+    } catch (e) {
+      throw Failure(message: e.toString());
+    }
+  }
 }

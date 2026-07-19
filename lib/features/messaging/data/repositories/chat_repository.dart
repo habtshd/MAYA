@@ -1,29 +1,52 @@
 import 'dart:convert';
-import 'package:dio/dio.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
-import '../../../../core/network/api_client.dart';
 import '../models/message_model.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/storage/secure_storage_service.dart';
+import '../../../../core/network/mock_data.dart';
 
 final chatRepositoryProvider = Provider<ChatRepository>((ref) {
-  final dio = ref.watch(apiClientProvider);
   final storage = ref.watch(secureStorageProvider);
-  return ChatRepository(dio, storage);
+  return ChatRepository(storage);
 });
 
 class ChatRepository {
-  final Dio _dio;
   final SecureStorageService _storage;
   WebSocketChannel? _channel;
 
-  ChatRepository(this._dio, this._storage);
+  ChatRepository(this._storage);
+
+  Future<List<Map<String, dynamic>>> _getRawRooms() async {
+    final prefs = await SharedPreferences.getInstance();
+    String? raw = prefs.getString('chat_rooms_data');
+    if (raw == null) {
+      await prefs.setString('chat_rooms_data', jsonEncode(mockChatRoomsList));
+      raw = prefs.getString('chat_rooms_data');
+    }
+    return (jsonDecode(raw!) as List).cast<Map<String, dynamic>>();
+  }
+
+  Future<Map<String, List<dynamic>>> _getRawMessagesMap() async {
+    final prefs = await SharedPreferences.getInstance();
+    String? raw = prefs.getString('chat_messages_data');
+    if (raw == null) {
+      await prefs.setString('chat_messages_data', jsonEncode(mockChatMessagesMap));
+      raw = prefs.getString('chat_messages_data');
+    }
+    return (jsonDecode(raw!) as Map<String, dynamic>).map((k, v) => MapEntry(k, v as List));
+  }
+
+  Future<void> _saveRawMessagesMap(Map<String, List<dynamic>> map) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('chat_messages_data', jsonEncode(map));
+  }
 
   Future<List<ChatRoom>> getRooms() async {
     try {
-      final response = await _dio.get('/messages/rooms');
-      return (response.data as List).map((x) => ChatRoom.fromJson(x)).toList();
+      final data = await _getRawRooms();
+      return data.map((x) => ChatRoom.fromJson(x)).toList();
     } catch (e) {
       throw Failure(message: e.toString());
     }
@@ -31,8 +54,9 @@ class ChatRepository {
 
   Future<List<ChatMessage>> getMessages(String roomId) async {
     try {
-      final response = await _dio.get('/messages/$roomId');
-      return (response.data as List).map((x) => ChatMessage.fromJson(x)).toList();
+      final map = await _getRawMessagesMap();
+      final messages = map[roomId] ?? [];
+      return messages.map((x) => ChatMessage.fromJson(x as Map<String, dynamic>)).toList();
     } catch (e) {
       throw Failure(message: e.toString());
     }
@@ -40,7 +64,23 @@ class ChatRepository {
 
   Future<void> sendMessage(String roomId, String text) async {
     try {
-      await _dio.post('/messages/$roomId', data: {'text': text});
+      final map = await _getRawMessagesMap();
+      
+      final newMessage = {
+        'id': 'msg${DateTime.now().millisecondsSinceEpoch}',
+        'roomId': roomId,
+        'sender': 'CurrentUser', // Local mock sender
+        'text': text,
+        'timestamp': 'Just now',
+        'read': true,
+      };
+
+      if (!map.containsKey(roomId)) {
+        map[roomId] = [];
+      }
+      map[roomId]!.add(newMessage);
+      
+      await _saveRawMessagesMap(map);
     } catch (e) {
       throw Failure(message: e.toString());
     }

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../providers/timetable_provider.dart';
 import '../../data/models/timetable_model.dart';
+import '../widgets/add_session_dialog.dart';
 
 class TimetableScreen extends ConsumerWidget {
   const TimetableScreen({super.key});
@@ -26,7 +27,7 @@ class TimetableScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _buildHeader(theme, isMobile),
+                      _buildHeader(context, theme, isMobile),
                       const SizedBox(height: 24),
                       _buildFilters(ref, theme, isMobile),
                       const SizedBox(height: 24),
@@ -43,7 +44,7 @@ class TimetableScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildHeader(ThemeData theme, bool isMobile) {
+  Widget _buildHeader(BuildContext context, ThemeData theme, bool isMobile) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -68,7 +69,12 @@ class TimetableScreen extends ConsumerWidget {
               ),
               const SizedBox(width: 12),
               ElevatedButton.icon(
-                onPressed: () {}, // Future: Add Session Wizard
+                onPressed: () {
+                  showDialog(
+                    context: context,
+                    builder: (context) => const AddSessionDialog(),
+                  );
+                },
                 icon: const Icon(Icons.add),
                 label: const Text('Add Session'),
                 style: ElevatedButton.styleFrom(

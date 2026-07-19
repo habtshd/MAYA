@@ -3,17 +3,40 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../providers/staff_provider.dart';
+import '../widgets/staff_documents_tab.dart';
 
-class StaffProfileScreen extends ConsumerWidget {
+class StaffProfileScreen extends ConsumerStatefulWidget {
   final String staffId;
 
   const StaffProfileScreen({super.key, required this.staffId});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<StaffProfileScreen> createState() => _StaffProfileScreenState();
+}
+
+class _StaffProfileScreenState extends ConsumerState<StaffProfileScreen>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 2, vsync: this);
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final staffList = ref.watch(staffProvider).staffList;
-    final staff = staffList.cast().firstWhere((s) => s.id == staffId, orElse: () => null);
+    final staff = staffList.cast().firstWhere(
+        (s) => s.id == widget.staffId,
+        orElse: () => null);
 
     if (staff == null) {
       return Scaffold(
@@ -30,28 +53,48 @@ class StaffProfileScreen extends ConsumerWidget {
           onPressed: () => context.pop(),
           tooltip: 'Back to Staff',
         ),
-        title: Text(staff.fullName, style: const TextStyle(fontWeight: FontWeight.bold)),
+        title: Text(staff.fullName,
+            style: const TextStyle(fontWeight: FontWeight.bold)),
         backgroundColor: theme.cardColor,
         elevation: 0,
         actions: [
           IconButton(icon: const Icon(Icons.edit_outlined), onPressed: () {}),
         ],
+        bottom: TabBar(
+          controller: _tabController,
+          indicatorColor: AppTheme.primaryColor,
+          labelColor: AppTheme.primaryColor,
+          unselectedLabelColor: Colors.grey,
+          tabs: const [
+            Tab(icon: Icon(Icons.person_outline), text: 'Details'),
+            Tab(icon: Icon(Icons.folder_outlined), text: 'Documents'),
+          ],
+        ),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 800),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildHeaderCard(staff, theme),
-                const SizedBox(height: 32),
-                _buildDetailsCard(staff, theme),
-              ],
+      body: TabBarView(
+        controller: _tabController,
+        children: [
+          // Tab 1: Details
+          SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 800),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildHeaderCard(staff, theme),
+                    const SizedBox(height: 32),
+                    _buildDetailsCard(staff, theme),
+                  ],
+                ),
+              ),
             ),
           ),
-        ),
+
+          // Tab 2: Documents
+          StaffDocumentsTab(staffId: widget.staffId),
+        ],
       ),
     );
   }
@@ -69,36 +112,50 @@ class StaffProfileScreen extends ConsumerWidget {
           CircleAvatar(
             radius: 48,
             backgroundColor: AppTheme.primaryColor.withAlpha(25),
-            child: Text(staff.initials, style: const TextStyle(color: AppTheme.primaryColor, fontWeight: FontWeight.bold, fontSize: 36)),
+            child: Text(staff.initials,
+                style: const TextStyle(
+                    color: AppTheme.primaryColor,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 36)),
           ),
           const SizedBox(width: 32),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(staff.fullName, style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+                Text(staff.fullName,
+                    style: theme.textTheme.headlineMedium
+                        ?.copyWith(fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
-                Text('${staff.jobTitle} • ${staff.department}', style: theme.textTheme.titleMedium?.copyWith(color: Colors.grey)),
+                Text('${staff.jobTitle} • ${staff.department}',
+                    style: theme.textTheme.titleMedium
+                        ?.copyWith(color: Colors.grey)),
                 const SizedBox(height: 16),
                 Row(
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
-                        color: staff.status == 'active' ? Colors.green.withAlpha(20) : Colors.red.withAlpha(20),
+                        color: staff.status == 'Active'
+                            ? Colors.green.withAlpha(20)
+                            : Colors.red.withAlpha(20),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
                         staff.status.toUpperCase(),
                         style: TextStyle(
-                          color: staff.status == 'active' ? Colors.green : Colors.red,
+                          color: staff.status == 'Active'
+                              ? Colors.green
+                              : Colors.red,
                           fontWeight: FontWeight.bold,
                           fontSize: 12,
                         ),
                       ),
                     ),
                     const SizedBox(width: 12),
-                    Text('ID: ${staff.id}', style: const TextStyle(fontWeight: FontWeight.w500)),
+                    Text('ID: ${staff.id}',
+                        style: const TextStyle(fontWeight: FontWeight.w500)),
                   ],
                 ),
               ],
@@ -129,7 +186,9 @@ class StaffProfileScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Employment Details', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Employment Details',
+              style: theme.textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const Divider(height: 32),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,9 +196,12 @@ class StaffProfileScreen extends ConsumerWidget {
               Expanded(
                 child: Column(
                   children: [
-                    _buildDetailRow('Email', staff.email, Icons.email_outlined),
-                    _buildDetailRow('Phone', staff.phone, Icons.phone_outlined),
-                    _buildDetailRow('Location', staff.workLocation, Icons.location_on_outlined),
+                    _buildDetailRow(
+                        'Email', staff.email, Icons.email_outlined),
+                    _buildDetailRow(
+                        'Phone', staff.phone, Icons.phone_outlined),
+                    _buildDetailRow('Location', staff.workLocation,
+                        Icons.location_on_outlined),
                   ],
                 ),
               ),
@@ -147,9 +209,12 @@ class StaffProfileScreen extends ConsumerWidget {
               Expanded(
                 child: Column(
                   children: [
-                    _buildDetailRow('Date Joined', staff.dateJoined, Icons.calendar_today_outlined),
-                    _buildDetailRow('Status', staff.employmentStatus, Icons.work_outline),
-                    _buildDetailRow('Department', staff.department, Icons.business_outlined),
+                    _buildDetailRow('Date Joined', staff.dateJoined,
+                        Icons.calendar_today_outlined),
+                    _buildDetailRow('Employment Status',
+                        staff.employmentStatus, Icons.work_outline),
+                    _buildDetailRow(
+                        'Department', staff.department, Icons.business_outlined),
                   ],
                 ),
               ),
@@ -171,8 +236,12 @@ class StaffProfileScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(label, style: const TextStyle(color: Colors.grey, fontSize: 12)),
-                Text(value, style: const TextStyle(fontWeight: FontWeight.w500)),
+                Text(label,
+                    style:
+                        const TextStyle(color: Colors.grey, fontSize: 12)),
+                Text(value,
+                    style:
+                        const TextStyle(fontWeight: FontWeight.w500)),
               ],
             ),
           ),

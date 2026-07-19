@@ -1,158 +1,39 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../students/presentation/providers/student_provider.dart';
-import '../../../teachers/presentation/providers/teacher_provider.dart';
 import '../../data/models/class_model.dart';
+import '../../data/repositories/class_repository.dart';
 
 final classesProvider =
     StateNotifierProvider<ClassesNotifier, AsyncValue<List<ClassModel>>>((ref) {
-  return ClassesNotifier(ref);
+  final repository = ref.watch(classRepositoryProvider);
+  return ClassesNotifier(repository);
 });
 
 class ClassesNotifier extends StateNotifier<AsyncValue<List<ClassModel>>> {
-  final Ref ref;
-  List<ClassModel> _derivedClasses = [];
-  final List<ClassModel> _addedClasses = [];
+  final ClassRepository _repository;
 
-  ClassesNotifier(this.ref) : super(const AsyncValue.loading()) {
-    // Listen to changes in dependencies to regenerate derived classes
-    ref.listen(studentsProvider, (_, __) => _deriveClasses());
-    ref.listen(teachersProvider, (_, __) => _deriveClasses());
-    _deriveClasses();
+  ClassesNotifier(this._repository) : super(const AsyncValue.loading()) {
+    fetchClasses();
   }
 
-  void _deriveClasses() {
-    final studentsState = ref.read(studentsProvider);
-    final teachersState = ref.read(teachersProvider);
-
-    if (teachersState.value == null) {
-      return;
+  Future<void> fetchClasses() async {
+    state = const AsyncValue.loading();
+    try {
+      final classes = await _repository.getClasses();
+      state = AsyncValue.data(classes);
+    } catch (e, st) {
+      state = AsyncValue.error(e, st);
     }
-
-    final Map<String, ClassModel> classesMap = {};
-
-    // First, derive classes from students
-    for (final student in studentsState.students) {
-      final grade = student.grade;
-      final sectionChar = student.section;
-      final className = grade.contains('Years')
-          ? '$grade $sectionChar'
-          : 'Grade $grade$sectionChar';
-
-      String academicSection = 'Primary';
-      if (grade.contains('Early')) {
-        academicSection = 'Early Years';
-      } else {
-        final gNum = int.tryParse(grade);
-        if (gNum != null) {
-          if (gNum <= 5) {
-            academicSection = 'Primary';
-          } else if (gNum <= 8)
-            academicSection = 'Middle School';
-          else
-            academicSection = 'High School';
-        }
-      }
-
-      if (!classesMap.containsKey(className)) {
-        classesMap[className] = ClassModel(
-          id: 'C-${className.hashCode.abs()}',
-          className: className,
-          classCode: 'G$grade-$sectionChar-2026',
-          gradeLevel: grade.contains('Years') ? grade : 'Grade $grade',
-          section: academicSection,
-          academicYear: student.academicYear,
-          teachers: [],
-          studentCount: 0,
-          capacity: 30,
-          room: student.homeroom,
-          subjects: [],
-        );
-      }
-
-      final existing = classesMap[className]!;
-      classesMap[className] = ClassModel(
-        id: existing.id,
-        className: existing.className,
-        classCode: existing.classCode,
-        gradeLevel: existing.gradeLevel,
-        section: existing.section,
-        academicYear: existing.academicYear,
-        teachers: existing.teachers,
-        studentCount: existing.studentCount + 1,
-        capacity: existing.capacity,
-        room: existing.room,
-        subjects: existing.subjects,
-      );
-    }
-
-    // Second, assign teachers and subjects to derived classes
-    for (final teacher in teachersState.value!) {
-      for (final classKey in classesMap.keys) {
-        final existingClass = classesMap[classKey]!;
-
-        bool matchesGrade = false;
-        for (final g in teacher.gradeLevels) {
-          if (existingClass.gradeLevel.contains(g)) {
-            matchesGrade = true;
-            break;
-          }
-        }
-
-        if (matchesGrade &&
-            (teacher.id.hashCode ^ existingClass.id.hashCode) % 2 == 0) {
-          final teacherExists =
-              existingClass.teachers.any((t) => t.id == teacher.id);
-          List<ClassTeacherInfo> updatedTeachers =
-              List.from(existingClass.teachers);
-          if (!teacherExists) {
-            updatedTeachers.add(ClassTeacherInfo(
-              id: teacher.id,
-              name: teacher.fullName,
-              role: 'Teacher',
-              avatarUrl: teacher.avatarUrl,
-            ));
-          }
-
-          List<String> updatedSubjects = List.from(existingClass.subjects);
-          for (final subject in teacher.subjectsTaught) {
-            if (!updatedSubjects.contains(subject)) {
-              updatedSubjects.add(subject);
-            }
-          }
-
-          classesMap[classKey] = ClassModel(
-            id: existingClass.id,
-            className: existingClass.className,
-            classCode: existingClass.classCode,
-            gradeLevel: existingClass.gradeLevel,
-            section: existingClass.section,
-            academicYear: existingClass.academicYear,
-            teachers: updatedTeachers,
-            studentCount: existingClass.studentCount,
-            capacity: existingClass.capacity,
-            room: existingClass.room,
-            subjects: updatedSubjects,
-          );
-        }
-      }
-    }
-
-    _derivedClasses = classesMap.values.toList();
-    _updateState();
-  }
-
-  void _updateState() {
-    final combined = [..._derivedClasses, ..._addedClasses];
-    combined.sort((a, b) => a.className.compareTo(b.className));
-    state = AsyncValue.data(combined);
   }
 
   Future<void> addClass(ClassModel newClass) async {
+    final prevState = state;
     state = const AsyncValue.loading();
-    // Simulate API delay
-    await Future.delayed(const Duration(milliseconds: 600));
-    _addedClasses.add(newClass);
-    _updateState();
+    try {
+      final createdClass = await _repository.createClass(newClass.toJson());
+      state = AsyncValue.data([...?prevState.value, createdClass]);
+    } catch (e, st) {
+      state = AsyncValue.error(e, st);
+    }
   }
 }
 

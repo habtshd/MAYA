@@ -3,9 +3,38 @@ import '../../data/models/teacher_model.dart';
 import '../../data/repositories/teacher_repository.dart';
 
 
-final teachersProvider = FutureProvider<List<Teacher>>((ref) async {
+class TeachersNotifier extends StateNotifier<AsyncValue<List<Teacher>>> {
+  final TeacherRepository _repository;
+
+  TeachersNotifier(this._repository) : super(const AsyncValue.loading()) {
+    fetchTeachers();
+  }
+
+  Future<void> fetchTeachers() async {
+    state = const AsyncValue.loading();
+    try {
+      final teachers = await _repository.getTeachers();
+      state = AsyncValue.data(teachers);
+    } catch (e, st) {
+      state = AsyncValue.error(e, st);
+    }
+  }
+
+  Future<void> addTeacher(Map<String, dynamic> data) async {
+    final prevState = state;
+    state = const AsyncValue.loading();
+    try {
+      final newTeacher = await _repository.addTeacher(data);
+      state = AsyncValue.data([newTeacher, ...?prevState.value]);
+    } catch (e, st) {
+      state = AsyncValue.error(e, st);
+    }
+  }
+}
+
+final teachersProvider = StateNotifierProvider<TeachersNotifier, AsyncValue<List<Teacher>>>((ref) {
   final repository = ref.read(teacherRepositoryProvider);
-  return repository.getTeachers();
+  return TeachersNotifier(repository);
 });
 
 class TeacherDetailsState {
