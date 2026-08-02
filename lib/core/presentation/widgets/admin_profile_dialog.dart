@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../features/auth/presentation/providers/auth_provider.dart';
 
 void showAdminProfileDialog(BuildContext context) {
   showDialog(
@@ -7,7 +9,7 @@ void showAdminProfileDialog(BuildContext context) {
   );
 }
 
-class AdminProfileDialog extends StatelessWidget {
+class AdminProfileDialog extends ConsumerWidget {
   const AdminProfileDialog({super.key});
 
   Widget _buildOptionTile(
@@ -59,7 +61,7 @@ class AdminProfileDialog extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
 
     void showFeedback(String option) {
@@ -308,7 +310,10 @@ class AdminProfileDialog extends StatelessWidget {
                   Row(
                     children: [
                       TextButton.icon(
-                        onPressed: () => showFeedback('Sign Out'),
+                        onPressed: () {
+                          Navigator.pop(context);
+                          ref.read(authProvider.notifier).logout();
+                        },
                         icon: const Icon(Icons.logout_rounded,
                             size: 18, color: Colors.redAccent),
                         label: const Text('Sign Out',
