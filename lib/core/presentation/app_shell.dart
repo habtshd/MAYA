@@ -5,7 +5,7 @@ import 'package:maya_flutter/shared/widgets/premium_ai_button.dart';
 import 'package:maya_flutter/core/theme/theme_provider.dart';
 import 'package:maya_flutter/shared/features/notifications/presentation/widgets/notification_bell.dart';
 import 'package:maya_flutter/core/presentation/widgets/admin_profile_dialog.dart';
-import 'package:maya_flutter/portal/menu/sidebar/admin_sidebar.dart';
+import 'package:maya_flutter/shared/menu/sidebar.dart';
 
 class AppShell extends ConsumerWidget {
   final Widget child;
@@ -134,7 +134,7 @@ class AppShell extends ConsumerWidget {
       body: isDesktop
           ? Row(
               children: [
-                const AdminSidebar(),
+                const PortalSidebar(),
                 Expanded(child: child),
               ],
             )
@@ -411,5 +411,3 @@ class AppShell extends ConsumerWidget {
     );
   }
 }
-
-

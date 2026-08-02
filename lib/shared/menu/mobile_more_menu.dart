@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:maya_flutter/shared/features/auth/presentation/providers/auth_provider.dart';
 
-class MobileMoreMenuScreen extends StatelessWidget {
+class MobileMoreMenuScreen extends ConsumerWidget {
   const MobileMoreMenuScreen({super.key});
 
   Widget _buildSectionHeader(BuildContext context, String title) {
@@ -34,7 +36,7 @@ class MobileMoreMenuScreen extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
 
     return Scaffold(
@@ -69,6 +71,26 @@ class MobileMoreMenuScreen extends StatelessWidget {
           const Divider(height: 1),
           _buildSectionHeader(context, 'MAYAAI'),
           _buildMenuItem(context, customIcon: Transform.translate(offset: const Offset(0, 5.0), child: SizedBox(width: 24, height: 24, child: Transform.scale(scale: 2.8, child: Image.asset('assets/images/mayaai_logo.png', filterQuality: FilterQuality.high, isAntiAlias: true)))), title: 'MayaAI', route: '/maya-ai'),
+          
+          const Divider(height: 1),
+          const SizedBox(height: 16),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: ElevatedButton.icon(
+              onPressed: () {
+                final router = GoRouter.of(context);
+                ref.read(authProvider.notifier).logout();
+                router.go('/login');
+              },
+              icon: const Icon(Icons.logout_rounded, color: Colors.white),
+              label: const Text('Sign Out', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.redAccent,
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              ),
+            ),
+          ),
           
           const SizedBox(height: 32),
         ],
