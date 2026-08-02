@@ -280,12 +280,13 @@ class _AddClassScreenState extends ConsumerState<AddClassScreen> {
     List<String> gradeOptions = [];
     if (state.section == 'Early Years') {
       gradeOptions = ['FS1', 'FS2', 'Year 1'];
-    } else if (state.section == 'Primary')
+    } else if (state.section == 'Primary') {
       gradeOptions = ['Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5'];
-    else if (state.section == 'Middle School')
+    } else if (state.section == 'Middle School') {
       gradeOptions = ['Grade 6', 'Grade 7', 'Grade 8'];
-    else if (state.section == 'High School')
+    } else if (state.section == 'High School') {
       gradeOptions = ['Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'];
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

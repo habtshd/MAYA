@@ -124,8 +124,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         final role = authState.user!.role.toLowerCase();
         final path = state.uri.path;
 
-        if (isUnauthorizedRoute)
+        if (isUnauthorizedRoute) {
           return null; // Always allow viewing the unauthorized screen if logged in
+        }
 
         // Admin has full access
         if (role == 'admin') return null;

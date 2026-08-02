@@ -36,7 +36,6 @@ class _AcademicsScreenState extends ConsumerState<AcademicsScreen>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDesktop = MediaQuery.of(context).size.width >= 1024;
     final isMobile = MediaQuery.of(context).size.width < 768;
 
     return Scaffold(

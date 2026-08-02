@@ -62,7 +62,7 @@ class Step2Family extends ConsumerWidget {
                     context, notifier, theme, guardians);
               }
               return _buildGuardianCard(
-                  context, guardians[index], index, notifier, theme);
+                  context, guardians[index], index, notifier, theme, guardians);
             },
           ),
       ],
@@ -133,7 +133,7 @@ class Step2Family extends ConsumerWidget {
   }
 
   Widget _buildGuardianCard(BuildContext context, Guardian g, int index,
-      AddStudentNotifier notifier, ThemeData theme) {
+      AddStudentNotifier notifier, ThemeData theme, List<Guardian> guardians) {
     return Container(
       decoration: BoxDecoration(
         color: theme.cardColor,
@@ -227,12 +227,12 @@ class Step2Family extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 TextButton(
-                  onPressed: () => _showGuardianModal(context, notifier, notifier.state.draft.student.guardians, guardianToEdit: g, editIndex: index),
+                  onPressed: () => _showGuardianModal(context, notifier, guardians, guardianToEdit: g, editIndex: index),
                   child: const Text('Edit'),
                 ),
                 TextButton(
                   onPressed: () {
-                    final current = notifier.state.draft.student.guardians;
+                    final current = guardians;
                     final updated = List<Guardian>.from(current)
                       ..removeAt(index);
                     notifier.updateStudentField(guardians: updated);

@@ -123,15 +123,18 @@ class TimetableScreen extends ConsumerWidget {
                   ref.read(timetableViewModeProvider.notifier).state =
                       modes[index];
                   // Reset selected entity with a default for each mode
-                  if (modes[index] == 'Class')
+                  if (modes[index] == 'Class') {
                     ref.read(timetableSelectedEntityProvider.notifier).state =
                         'Grade 6A';
-                  if (modes[index] == 'Teacher')
+                  }
+                  if (modes[index] == 'Teacher') {
                     ref.read(timetableSelectedEntityProvider.notifier).state =
                         'TCH-001';
-                  if (modes[index] == 'Room')
+                  }
+                  if (modes[index] == 'Room') {
                     ref.read(timetableSelectedEntityProvider.notifier).state =
                         'Room 101';
+                  }
                 },
                 borderRadius: BorderRadius.circular(8),
                 constraints: const BoxConstraints(minHeight: 36, minWidth: 80),

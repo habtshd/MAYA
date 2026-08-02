@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -26,7 +27,7 @@ class PushNotificationService {
 
   void _onSelectNotification(NotificationResponse details) {
     // Handle deep linking logic here
-    print('Notification tapped: ${details.payload}');
+    debugPrint('Notification tapped: ${details.payload}');
   }
 
   Future<void> requestPermissions() async {
@@ -41,7 +42,7 @@ class PushNotificationService {
 
   Future<void> registerDeviceToken() async {
     // Mock registration since there is no backend
-    print('Device registered for push notifications with mock token');
+    debugPrint('Device registered for push notifications with mock token');
   }
 
   Future<void> showLocalNotification({required String title, required String body}) async {

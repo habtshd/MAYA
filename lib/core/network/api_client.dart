@@ -662,9 +662,10 @@ final apiClientProvider = Provider<Dio>((ref) {
         final id = options.path.split('/').last;
         final book =
             mockLibraryBooks.firstWhere((b) => b['id'] == id, orElse: () => {});
-        if (book.isEmpty)
+        if (book.isEmpty) {
           return handler.reject(DioException(
               requestOptions: options, type: DioExceptionType.badResponse));
+        }
         return handler.resolve(
             Response(requestOptions: options, statusCode: 200, data: book));
       }

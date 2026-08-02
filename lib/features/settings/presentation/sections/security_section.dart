@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../data/repositories/settings_repository.dart';
 import '../widgets/settings_card.dart';
 
 class SecuritySection extends StatefulWidget {
@@ -15,8 +14,6 @@ class _SecuritySectionState extends State<SecuritySection> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final repo = SettingsRepository(null
-        as dynamic); // using mock data so we don't need real prefs here for UI display
     final sessions = [
       {
         'device': 'Chrome — Windows',
@@ -118,7 +115,7 @@ class _SecuritySectionState extends State<SecuritySection> {
                                 Text(val ? '2FA enabled.' : '2FA disabled.')),
                       );
                     },
-                    activeColor: const Color(0xFFDB8750),
+                    activeTrackColor: const Color(0xFFDB8750),
                   ),
                 ],
               ),

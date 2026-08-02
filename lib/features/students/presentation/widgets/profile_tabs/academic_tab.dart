@@ -12,10 +12,6 @@ class AcademicTab extends StatelessWidget {
     final student = details.student;
 
     // Simulate an insight
-    final mathGrade = details.grades.firstWhere(
-        (g) => g.subject == 'Mathematics',
-        orElse: () =>
-            GradeEntry(subject: 'Math', score: 0, letter: 'F', teacher: ''));
     const insight =
         "Mathematics performance improved by 14% over the last two terms.";
 

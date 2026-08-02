@@ -104,8 +104,6 @@ class DocumentsTab extends StatelessWidget {
             separatorBuilder: (_, __) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               final doc = documents[index];
-              final isExpired = doc.expirationDate != null &&
-                  doc.expirationDate!.contains('2024');
 
               return Container(
                 padding: const EdgeInsets.all(16),

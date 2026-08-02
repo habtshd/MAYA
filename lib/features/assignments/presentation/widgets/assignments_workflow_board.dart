@@ -12,7 +12,6 @@ class AssignmentsWorkflowBoard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(assignmentsProvider);
-    final theme = Theme.of(context);
     final assignments = ref.read(assignmentsProvider.notifier).filteredAssignments;
 
     if (state.isLoading && assignments.isEmpty) {

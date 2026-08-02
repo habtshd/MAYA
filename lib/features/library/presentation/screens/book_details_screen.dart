@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../providers/library_provider.dart';
 import '../../data/models/book_model.dart';
-import 'package:intl/intl.dart';
 
 class BookDetailsScreen extends ConsumerWidget {
   final String bookId;

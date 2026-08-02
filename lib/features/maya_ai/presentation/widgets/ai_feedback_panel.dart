@@ -38,6 +38,7 @@ class _AiFeedbackPanelState extends ConsumerState<AiFeedbackPanel> {
       });
     } catch (e) {
       setState(() => _isSubmitting = false);
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error submitting feedback: $e'), backgroundColor: Colors.red));
     }
   }

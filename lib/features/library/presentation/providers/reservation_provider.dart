@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/models/reservation_model.dart';
 import '../../data/repositories/library_repository.dart';
@@ -40,7 +41,7 @@ class ReservationNotifier
       });
     } catch (e) {
       // In a real app we might want to propagate this error back to the UI explicitly
-      print('Error reserving book: $e');
+      debugPrint('Error reserving book: $e');
     }
   }
 }

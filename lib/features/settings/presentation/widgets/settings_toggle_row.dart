@@ -73,7 +73,7 @@ class SettingsToggleRow extends StatelessWidget {
           Switch.adaptive(
             value: value,
             onChanged: enabled ? onChanged : null,
-            activeColor: activeColor,
+            activeTrackColor: activeColor,
           ),
         ],
       ),

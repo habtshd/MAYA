@@ -962,7 +962,6 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen>
     String selectedType = initialType ?? 'Academic';
     String selectedGrade = 'All Grades';
     final titleController = TextEditingController(text: initialTitle ?? '');
-    final theme = Theme.of(context);
 
     showDialog(
       context: context,
