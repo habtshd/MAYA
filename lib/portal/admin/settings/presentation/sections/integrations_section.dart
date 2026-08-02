@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../providers/settings_provider.dart';
-import '../widgets/settings_card.dart';
+import 'package:maya_flutter/portal/admin/settings/presentation/providers/settings_provider.dart';
+import 'package:maya_flutter/portal/admin/settings/presentation/widgets/settings_card.dart';
 
 class IntegrationsSection extends ConsumerWidget {
   const IntegrationsSection({super.key});

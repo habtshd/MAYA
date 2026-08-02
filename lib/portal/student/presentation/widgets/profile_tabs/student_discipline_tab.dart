@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import '../../../../discipline/presentation/providers/discipline_provider.dart';
+import 'package:maya_flutter/portal/teacher/discipline/presentation/providers/discipline_provider.dart';
 
 class StudentDisciplineTab extends ConsumerWidget {
   final String studentId;

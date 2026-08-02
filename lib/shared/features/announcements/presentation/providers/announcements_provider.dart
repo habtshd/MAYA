@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/announcement_model.dart';
-import '../../data/repositories/announcements_repository.dart';
+import 'package:maya_flutter/shared/features/announcements/data/models/announcement_model.dart';
+import 'package:maya_flutter/shared/features/announcements/data/repositories/announcements_repository.dart';
 
 class AnnouncementsState {
   final List<Announcement> announcements;

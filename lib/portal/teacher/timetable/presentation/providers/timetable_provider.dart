@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/timetable_model.dart';
-import '../../data/repositories/timetable_repository.dart';
+import 'package:maya_flutter/portal/teacher/timetable/data/models/timetable_model.dart';
+import 'package:maya_flutter/portal/teacher/timetable/data/repositories/timetable_repository.dart';
 
 class TimetableState {
   final bool isLoading;

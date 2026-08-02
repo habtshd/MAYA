@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/meal_plan_model.dart';
-import '../../../../core/network/mock_canteen_data.dart';
+import 'package:maya_flutter/portal/operations/canteen/data/models/meal_plan_model.dart';
+import 'package:maya_flutter/core/network/mock_canteen_data.dart';
 
 class CanteenRepository {
   static const String _mealPlansKey = 'canteen_meal_plans_data';

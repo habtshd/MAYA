@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../widgets/announcements_broadcast_header.dart';
-import '../widgets/announcements_publishing_feed.dart';
+import 'package:maya_flutter/shared/features/announcements/presentation/widgets/announcements_broadcast_header.dart';
+import 'package:maya_flutter/shared/features/announcements/presentation/widgets/announcements_publishing_feed.dart';
 
 class AnnouncementsScreen extends ConsumerWidget {
   const AnnouncementsScreen({super.key});

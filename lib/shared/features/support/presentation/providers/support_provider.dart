@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/support_model.dart';
-import '../../data/repositories/support_repository.dart';
+import 'package:maya_flutter/shared/features/support/data/models/support_model.dart';
+import 'package:maya_flutter/shared/features/support/data/repositories/support_repository.dart';
 
 class SupportState {
   final bool isLoading;

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../providers/hostel_provider.dart';
+import 'package:maya_flutter/core/theme/app_theme.dart';
+import 'package:maya_flutter/portal/operations/hostel/presentation/providers/hostel_provider.dart';
 
 class HostelDashboardScreen extends ConsumerWidget {
   const HostelDashboardScreen({super.key});

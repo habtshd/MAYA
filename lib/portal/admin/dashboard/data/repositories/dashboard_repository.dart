@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../models/dashboard_model.dart';
-import '../../../../core/error/failure.dart';
+import 'package:maya_flutter/portal/admin/dashboard/data/models/dashboard_model.dart';
+import 'package:maya_flutter/core/error/failure.dart';
 
 final dashboardRepositoryProvider = Provider<DashboardRepository>((ref) {
   return DashboardRepository();

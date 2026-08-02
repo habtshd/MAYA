@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/staff_model.dart';
-import '../../data/repositories/staff_repository.dart';
+import 'package:maya_flutter/portal/hr/staff/data/models/staff_model.dart';
+import 'package:maya_flutter/portal/hr/staff/data/repositories/staff_repository.dart';
 
 class StaffState {
   final bool isLoading;

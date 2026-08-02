@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../providers/calendar_provider.dart';
-import 'dialogs/create_event_sheet.dart';
+import 'package:maya_flutter/shared/features/calendar/presentation/providers/calendar_provider.dart';
+import 'package:maya_flutter/shared/features/calendar/presentation/widgets/dialogs/create_event_sheet.dart';
 
 class CalendarToolbar extends ConsumerWidget {
   const CalendarToolbar({super.key, required this.isMobile});

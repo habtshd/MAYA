@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../data/models/student_model.dart';
+import 'package:maya_flutter/portal/student/data/models/student_model.dart';
 
 class CommunicationTab extends StatelessWidget {
   final StudentDetails details;

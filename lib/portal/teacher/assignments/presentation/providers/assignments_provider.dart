@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/assignment_model.dart';
-import '../../data/repositories/assignment_repository.dart';
+import 'package:maya_flutter/portal/teacher/assignments/data/models/assignment_model.dart';
+import 'package:maya_flutter/portal/teacher/assignments/data/repositories/assignment_repository.dart';
 
 class AssignmentsState {
   final bool isLoading;

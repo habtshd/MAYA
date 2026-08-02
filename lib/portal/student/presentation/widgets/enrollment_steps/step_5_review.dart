@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../providers/add_student_provider.dart';
-import '../../../../../core/theme/app_theme.dart';
+import 'package:maya_flutter/portal/student/presentation/providers/add_student_provider.dart';
+import 'package:maya_flutter/core/theme/app_theme.dart';
 
 class Step5Review extends ConsumerWidget {
   const Step5Review({super.key});

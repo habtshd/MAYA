@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../providers/timetable_provider.dart';
-import '../../data/models/timetable_model.dart';
-import '../../data/models/room_model.dart';
-import '../../data/models/period_model.dart';
+import 'package:maya_flutter/core/theme/app_theme.dart';
+import 'package:maya_flutter/portal/teacher/timetable/presentation/providers/timetable_provider.dart';
+import 'package:maya_flutter/portal/teacher/timetable/data/models/timetable_model.dart';
+import 'package:maya_flutter/portal/teacher/timetable/data/models/room_model.dart';
+import 'package:maya_flutter/portal/teacher/timetable/data/models/period_model.dart';
 
 class AddSessionDialog extends ConsumerStatefulWidget {
   const AddSessionDialog({super.key});

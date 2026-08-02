@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../widgets/attendance_command_bar.dart';
-import '../widgets/attendance_overview_panel.dart';
-import '../widgets/attendance_action_list.dart';
+import 'package:maya_flutter/portal/teacher/attendance/presentation/widgets/attendance_command_bar.dart';
+import 'package:maya_flutter/portal/teacher/attendance/presentation/widgets/attendance_overview_panel.dart';
+import 'package:maya_flutter/portal/teacher/attendance/presentation/widgets/attendance_action_list.dart';
 
 class AttendanceScreen extends ConsumerWidget {
   const AttendanceScreen({super.key});

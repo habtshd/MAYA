@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../widgets/conversation_list_panel.dart';
-import '../widgets/chat_panel.dart';
-import '../widgets/conversation_details_panel.dart';
+import 'package:maya_flutter/shared/features/communication/presentation/widgets/conversation_list_panel.dart';
+import 'package:maya_flutter/shared/features/communication/presentation/widgets/chat_panel.dart';
+import 'package:maya_flutter/shared/features/communication/presentation/widgets/conversation_details_panel.dart';
 
 class CommunicationsScreen extends ConsumerWidget {
   const CommunicationsScreen({super.key});

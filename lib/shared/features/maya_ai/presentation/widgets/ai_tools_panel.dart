@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import '../../data/models/ai_tool_model.dart';
-import '../../data/repositories/maya_ai_repository.dart';
-import '../../../auth/presentation/providers/auth_provider.dart';
+import 'package:maya_flutter/shared/features/maya_ai/data/models/ai_tool_model.dart';
+import 'package:maya_flutter/shared/features/maya_ai/data/repositories/maya_ai_repository.dart';
+import 'package:maya_flutter/shared/features/auth/presentation/providers/auth_provider.dart';
 
 class AiToolsPanel extends ConsumerStatefulWidget {
   final Function(String output)? onUseResultInChat;

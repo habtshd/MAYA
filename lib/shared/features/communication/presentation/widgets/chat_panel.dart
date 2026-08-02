@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../providers/communications_provider.dart';
-import 'message_composer.dart';
+import 'package:maya_flutter/core/theme/app_theme.dart';
+import 'package:maya_flutter/shared/features/communication/presentation/providers/communications_provider.dart';
+import 'package:maya_flutter/shared/features/communication/presentation/widgets/message_composer.dart';
 
 class ChatPanel extends ConsumerWidget {
   const ChatPanel({super.key, this.isMobile = false});

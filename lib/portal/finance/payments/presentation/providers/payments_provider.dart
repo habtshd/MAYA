@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/payment_model.dart';
-import '../../data/repositories/payments_repository.dart';
+import 'package:maya_flutter/portal/finance/payments/data/models/payment_model.dart';
+import 'package:maya_flutter/portal/finance/payments/data/repositories/payments_repository.dart';
 
 class PaymentsState {
   final bool isLoading;

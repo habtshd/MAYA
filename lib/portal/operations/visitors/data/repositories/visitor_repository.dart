@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/visitor_model.dart';
-import '../../../../core/network/mock_visitor_data.dart';
+import 'package:maya_flutter/portal/operations/visitors/data/models/visitor_model.dart';
+import 'package:maya_flutter/core/network/mock_visitor_data.dart';
 
 class VisitorRepository {
   static const String _visitorsKey = 'visitor_kiosk_data';

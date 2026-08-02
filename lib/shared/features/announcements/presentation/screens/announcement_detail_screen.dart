@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import '../providers/announcements_provider.dart';
+import 'package:maya_flutter/shared/features/announcements/presentation/providers/announcements_provider.dart';
 
 class AnnouncementDetailScreen extends ConsumerWidget {
   final String announcementId;

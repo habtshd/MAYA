@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import '../providers/academics_provider.dart';
-import 'widgets/tabs/overview_tab.dart';
-import 'widgets/tabs/curriculum_tab.dart';
-import 'widgets/tabs/subjects_tab.dart';
-import 'widgets/tabs/assessments_tab.dart';
-import 'widgets/tabs/grading_tab.dart';
-import 'widgets/tabs/performance_tab.dart';
+import 'package:maya_flutter/portal/teacher/academics/presentation/providers/academics_provider.dart';
+import 'package:maya_flutter/portal/teacher/academics/presentation/screens/widgets/tabs/overview_tab.dart';
+import 'package:maya_flutter/portal/teacher/academics/presentation/screens/widgets/tabs/curriculum_tab.dart';
+import 'package:maya_flutter/portal/teacher/academics/presentation/screens/widgets/tabs/subjects_tab.dart';
+import 'package:maya_flutter/portal/teacher/academics/presentation/screens/widgets/tabs/assessments_tab.dart';
+import 'package:maya_flutter/portal/teacher/academics/presentation/screens/widgets/tabs/grading_tab.dart';
+import 'package:maya_flutter/portal/teacher/academics/presentation/screens/widgets/tabs/performance_tab.dart';
 
 class AcademicsScreen extends ConsumerStatefulWidget {
   const AcademicsScreen({super.key});

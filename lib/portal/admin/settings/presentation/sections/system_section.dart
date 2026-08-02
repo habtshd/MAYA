@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../data/repositories/settings_repository.dart';
-import '../widgets/settings_card.dart';
+import 'package:maya_flutter/portal/admin/settings/data/repositories/settings_repository.dart';
+import 'package:maya_flutter/portal/admin/settings/presentation/widgets/settings_card.dart';
 
 class SystemSection extends StatelessWidget {
   const SystemSection({super.key});

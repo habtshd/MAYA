@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/network/api_client.dart';
-import '../../../../core/error/failure.dart';
-import '../models/document_model.dart';
+import 'package:maya_flutter/core/network/api_client.dart';
+import 'package:maya_flutter/core/error/failure.dart';
+import 'package:maya_flutter/shared/features/documents/data/models/document_model.dart';
 
 final documentsRepositoryProvider = Provider<DocumentsRepository>((ref) {
   final dio = ref.watch(apiClientProvider);

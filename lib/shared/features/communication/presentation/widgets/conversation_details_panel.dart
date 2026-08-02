@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../providers/communications_provider.dart';
+import 'package:maya_flutter/shared/features/communication/presentation/providers/communications_provider.dart';
 
 class ConversationDetailsPanel extends ConsumerWidget {
   const ConversationDetailsPanel({super.key});

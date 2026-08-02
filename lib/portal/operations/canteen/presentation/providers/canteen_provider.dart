@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/meal_plan_model.dart';
-import '../../data/repositories/canteen_repository.dart';
+import 'package:maya_flutter/portal/operations/canteen/data/models/meal_plan_model.dart';
+import 'package:maya_flutter/portal/operations/canteen/data/repositories/canteen_repository.dart';
 
 final canteenRepositoryProvider = Provider<CanteenRepository>((ref) {
   return CanteenRepository();

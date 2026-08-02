@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/settings_model.dart';
+import 'package:maya_flutter/portal/admin/settings/data/models/settings_model.dart';
 
 class SettingsRepository {
   final SharedPreferences _prefs;

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../widgets/payments_financial_header.dart';
-import '../widgets/payments_revenue_dashboard.dart';
-import '../widgets/payments_transaction_ledger.dart';
+import 'package:maya_flutter/portal/finance/payments/presentation/widgets/payments_financial_header.dart';
+import 'package:maya_flutter/portal/finance/payments/presentation/widgets/payments_revenue_dashboard.dart';
+import 'package:maya_flutter/portal/finance/payments/presentation/widgets/payments_transaction_ledger.dart';
 
 class PaymentsScreen extends ConsumerWidget {
   const PaymentsScreen({super.key});

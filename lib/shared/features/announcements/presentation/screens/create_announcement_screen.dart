@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../../data/models/announcement_model.dart';
-import '../providers/announcements_provider.dart';
+import 'package:maya_flutter/core/theme/app_theme.dart';
+import 'package:maya_flutter/shared/features/announcements/data/models/announcement_model.dart';
+import 'package:maya_flutter/shared/features/announcements/presentation/providers/announcements_provider.dart';
 
 class CreateAnnouncementScreen extends ConsumerStatefulWidget {
   const CreateAnnouncementScreen({super.key});

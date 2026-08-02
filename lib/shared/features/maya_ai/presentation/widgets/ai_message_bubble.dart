@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
-import '../../data/models/ai_conversation_model.dart';
+import 'package:maya_flutter/shared/features/maya_ai/data/models/ai_conversation_model.dart';
 
 class AiMessageBubble extends StatefulWidget {
   final AiMessage message;

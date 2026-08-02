@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/message_model.dart';
-import '../../data/repositories/chat_repository.dart';
+import 'package:maya_flutter/shared/features/messaging/data/models/message_model.dart';
+import 'package:maya_flutter/shared/features/messaging/data/repositories/chat_repository.dart';
 
 class ChatRoomsState {
   final bool isLoading;

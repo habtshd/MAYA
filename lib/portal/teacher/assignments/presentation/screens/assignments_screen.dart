@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../widgets/assignments_workflow_header.dart';
-import '../widgets/assignments_workflow_board.dart';
+import 'package:maya_flutter/portal/teacher/assignments/presentation/widgets/assignments_workflow_header.dart';
+import 'package:maya_flutter/portal/teacher/assignments/presentation/widgets/assignments_workflow_board.dart';
 
 class AssignmentsScreen extends ConsumerWidget {
   const AssignmentsScreen({super.key});

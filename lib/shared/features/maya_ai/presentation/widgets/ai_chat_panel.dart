@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/ai_history_model.dart';
-import '../providers/maya_ai_chat_provider.dart';
-import '../providers/maya_ai_status_provider.dart';
-import 'ai_message_bubble.dart';
+import 'package:maya_flutter/shared/features/maya_ai/data/models/ai_history_model.dart';
+import 'package:maya_flutter/shared/features/maya_ai/presentation/providers/maya_ai_chat_provider.dart';
+import 'package:maya_flutter/shared/features/maya_ai/presentation/providers/maya_ai_status_provider.dart';
+import 'package:maya_flutter/shared/features/maya_ai/presentation/widgets/ai_message_bubble.dart';
 
 class AiChatPanel extends ConsumerStatefulWidget {
   final VoidCallback? onOpenSidebar;

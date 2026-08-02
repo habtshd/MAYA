@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../data/models/student_model.dart';
-import '../../../../../core/theme/app_theme.dart';
+import 'package:maya_flutter/portal/student/data/models/student_model.dart';
+import 'package:maya_flutter/core/theme/app_theme.dart';
 
 class TimelineTab extends StatelessWidget {
   final StudentDetails details;

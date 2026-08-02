@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../providers/calendar_provider.dart';
-import '../widgets/calendar_toolbar.dart';
-import '../widgets/calendar_side_panel.dart';
-import '../widgets/views/month_view.dart';
-import '../widgets/views/week_view.dart';
-import '../widgets/views/day_view.dart';
-import '../widgets/views/agenda_view.dart';
-import '../widgets/dialogs/create_event_sheet.dart';
+import 'package:maya_flutter/shared/features/calendar/presentation/providers/calendar_provider.dart';
+import 'package:maya_flutter/shared/features/calendar/presentation/widgets/calendar_toolbar.dart';
+import 'package:maya_flutter/shared/features/calendar/presentation/widgets/calendar_side_panel.dart';
+import 'package:maya_flutter/shared/features/calendar/presentation/widgets/views/month_view.dart';
+import 'package:maya_flutter/shared/features/calendar/presentation/widgets/views/week_view.dart';
+import 'package:maya_flutter/shared/features/calendar/presentation/widgets/views/day_view.dart';
+import 'package:maya_flutter/shared/features/calendar/presentation/widgets/views/agenda_view.dart';
+import 'package:maya_flutter/shared/features/calendar/presentation/widgets/dialogs/create_event_sheet.dart';
 
 class CalendarScreen extends ConsumerWidget {
   const CalendarScreen({super.key});

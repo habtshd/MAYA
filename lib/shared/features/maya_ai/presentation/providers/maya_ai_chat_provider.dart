@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/ai_conversation_model.dart';
-import '../../data/repositories/maya_ai_repository.dart';
+import 'package:maya_flutter/shared/features/maya_ai/data/models/ai_conversation_model.dart';
+import 'package:maya_flutter/shared/features/maya_ai/data/repositories/maya_ai_repository.dart';
 
 class MayaAiChatState {
   final bool isLoadingConversations;

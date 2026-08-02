@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../providers/staff_provider.dart';
-import '../../data/models/staff_model.dart';
+import 'package:maya_flutter/core/theme/app_theme.dart';
+import 'package:maya_flutter/portal/hr/staff/presentation/providers/staff_provider.dart';
+import 'package:maya_flutter/portal/hr/staff/data/models/staff_model.dart';
 
 class StaffDirectoryScreen extends ConsumerStatefulWidget {
   const StaffDirectoryScreen({super.key});

@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../models/communication_model.dart';
+import 'package:maya_flutter/shared/features/communication/data/models/communication_model.dart';
 
 class CommunicationsRepository {
   final List<Conversation> _mockConversations = [

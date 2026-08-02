@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../providers/alumni_provider.dart';
+import 'package:maya_flutter/core/theme/app_theme.dart';
+import 'package:maya_flutter/portal/admin/alumni/presentation/providers/alumni_provider.dart';
 
 class AlumniDirectoryScreen extends ConsumerWidget {
   const AlumniDirectoryScreen({super.key});

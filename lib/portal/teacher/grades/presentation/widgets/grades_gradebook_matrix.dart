@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../data/models/grade_model.dart';
-import '../providers/grades_provider.dart';
+import 'package:maya_flutter/portal/teacher/grades/data/models/grade_model.dart';
+import 'package:maya_flutter/portal/teacher/grades/presentation/providers/grades_provider.dart';
 
 class GradesGradebookMatrix extends ConsumerWidget {
   const GradesGradebookMatrix({super.key, required this.isMobile});

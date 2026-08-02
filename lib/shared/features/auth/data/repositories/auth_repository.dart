@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../models/user_model.dart';
-import '../../../../core/error/failure.dart';
+import 'package:maya_flutter/shared/features/auth/data/models/user_model.dart';
+import 'package:maya_flutter/core/error/failure.dart';
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   return AuthRepository();

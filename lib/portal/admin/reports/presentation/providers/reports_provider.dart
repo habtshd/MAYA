@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/report_model.dart';
-import '../../data/repositories/reports_repository.dart';
+import 'package:maya_flutter/portal/admin/reports/data/models/report_model.dart';
+import 'package:maya_flutter/portal/admin/reports/data/repositories/reports_repository.dart';
 
 class ReportsState {
   final bool isLoading;

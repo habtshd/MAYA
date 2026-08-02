@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/notification_model.dart';
-import '../../data/repositories/notification_repository.dart';
-import '../../services/push_notification_service.dart';
+import 'package:maya_flutter/shared/features/notifications/data/models/notification_model.dart';
+import 'package:maya_flutter/shared/features/notifications/data/repositories/notification_repository.dart';
+import 'package:maya_flutter/shared/features/notifications/services/push_notification_service.dart';
 
 class NotificationState {
   final bool isLoading;

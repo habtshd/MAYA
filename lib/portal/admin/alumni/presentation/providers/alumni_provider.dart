@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/alumni_model.dart';
-import '../../data/repositories/alumni_repository.dart';
+import 'package:maya_flutter/portal/admin/alumni/data/models/alumni_model.dart';
+import 'package:maya_flutter/portal/admin/alumni/data/repositories/alumni_repository.dart';
 
 final alumniRepositoryProvider = Provider<AlumniRepository>((ref) {
   return AlumniRepository();

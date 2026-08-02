@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../providers/attendance_provider.dart';
+import 'package:maya_flutter/portal/teacher/attendance/presentation/providers/attendance_provider.dart';
 
 class AttendanceOverviewPanel extends ConsumerWidget {
   const AttendanceOverviewPanel({super.key, required this.isMobile});

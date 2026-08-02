@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../../data/models/class_model.dart';
-import '../providers/class_provider.dart';
+import 'package:maya_flutter/core/theme/app_theme.dart';
+import 'package:maya_flutter/portal/teacher/classes/data/models/class_model.dart';
+import 'package:maya_flutter/portal/teacher/classes/presentation/providers/class_provider.dart';
 
 class ClassesDirectoryScreen extends ConsumerStatefulWidget {
   const ClassesDirectoryScreen({super.key});

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import '../../data/models/ai_history_model.dart';
-import '../providers/maya_ai_history_provider.dart';
+import 'package:maya_flutter/shared/features/maya_ai/data/models/ai_history_model.dart';
+import 'package:maya_flutter/shared/features/maya_ai/presentation/providers/maya_ai_history_provider.dart';
 
 class AiHistoryPanel extends ConsumerWidget {
   const AiHistoryPanel({super.key});

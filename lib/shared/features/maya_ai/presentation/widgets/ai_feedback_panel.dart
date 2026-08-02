@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/repositories/maya_ai_repository.dart';
+import 'package:maya_flutter/shared/features/maya_ai/data/repositories/maya_ai_repository.dart';
 
 class AiFeedbackPanel extends ConsumerStatefulWidget {
   const AiFeedbackPanel({super.key});

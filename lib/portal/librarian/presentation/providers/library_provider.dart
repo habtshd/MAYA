@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/book_model.dart';
-import '../../data/models/copy_model.dart';
-import '../../data/repositories/library_repository.dart';
+import 'package:maya_flutter/portal/librarian/data/models/book_model.dart';
+import 'package:maya_flutter/portal/librarian/data/models/copy_model.dart';
+import 'package:maya_flutter/portal/librarian/data/repositories/library_repository.dart';
 
 final libraryBooksProvider = FutureProvider<List<BookModel>>((ref) async {
   final repo = ref.watch(libraryRepositoryProvider);

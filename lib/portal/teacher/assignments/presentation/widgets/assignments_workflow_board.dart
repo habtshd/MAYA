@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import '../../data/models/assignment_model.dart';
-import '../providers/assignments_provider.dart';
+import 'package:maya_flutter/portal/teacher/assignments/data/models/assignment_model.dart';
+import 'package:maya_flutter/portal/teacher/assignments/presentation/providers/assignments_provider.dart';
 
 class AssignmentsWorkflowBoard extends ConsumerWidget {
   const AssignmentsWorkflowBoard({super.key, required this.isMobile});

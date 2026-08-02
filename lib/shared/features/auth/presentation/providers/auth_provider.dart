@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/core/storage/secure_storage_service.dart';
-import 'package:maya_flutter/features/auth/data/repositories/auth_repository.dart';
-import 'package:maya_flutter/features/auth/data/models/user_model.dart';
+import 'package:maya_flutter/shared/features/auth/data/repositories/auth_repository.dart';
+import 'package:maya_flutter/shared/features/auth/data/models/user_model.dart';
 
 class AuthState {
   final bool isLoading;

@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/communication_model.dart';
-import '../../data/repositories/communications_repository.dart';
+import 'package:maya_flutter/shared/features/communication/data/models/communication_model.dart';
+import 'package:maya_flutter/shared/features/communication/data/repositories/communications_repository.dart';
 
 class CommunicationsState {
   final String? selectedConversationId;

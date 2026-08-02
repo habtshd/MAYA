@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../models/timetable_model.dart';
-import '../models/room_model.dart';
-import '../models/period_model.dart';
-import '../../../../core/error/failure.dart';
-import '../../../../core/network/mock_timetable_data.dart';
-import '../../../../core/network/mock_timetable_infrastructure_data.dart';
+import 'package:maya_flutter/portal/teacher/timetable/data/models/timetable_model.dart';
+import 'package:maya_flutter/portal/teacher/timetable/data/models/room_model.dart';
+import 'package:maya_flutter/portal/teacher/timetable/data/models/period_model.dart';
+import 'package:maya_flutter/core/error/failure.dart';
+import 'package:maya_flutter/core/network/mock_timetable_data.dart';
+import 'package:maya_flutter/core/network/mock_timetable_infrastructure_data.dart';
 
 final timetableRepositoryProvider = Provider<TimetableRepository>((ref) {
   return TimetableRepository();

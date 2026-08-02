@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../models/transport_model.dart';
-import '../../../../core/error/failure.dart';
-import '../../../../core/network/mock_transport_data.dart';
+import 'package:maya_flutter/portal/transport/data/models/transport_model.dart';
+import 'package:maya_flutter/core/error/failure.dart';
+import 'package:maya_flutter/core/network/mock_transport_data.dart';
 
 final transportRepositoryProvider = Provider<TransportRepository>((ref) {
   return TransportRepository();

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../../data/models/parent_model.dart';
-import '../providers/parent_provider.dart';
+import 'package:maya_flutter/core/theme/app_theme.dart';
+import 'package:maya_flutter/portal/parent/data/models/parent_model.dart';
+import 'package:maya_flutter/portal/parent/presentation/providers/parent_provider.dart';
 
 class ParentsDirectoryScreen extends ConsumerStatefulWidget {
   const ParentsDirectoryScreen({super.key});

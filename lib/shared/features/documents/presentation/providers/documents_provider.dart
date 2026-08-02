@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/document_model.dart';
-import '../../data/repositories/documents_repository.dart';
+import 'package:maya_flutter/shared/features/documents/data/models/document_model.dart';
+import 'package:maya_flutter/shared/features/documents/data/repositories/documents_repository.dart';
 
 class DocumentsState {
   final bool isLoading;

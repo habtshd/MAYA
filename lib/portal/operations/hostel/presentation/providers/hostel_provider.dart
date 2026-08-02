@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/hostel_model.dart';
-import '../../data/repositories/hostel_repository.dart';
+import 'package:maya_flutter/portal/operations/hostel/data/models/hostel_model.dart';
+import 'package:maya_flutter/portal/operations/hostel/data/repositories/hostel_repository.dart';
 
 final hostelRepositoryProvider = Provider<HostelRepository>((ref) {
   return HostelRepository();

@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../models/ai_conversation_model.dart';
-import '../models/ai_insight_model.dart';
-import '../models/ai_history_model.dart';
-import '../models/ai_tool_model.dart';
-import '../../../../core/network/mock_maya_ai_data.dart';
+import 'package:maya_flutter/shared/features/maya_ai/data/models/ai_conversation_model.dart';
+import 'package:maya_flutter/shared/features/maya_ai/data/models/ai_insight_model.dart';
+import 'package:maya_flutter/shared/features/maya_ai/data/models/ai_history_model.dart';
+import 'package:maya_flutter/shared/features/maya_ai/data/models/ai_tool_model.dart';
+import 'package:maya_flutter/core/network/mock_maya_ai_data.dart';
 
 final mayaAiRepositoryProvider = Provider<MayaAiRepository>((ref) {
   return MayaAiRepository();

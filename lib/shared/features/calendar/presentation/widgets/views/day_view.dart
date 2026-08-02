@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:maya_flutter/features/calendar/presentation/providers/calendar_provider.dart';
+import 'package:maya_flutter/shared/features/calendar/presentation/providers/calendar_provider.dart';
 
 class DayView extends ConsumerWidget {
   const DayView({super.key, required this.isMobile});

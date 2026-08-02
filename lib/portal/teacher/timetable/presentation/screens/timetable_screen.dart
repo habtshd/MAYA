@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../providers/timetable_provider.dart';
-import '../../data/models/timetable_model.dart';
-import '../widgets/add_session_dialog.dart';
+import 'package:maya_flutter/core/theme/app_theme.dart';
+import 'package:maya_flutter/portal/teacher/timetable/presentation/providers/timetable_provider.dart';
+import 'package:maya_flutter/portal/teacher/timetable/data/models/timetable_model.dart';
+import 'package:maya_flutter/portal/teacher/timetable/presentation/widgets/add_session_dialog.dart';
 
 class TimetableScreen extends ConsumerWidget {
   const TimetableScreen({super.key});

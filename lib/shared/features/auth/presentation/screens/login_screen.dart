@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../providers/auth_provider.dart';
-import '../../../../shared/widgets/maya_button.dart';
+import 'package:maya_flutter/shared/features/auth/presentation/providers/auth_provider.dart';
+import 'package:maya_flutter/shared/widgets/maya_button.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});

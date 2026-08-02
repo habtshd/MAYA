@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../features/auth/presentation/providers/auth_provider.dart';
+import 'package:go_router/go_router.dart';
+import 'package:maya_flutter/shared/features/auth/presentation/providers/auth_provider.dart';
 
 void showAdminProfileDialog(BuildContext context) {
   showDialog(
@@ -311,8 +312,10 @@ class AdminProfileDialog extends ConsumerWidget {
                     children: [
                       TextButton.icon(
                         onPressed: () {
+                          final router = GoRouter.of(context);
                           Navigator.pop(context);
                           ref.read(authProvider.notifier).logout();
+                          router.go('/login');
                         },
                         icon: const Icon(Icons.logout_rounded,
                             size: 18, color: Colors.redAccent),

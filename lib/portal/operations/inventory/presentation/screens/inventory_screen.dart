@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../providers/inventory_provider.dart';
-import '../../data/models/asset_model.dart';
+import 'package:maya_flutter/core/theme/app_theme.dart';
+import 'package:maya_flutter/portal/operations/inventory/presentation/providers/inventory_provider.dart';
+import 'package:maya_flutter/portal/operations/inventory/data/models/asset_model.dart';
 
 class InventoryScreen extends ConsumerWidget {
   const InventoryScreen({super.key});

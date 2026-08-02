@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../providers/add_staff_provider.dart';
+import 'package:maya_flutter/core/theme/app_theme.dart';
+import 'package:maya_flutter/portal/hr/staff/presentation/providers/add_staff_provider.dart';
 
 class AddStaffScreen extends ConsumerWidget {
   const AddStaffScreen({super.key});

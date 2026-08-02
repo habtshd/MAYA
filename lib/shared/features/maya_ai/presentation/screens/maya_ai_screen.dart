@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/ai_history_model.dart';
-import '../widgets/ai_chat_panel.dart';
-import '../widgets/ai_conversation_list.dart';
-import '../widgets/ai_insights_panel.dart';
-import '../widgets/ai_tools_panel.dart';
-import '../widgets/ai_history_panel.dart';
-import '../widgets/ai_feedback_panel.dart';
-import '../widgets/ai_settings_panel.dart';
-import '../widgets/ai_status_panel.dart';
-import '../providers/maya_ai_chat_provider.dart';
-import '../providers/maya_ai_status_provider.dart';
+import 'package:maya_flutter/shared/features/maya_ai/data/models/ai_history_model.dart';
+import 'package:maya_flutter/shared/features/maya_ai/presentation/widgets/ai_chat_panel.dart';
+import 'package:maya_flutter/shared/features/maya_ai/presentation/widgets/ai_conversation_list.dart';
+import 'package:maya_flutter/shared/features/maya_ai/presentation/widgets/ai_insights_panel.dart';
+import 'package:maya_flutter/shared/features/maya_ai/presentation/widgets/ai_tools_panel.dart';
+import 'package:maya_flutter/shared/features/maya_ai/presentation/widgets/ai_history_panel.dart';
+import 'package:maya_flutter/shared/features/maya_ai/presentation/widgets/ai_feedback_panel.dart';
+import 'package:maya_flutter/shared/features/maya_ai/presentation/widgets/ai_settings_panel.dart';
+import 'package:maya_flutter/shared/features/maya_ai/presentation/widgets/ai_status_panel.dart';
+import 'package:maya_flutter/shared/features/maya_ai/presentation/providers/maya_ai_chat_provider.dart';
+import 'package:maya_flutter/shared/features/maya_ai/presentation/providers/maya_ai_status_provider.dart';
 
 enum MayaAiSection {
   chat,

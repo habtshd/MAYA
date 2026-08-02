@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../widgets/chat_panel.dart';
+import 'package:maya_flutter/shared/features/communication/presentation/widgets/chat_panel.dart';
 
 class MobileChatScreen extends ConsumerWidget {
   final String conversationId;

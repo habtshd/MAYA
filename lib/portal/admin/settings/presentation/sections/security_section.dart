@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/settings_card.dart';
+import 'package:maya_flutter/portal/admin/settings/presentation/widgets/settings_card.dart';
 
 class SecuritySection extends StatefulWidget {
   const SecuritySection({super.key});

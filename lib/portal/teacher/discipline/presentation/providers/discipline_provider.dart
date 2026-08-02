@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/behavior_record_model.dart';
-import '../../data/repositories/discipline_repository.dart';
+import 'package:maya_flutter/portal/teacher/discipline/data/models/behavior_record_model.dart';
+import 'package:maya_flutter/portal/teacher/discipline/data/repositories/discipline_repository.dart';
 
 final disciplineRepositoryProvider = Provider<DisciplineRepository>((ref) {
   return DisciplineRepository();

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import '../../data/models/ai_conversation_model.dart';
-import '../providers/maya_ai_chat_provider.dart';
+import 'package:maya_flutter/shared/features/maya_ai/data/models/ai_conversation_model.dart';
+import 'package:maya_flutter/shared/features/maya_ai/presentation/providers/maya_ai_chat_provider.dart';
 
 class AiConversationList extends ConsumerStatefulWidget {
   final VoidCallback? onConversationSelected;

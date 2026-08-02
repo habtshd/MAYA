@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../models/announcement_model.dart';
+import 'package:maya_flutter/shared/features/announcements/data/models/announcement_model.dart';
 
 class AnnouncementsRepository {
   final List<Announcement> _mockAnnouncements = [

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/alumni_model.dart';
-import '../../../../core/network/mock_alumni_data.dart';
+import 'package:maya_flutter/portal/admin/alumni/data/models/alumni_model.dart';
+import 'package:maya_flutter/core/network/mock_alumni_data.dart';
 
 class AlumniRepository {
   static const String _alumniKey = 'alumni_directory_data';

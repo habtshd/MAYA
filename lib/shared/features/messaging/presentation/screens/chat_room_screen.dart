@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import '../providers/chat_provider.dart';
+import 'package:maya_flutter/shared/features/messaging/presentation/providers/chat_provider.dart';
 
 class ChatRoomScreen extends ConsumerStatefulWidget {
   final String roomId;

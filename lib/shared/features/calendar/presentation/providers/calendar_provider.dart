@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/calendar_event_model.dart';
-import '../../data/repositories/calendar_repository.dart';
+import 'package:maya_flutter/shared/features/calendar/data/models/calendar_event_model.dart';
+import 'package:maya_flutter/shared/features/calendar/data/repositories/calendar_repository.dart';
 
 enum CalendarViewType { month, week, day, agenda }
 

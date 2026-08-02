@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:maya_flutter/features/calendar/presentation/providers/calendar_provider.dart';
-import '../../../data/models/calendar_event_model.dart';
+import 'package:maya_flutter/shared/features/calendar/presentation/providers/calendar_provider.dart';
+import 'package:maya_flutter/shared/features/calendar/data/models/calendar_event_model.dart';
 
 class MonthView extends ConsumerWidget {
   const MonthView({super.key, required this.isMobile});

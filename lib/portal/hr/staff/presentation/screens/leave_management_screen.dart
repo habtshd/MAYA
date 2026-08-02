@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../providers/staff_provider.dart';
-import '../../data/models/leave_model.dart';
+import 'package:maya_flutter/portal/hr/staff/presentation/providers/staff_provider.dart';
+import 'package:maya_flutter/portal/hr/staff/data/models/leave_model.dart';
 
 class LeaveManagementScreen extends ConsumerWidget {
   const LeaveManagementScreen({super.key});

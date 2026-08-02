@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../providers/announcements_provider.dart';
+import 'package:maya_flutter/core/theme/app_theme.dart';
+import 'package:maya_flutter/shared/features/announcements/presentation/providers/announcements_provider.dart';
 
 class AnnouncementsBroadcastHeader extends ConsumerWidget {
   const AnnouncementsBroadcastHeader({super.key, required this.isMobile});

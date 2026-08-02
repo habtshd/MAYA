@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../models/staff_model.dart';
-import '../models/department_model.dart';
-import '../models/leave_model.dart';
-import '../../../../core/error/failure.dart';
-import '../../../../core/network/mock_staff_data.dart';
+import 'package:maya_flutter/portal/hr/staff/data/models/staff_model.dart';
+import 'package:maya_flutter/portal/hr/staff/data/models/department_model.dart';
+import 'package:maya_flutter/portal/hr/staff/data/models/leave_model.dart';
+import 'package:maya_flutter/core/error/failure.dart';
+import 'package:maya_flutter/core/network/mock_staff_data.dart';
 
 final staffRepositoryProvider = Provider<StaffRepository>((ref) {
   return StaffRepository();

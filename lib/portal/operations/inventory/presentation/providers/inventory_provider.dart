@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/asset_model.dart';
-import '../../data/models/maintenance_model.dart';
-import '../../data/repositories/inventory_repository.dart';
+import 'package:maya_flutter/portal/operations/inventory/data/models/asset_model.dart';
+import 'package:maya_flutter/portal/operations/inventory/data/models/maintenance_model.dart';
+import 'package:maya_flutter/portal/operations/inventory/data/repositories/inventory_repository.dart';
 
 // ── Assets ─────────────────────────────────────────────────────────────────
 class InventoryState {

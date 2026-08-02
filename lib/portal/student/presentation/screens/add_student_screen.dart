@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../providers/add_student_provider.dart';
+import 'package:maya_flutter/core/theme/app_theme.dart';
+import 'package:maya_flutter/portal/student/presentation/providers/add_student_provider.dart';
 
-import '../widgets/enrollment_steps/step_1_identity.dart';
-import '../widgets/enrollment_steps/step_2_family.dart';
-import '../widgets/enrollment_steps/step_3_enrollment.dart';
-import '../widgets/enrollment_steps/step_4_support_docs.dart';
-import '../widgets/enrollment_steps/step_5_review.dart';
+import 'package:maya_flutter/portal/student/presentation/widgets/enrollment_steps/step_1_identity.dart';
+import 'package:maya_flutter/portal/student/presentation/widgets/enrollment_steps/step_2_family.dart';
+import 'package:maya_flutter/portal/student/presentation/widgets/enrollment_steps/step_3_enrollment.dart';
+import 'package:maya_flutter/portal/student/presentation/widgets/enrollment_steps/step_4_support_docs.dart';
+import 'package:maya_flutter/portal/student/presentation/widgets/enrollment_steps/step_5_review.dart';
 
 class AddStudentScreen extends ConsumerWidget {
   const AddStudentScreen({super.key});

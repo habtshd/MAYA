@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/transport_model.dart';
-import '../../data/repositories/transport_repository.dart';
+import 'package:maya_flutter/portal/transport/data/models/transport_model.dart';
+import 'package:maya_flutter/portal/transport/data/repositories/transport_repository.dart';
 
 class TransportState {
   final bool isLoading;

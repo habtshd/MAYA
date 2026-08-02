@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../data/models/settings_model.dart';
-import '../../data/repositories/settings_repository.dart';
+import 'package:maya_flutter/portal/admin/settings/data/models/settings_model.dart';
+import 'package:maya_flutter/portal/admin/settings/data/repositories/settings_repository.dart';
 
 // ─── Settings State ──────────────────────────────────────────────────────────
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../canteen/presentation/providers/canteen_provider.dart';
-import '../../../../../core/theme/app_theme.dart';
+import 'package:maya_flutter/portal/operations/canteen/presentation/providers/canteen_provider.dart';
+import 'package:maya_flutter/core/theme/app_theme.dart';
 
 class StudentCanteenTab extends ConsumerWidget {
   final String studentId;

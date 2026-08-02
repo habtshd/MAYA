@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/models/grade_model.dart';
-import '../../data/repositories/grades_repository.dart';
+import 'package:maya_flutter/portal/teacher/grades/data/models/grade_model.dart';
+import 'package:maya_flutter/portal/teacher/grades/data/repositories/grades_repository.dart';
 
 class GradesState {
   final bool isLoading;

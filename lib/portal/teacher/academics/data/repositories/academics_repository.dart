@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../models/academic_models.dart';
-import '../../../../core/error/failure.dart';
-import '../../../../core/network/mock_academics_data.dart';
+import 'package:maya_flutter/portal/teacher/academics/data/models/academic_models.dart';
+import 'package:maya_flutter/core/error/failure.dart';
+import 'package:maya_flutter/core/network/mock_academics_data.dart';
 
 final academicsRepositoryProvider = Provider<AcademicsRepository>((ref) {
   return AcademicsRepository();

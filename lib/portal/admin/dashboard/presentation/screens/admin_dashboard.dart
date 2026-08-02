@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:maya_flutter/features/dashboard/presentation/providers/dashboard_provider.dart';
-import 'package:maya_flutter/features/dashboard/data/models/dashboard_model.dart';
+import 'package:maya_flutter/portal/admin/dashboard/presentation/providers/dashboard_provider.dart';
+import 'package:maya_flutter/portal/admin/dashboard/data/models/dashboard_model.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
 import 'package:maya_flutter/core/theme/theme_provider.dart';
-import 'package:maya_flutter/features/notifications/presentation/widgets/notification_bell.dart';
+import 'package:maya_flutter/shared/features/notifications/presentation/widgets/notification_bell.dart';
 import 'package:maya_flutter/core/presentation/widgets/admin_profile_dialog.dart';
 import 'package:maya_flutter/shared/widgets/maya_button.dart';
-import '../widgets/dashboard_charts.dart';
-import '../widgets/dashboard_pulse_sections.dart';
+import 'package:maya_flutter/portal/admin/dashboard/presentation/widgets/dashboard_charts.dart';
+import 'package:maya_flutter/portal/admin/dashboard/presentation/widgets/dashboard_pulse_sections.dart';
 
 class AdminDashboardScreen extends ConsumerStatefulWidget {
   final int initialTab;
