@@ -10,7 +10,6 @@ class AttendanceScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final isDesktop = MediaQuery.of(context).size.width >= 1024;
     final isMobile = MediaQuery.of(context).size.width < 768;
 
     return Scaffold(

@@ -21,9 +21,12 @@ class CanteenDashboardScreen extends ConsumerWidget {
       ),
       body: plansAsync.when(
         data: (plans) {
-          final fullBoardCount = plans.where((p) => p.planType == 'Full Board').length;
-          final payAsYouGoCount = plans.where((p) => p.planType == 'Pay As You Go').length;
-          final lunchOnlyCount = plans.where((p) => p.planType == 'Lunch Only').length;
+          final fullBoardCount =
+              plans.where((p) => p.planType == 'Full Board').length;
+          final payAsYouGoCount =
+              plans.where((p) => p.planType == 'Pay As You Go').length;
+          final lunchOnlyCount =
+              plans.where((p) => p.planType == 'Lunch Only').length;
 
           return Center(
             child: ConstrainedBox(
@@ -57,36 +60,59 @@ class CanteenDashboardScreen extends ConsumerWidget {
                   const SizedBox(height: 24),
                   Row(
                     children: [
-                      _buildStatCard('Full Board Plans', fullBoardCount.toString(), Colors.green, Icons.restaurant, theme),
+                      _buildStatCard(
+                          'Full Board Plans',
+                          fullBoardCount.toString(),
+                          Colors.green,
+                          Icons.restaurant,
+                          theme),
                       const SizedBox(width: 16),
-                      _buildStatCard('Lunch Only Plans', lunchOnlyCount.toString(), Colors.orange, Icons.lunch_dining, theme),
+                      _buildStatCard(
+                          'Lunch Only Plans',
+                          lunchOnlyCount.toString(),
+                          Colors.orange,
+                          Icons.lunch_dining,
+                          theme),
                       const SizedBox(width: 16),
-                      _buildStatCard('Pay As You Go', payAsYouGoCount.toString(), Colors.blue, Icons.account_balance_wallet, theme),
+                      _buildStatCard(
+                          'Pay As You Go',
+                          payAsYouGoCount.toString(),
+                          Colors.blue,
+                          Icons.account_balance_wallet,
+                          theme),
                     ],
                   ),
                   const SizedBox(height: 32),
                   Text(
                     'Student Meal Plans',
-                    style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+                    style: theme.textTheme.headlineSmall
+                        ?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 16),
                   Card(
                     elevation: 4,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16)),
                     child: ListView.separated(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: plans.length,
-                      separatorBuilder: (context, index) => const Divider(height: 1),
+                      separatorBuilder: (context, index) =>
+                          const Divider(height: 1),
                       itemBuilder: (context, index) {
                         final plan = plans[index];
                         return ListTile(
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 24, vertical: 8),
                           leading: CircleAvatar(
-                            backgroundColor: AppTheme.primaryColor.withOpacity(0.1),
-                            child: const Icon(Icons.person, color: AppTheme.primaryColor),
+                            backgroundColor:
+                                AppTheme.primaryColor.withValues(alpha: 0.1),
+                            child: const Icon(Icons.person,
+                                color: AppTheme.primaryColor),
                           ),
-                          title: Text(plan.studentName, style: const TextStyle(fontWeight: FontWeight.bold)),
+                          title: Text(plan.studentName,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold)),
                           subtitle: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -97,7 +123,8 @@ class CanteenDashboardScreen extends ConsumerWidget {
                                   padding: const EdgeInsets.only(top: 4.0),
                                   child: Text(
                                     'Dietary: ${plan.dietaryRestrictions.join(', ')}',
-                                    style: const TextStyle(color: Colors.red, fontSize: 12),
+                                    style: const TextStyle(
+                                        color: Colors.red, fontSize: 12),
                                   ),
                                 ),
                             ],
@@ -111,11 +138,16 @@ class CanteenDashboardScreen extends ConsumerWidget {
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 16,
-                                  color: plan.balance < 10 && plan.planType == 'Pay As You Go' ? Colors.red : Colors.green,
+                                  color: plan.balance < 10 &&
+                                          plan.planType == 'Pay As You Go'
+                                      ? Colors.red
+                                      : Colors.green,
                                 ),
                               ),
                               const SizedBox(height: 4),
-                              const Text('Balance', style: TextStyle(fontSize: 10, color: Colors.grey)),
+                              const Text('Balance',
+                                  style: TextStyle(
+                                      fontSize: 10, color: Colors.grey)),
                             ],
                           ),
                           onTap: () {
@@ -136,7 +168,8 @@ class CanteenDashboardScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildStatCard(String title, String value, Color color, IconData icon, ThemeData theme) {
+  Widget _buildStatCard(
+      String title, String value, Color color, IconData icon, ThemeData theme) {
     return Expanded(
       child: Card(
         elevation: 4,
@@ -149,13 +182,15 @@ class CanteenDashboardScreen extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
+                  color: color.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(icon, color: color, size: 28),
               ),
               const SizedBox(height: 16),
-              Text(value, style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+              Text(value,
+                  style: theme.textTheme.headlineMedium
+                      ?.copyWith(fontWeight: FontWeight.bold)),
               const SizedBox(height: 4),
               Text(title, style: const TextStyle(color: Colors.grey)),
             ],

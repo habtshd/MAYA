@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../providers/timetable_provider.dart';
 import '../../data/models/timetable_model.dart';
@@ -53,9 +52,14 @@ class TimetableScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Timetable', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+              Text('Timetable',
+                  style: theme.textTheme.headlineMedium
+                      ?.copyWith(fontWeight: FontWeight.bold)),
               const SizedBox(height: 4),
-              Text('Manage class, teacher, and room schedules without conflicts.', style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+              Text(
+                  'Manage class, teacher, and room schedules without conflicts.',
+                  style:
+                      theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
             ],
           ),
         ),
@@ -107,17 +111,27 @@ class TimetableScreen extends ConsumerWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('View By: ', style: TextStyle(fontWeight: FontWeight.bold)),
+              const Text('View By: ',
+                  style: TextStyle(fontWeight: FontWeight.bold)),
               const SizedBox(width: 8),
               ToggleButtons(
-                isSelected: ['Class', 'Teacher', 'Room'].map((e) => e == viewMode).toList(),
+                isSelected: ['Class', 'Teacher', 'Room']
+                    .map((e) => e == viewMode)
+                    .toList(),
                 onPressed: (index) {
                   final modes = ['Class', 'Teacher', 'Room'];
-                  ref.read(timetableViewModeProvider.notifier).state = modes[index];
+                  ref.read(timetableViewModeProvider.notifier).state =
+                      modes[index];
                   // Reset selected entity with a default for each mode
-                  if (modes[index] == 'Class') ref.read(timetableSelectedEntityProvider.notifier).state = 'Grade 6A';
-                  if (modes[index] == 'Teacher') ref.read(timetableSelectedEntityProvider.notifier).state = 'TCH-001';
-                  if (modes[index] == 'Room') ref.read(timetableSelectedEntityProvider.notifier).state = 'Room 101';
+                  if (modes[index] == 'Class')
+                    ref.read(timetableSelectedEntityProvider.notifier).state =
+                        'Grade 6A';
+                  if (modes[index] == 'Teacher')
+                    ref.read(timetableSelectedEntityProvider.notifier).state =
+                        'TCH-001';
+                  if (modes[index] == 'Room')
+                    ref.read(timetableSelectedEntityProvider.notifier).state =
+                        'Room 101';
                 },
                 borderRadius: BorderRadius.circular(8),
                 constraints: const BoxConstraints(minHeight: 36, minWidth: 80),
@@ -134,10 +148,13 @@ class TimetableScreen extends ConsumerWidget {
             child: DropdownButton<String>(
               value: selectedEntity,
               hint: const Text('Select...'),
-              items: _getOptionsForViewMode(viewMode).map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(),
+              items: _getOptionsForViewMode(viewMode)
+                  .map((e) => DropdownMenuItem(value: e, child: Text(e)))
+                  .toList(),
               onChanged: (val) {
                 if (val != null) {
-                  ref.read(timetableSelectedEntityProvider.notifier).state = val;
+                  ref.read(timetableSelectedEntityProvider.notifier).state =
+                      val;
                 }
               },
             ),
@@ -160,54 +177,71 @@ class TimetableScreen extends ConsumerWidget {
     final isLoading = ref.watch(timetableProvider).isLoading;
 
     if (isLoading) {
-      return const Center(child: Padding(padding: EdgeInsets.all(48), child: CircularProgressIndicator()));
+      return const Center(
+          child: Padding(
+              padding: EdgeInsets.all(48), child: CircularProgressIndicator()));
     }
 
     if (sessions.isEmpty) {
       return Container(
         padding: const EdgeInsets.all(48),
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: theme.cardColor, borderRadius: BorderRadius.circular(12), border: Border.all(color: theme.dividerColor.withAlpha(25))),
+        decoration: BoxDecoration(
+            color: theme.cardColor,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: theme.dividerColor.withAlpha(25))),
         child: Column(
           children: [
-            Icon(Icons.calendar_today_outlined, size: 64, color: theme.dividerColor),
+            Icon(Icons.calendar_today_outlined,
+                size: 64, color: theme.dividerColor),
             const SizedBox(height: 16),
-            Text('No sessions scheduled', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+            Text('No sessions scheduled',
+                style: theme.textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
-            Text('There are no sessions for the selected entity.', style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+            Text('There are no sessions for the selected entity.',
+                style:
+                    theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
           ],
         ),
       );
     }
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: SizedBox(
-            width: constraints.maxWidth > 800 ? constraints.maxWidth : 800,
-            child: Container(
-              decoration: BoxDecoration(
-                color: theme.cardColor,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: theme.dividerColor.withAlpha(25)),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildTimeColumn(theme),
-                  ...List.generate(5, (index) => _buildDayColumn(index + 1, sessions, theme)),
-                ],
-              ),
+    return LayoutBuilder(builder: (context, constraints) {
+      return SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: SizedBox(
+          width: constraints.maxWidth > 800 ? constraints.maxWidth : 800,
+          child: Container(
+            decoration: BoxDecoration(
+              color: theme.cardColor,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: theme.dividerColor.withAlpha(25)),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildTimeColumn(theme),
+                ...List.generate(
+                    5, (index) => _buildDayColumn(index + 1, sessions, theme)),
+              ],
             ),
           ),
-        );
-      }
-    );
+        ),
+      );
+    });
   }
 
   Widget _buildTimeColumn(ThemeData theme) {
-    final times = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00'];
+    final times = [
+      '08:00',
+      '09:00',
+      '10:00',
+      '11:00',
+      '12:00',
+      '13:00',
+      '14:00'
+    ];
     return SizedBox(
       width: 80,
       child: Column(
@@ -215,35 +249,53 @@ class TimetableScreen extends ConsumerWidget {
           Container(
             height: 50,
             alignment: Alignment.center,
-            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: theme.dividerColor.withAlpha(25)), right: BorderSide(color: theme.dividerColor.withAlpha(25)))),
-            child: const Text('Time', style: TextStyle(fontWeight: FontWeight.bold)),
+            decoration: BoxDecoration(
+                border: Border(
+                    bottom: BorderSide(color: theme.dividerColor.withAlpha(25)),
+                    right:
+                        BorderSide(color: theme.dividerColor.withAlpha(25)))),
+            child: const Text('Time',
+                style: TextStyle(fontWeight: FontWeight.bold)),
           ),
           ...times.map((time) => Container(
-            height: 100, // Fixed height per hour slot
-            alignment: Alignment.topCenter,
-            padding: const EdgeInsets.only(top: 8),
-            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: theme.dividerColor.withAlpha(25)), right: BorderSide(color: theme.dividerColor.withAlpha(25)))),
-            child: Text(time, style: const TextStyle(fontSize: 12, color: Colors.grey)),
-          )),
+                height: 100, // Fixed height per hour slot
+                alignment: Alignment.topCenter,
+                padding: const EdgeInsets.only(top: 8),
+                decoration: BoxDecoration(
+                    border: Border(
+                        bottom:
+                            BorderSide(color: theme.dividerColor.withAlpha(25)),
+                        right: BorderSide(
+                            color: theme.dividerColor.withAlpha(25)))),
+                child: Text(time,
+                    style: const TextStyle(fontSize: 12, color: Colors.grey)),
+              )),
         ],
       ),
     );
   }
 
-  Widget _buildDayColumn(int day, List<TimetableSession> sessions, ThemeData theme) {
+  Widget _buildDayColumn(
+      int day, List<TimetableSession> sessions, ThemeData theme) {
     final dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
     final daySessions = sessions.where((s) => s.dayOfWeek == day).toList();
-    
+
     return Expanded(
       child: Container(
-        decoration: BoxDecoration(border: Border(right: BorderSide(color: theme.dividerColor.withAlpha(25)))),
+        decoration: BoxDecoration(
+            border: Border(
+                right: BorderSide(color: theme.dividerColor.withAlpha(25)))),
         child: Column(
           children: [
             Container(
               height: 50,
               alignment: Alignment.center,
-              decoration: BoxDecoration(border: Border(bottom: BorderSide(color: theme.dividerColor.withAlpha(25)))),
-              child: Text(dayNames[day - 1], style: const TextStyle(fontWeight: FontWeight.bold)),
+              decoration: BoxDecoration(
+                  border: Border(
+                      bottom:
+                          BorderSide(color: theme.dividerColor.withAlpha(25)))),
+              child: Text(dayNames[day - 1],
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
             ),
             SizedBox(
               height: 700, // 7 hours * 100 height
@@ -256,7 +308,9 @@ class TimetableScreen extends ConsumerWidget {
                   final topOffset = (startHour * 100) + (startMin / 60 * 100);
 
                   final endParts = session.endTime.split(':');
-                  final durationMins = ((int.parse(endParts[0]) * 60 + int.parse(endParts[1])) - (int.parse(startParts[0]) * 60 + startMin));
+                  final durationMins =
+                      ((int.parse(endParts[0]) * 60 + int.parse(endParts[1])) -
+                          (int.parse(startParts[0]) * 60 + startMin));
                   final height = (durationMins / 60) * 100;
 
                   return Positioned(
@@ -301,20 +355,29 @@ class TimetableScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(session.subjectId, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: textColor), overflow: TextOverflow.ellipsis),
+          Text(session.subjectId,
+              style: TextStyle(
+                  fontWeight: FontWeight.bold, fontSize: 12, color: textColor),
+              overflow: TextOverflow.ellipsis),
           if (session.type != 'Break') ...[
             const SizedBox(height: 2),
-            Text('${session.startTime} - ${session.endTime}', style: const TextStyle(fontSize: 10, color: Colors.grey)),
+            Text('${session.startTime} - ${session.endTime}',
+                style: const TextStyle(fontSize: 10, color: Colors.grey)),
             const Spacer(),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(session.roomId, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w500)),
-                Text(session.teacherId, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w500)),
+                Text(session.roomId,
+                    style: const TextStyle(
+                        fontSize: 10, fontWeight: FontWeight.w500)),
+                Text(session.teacherId,
+                    style: const TextStyle(
+                        fontSize: 10, fontWeight: FontWeight.w500)),
               ],
             ),
           ] else ...[
-            Text('${session.startTime} - ${session.endTime}', style: const TextStyle(fontSize: 10, color: Colors.grey)),
+            Text('${session.startTime} - ${session.endTime}',
+                style: const TextStyle(fontSize: 10, color: Colors.grey)),
           ]
         ],
       ),

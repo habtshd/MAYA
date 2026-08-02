@@ -39,22 +39,32 @@ class DepartmentsScreen extends ConsumerWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(dept.name, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                          Text(dept.name,
+                              style: theme.textTheme.titleLarge
+                                  ?.copyWith(fontWeight: FontWeight.bold)),
                           Chip(
                             label: Text('${dept.employeeCount} Employees'),
-                            backgroundColor: AppTheme.primaryColor.withOpacity(0.1),
-                            labelStyle: TextStyle(color: AppTheme.primaryColor),
+                            backgroundColor:
+                                AppTheme.primaryColor.withValues(alpha: 0.1),
+                            labelStyle:
+                                const TextStyle(color: AppTheme.primaryColor),
                           ),
                         ],
                       ),
                       const SizedBox(height: 8),
-                      Text(dept.description, style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+                      Text(dept.description,
+                          style: theme.textTheme.bodyMedium
+                              ?.copyWith(color: Colors.grey)),
                       const SizedBox(height: 16),
                       Row(
                         children: [
-                          const Icon(Icons.person, size: 16, color: Colors.grey),
+                          const Icon(Icons.person,
+                              size: 16, color: Colors.grey),
                           const SizedBox(width: 8),
-                          Text('Head of Department: ${dept.headOfDepartmentName}', style: const TextStyle(fontWeight: FontWeight.w500)),
+                          Text(
+                              'Head of Department: ${dept.headOfDepartmentName}',
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w500)),
                         ],
                       ),
                     ],

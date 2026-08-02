@@ -20,7 +20,8 @@ class AlumniDirectoryScreen extends ConsumerWidget {
       ),
       body: alumniAsync.when(
         data: (alumni) {
-          final totalDonations = alumni.fold<double>(0, (sum, a) => sum + a.totalDonations);
+          final totalDonations =
+              alumni.fold<double>(0, (sum, a) => sum + a.totalDonations);
 
           return Center(
             child: ConstrainedBox(
@@ -54,8 +55,9 @@ class AlumniDirectoryScreen extends ConsumerWidget {
                   const SizedBox(height: 24),
                   Card(
                     elevation: 4,
-                    color: AppTheme.primaryColor.withOpacity(0.05),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    color: AppTheme.primaryColor.withValues(alpha: 0.05),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16)),
                     child: Padding(
                       padding: const EdgeInsets.all(32.0),
                       child: Row(
@@ -64,22 +66,36 @@ class AlumniDirectoryScreen extends ConsumerWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text('Total Alumni in Network', style: TextStyle(color: Colors.grey, fontSize: 16)),
+                                const Text('Total Alumni in Network',
+                                    style: TextStyle(
+                                        color: Colors.grey, fontSize: 16)),
                                 const SizedBox(height: 8),
-                                Text(alumni.length.toString(), style: theme.textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.bold)),
+                                Text(alumni.length.toString(),
+                                    style: theme.textTheme.headlineLarge
+                                        ?.copyWith(
+                                            fontWeight: FontWeight.bold)),
                               ],
                             ),
                           ),
-                          Container(width: 1, height: 60, color: Colors.grey.withOpacity(0.3)),
+                          Container(
+                              width: 1,
+                              height: 60,
+                              color: Colors.grey.withValues(alpha: 0.3)),
                           Expanded(
                             child: Padding(
                               padding: const EdgeInsets.only(left: 32.0),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text('Total Lifetime Donations', style: TextStyle(color: Colors.grey, fontSize: 16)),
+                                  const Text('Total Lifetime Donations',
+                                      style: TextStyle(
+                                          color: Colors.grey, fontSize: 16)),
                                   const SizedBox(height: 8),
-                                  Text('\$${totalDonations.toStringAsFixed(2)}', style: theme.textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.bold, color: Colors.green)),
+                                  Text('\$${totalDonations.toStringAsFixed(2)}',
+                                      style: theme.textTheme.headlineLarge
+                                          ?.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.green)),
                                 ],
                               ),
                             ),
@@ -91,35 +107,51 @@ class AlumniDirectoryScreen extends ConsumerWidget {
                   const SizedBox(height: 32),
                   Card(
                     elevation: 4,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16)),
                     child: ListView.separated(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: alumni.length,
-                      separatorBuilder: (context, index) => const Divider(height: 1),
+                      separatorBuilder: (context, index) =>
+                          const Divider(height: 1),
                       itemBuilder: (context, index) {
                         final person = alumni[index];
                         return ListTile(
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 24, vertical: 12),
                           leading: CircleAvatar(
-                            backgroundColor: AppTheme.primaryColor.withOpacity(0.1),
-                            child: const Icon(Icons.school, color: AppTheme.primaryColor),
+                            backgroundColor:
+                                AppTheme.primaryColor.withValues(alpha: 0.1),
+                            child: const Icon(Icons.school,
+                                color: AppTheme.primaryColor),
                           ),
-                          title: Text(person.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                          title: Text(person.name,
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 16)),
                           subtitle: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const SizedBox(height: 4),
                               Text('Class of ${person.graduationYear}'),
-                              Text('${person.currentUniversity} • ${person.careerField}', style: const TextStyle(color: Colors.grey)),
+                              Text(
+                                  '${person.currentUniversity} • ${person.careerField}',
+                                  style: const TextStyle(color: Colors.grey)),
                             ],
                           ),
                           trailing: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
-                              Text('\$${person.totalDonations.toStringAsFixed(0)}', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green, fontSize: 16)),
-                              const Text('Donated', style: TextStyle(color: Colors.grey, fontSize: 12)),
+                              Text(
+                                  '\$${person.totalDonations.toStringAsFixed(0)}',
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.green,
+                                      fontSize: 16)),
+                              const Text('Donated',
+                                  style: TextStyle(
+                                      color: Colors.grey, fontSize: 12)),
                             ],
                           ),
                           onTap: () {

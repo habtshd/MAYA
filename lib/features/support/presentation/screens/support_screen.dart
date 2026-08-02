@@ -595,10 +595,12 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
                   onSelectChanged: (_) =>
                       ref.read(supportProvider.notifier).selectCase(c.id),
                   color: WidgetStateProperty.resolveWith((states) {
-                    if (isSelected)
+                    if (isSelected) {
                       return const Color(0xFF10B981).withValues(alpha: 0.1);
-                    if (states.contains(WidgetState.hovered))
+                    }
+                    if (states.contains(WidgetState.hovered)) {
                       return const Color(0xFF10B981).withValues(alpha: 0.04);
+                    }
                     return null;
                   }),
                   cells: [
@@ -1145,8 +1147,9 @@ class _SupportScreenState extends ConsumerState<SupportScreen>
                       description: descriptionCtrl.text,
                       assignedTo: selectedAssignee,
                     );
-                if (context.mounted)
+                if (context.mounted) {
                   _showSnack(context, 'Support case opened successfully');
+                }
               },
             ),
           ],

@@ -58,7 +58,8 @@ class BookDetailsScreen extends ConsumerWidget {
                   children: [
                     Card(
                       elevation: 4,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16)),
                       child: Padding(
                         padding: const EdgeInsets.all(32.0),
                         child: Row(
@@ -68,12 +69,17 @@ class BookDetailsScreen extends ConsumerWidget {
                               width: 150,
                               height: 220,
                               decoration: BoxDecoration(
-                                color: theme.primaryColor.withOpacity(0.1),
+                                color:
+                                    theme.primaryColor.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: theme.primaryColor.withOpacity(0.3)),
+                                border: Border.all(
+                                    color: theme.primaryColor
+                                        .withValues(alpha: 0.3)),
                               ),
                               child: Icon(
-                                book.hasDigitalResource ? Icons.tablet_mac : Icons.book,
+                                book.hasDigitalResource
+                                    ? Icons.tablet_mac
+                                    : Icons.book,
                                 size: 80,
                                 color: theme.primaryColor,
                               ),
@@ -85,7 +91,8 @@ class BookDetailsScreen extends ConsumerWidget {
                                 children: [
                                   Text(
                                     book.title,
-                                    style: theme.textTheme.headlineMedium?.copyWith(
+                                    style: theme.textTheme.headlineMedium
+                                        ?.copyWith(
                                       fontWeight: FontWeight.bold,
                                       color: AppTheme.primaryColor,
                                     ),
@@ -101,16 +108,20 @@ class BookDetailsScreen extends ConsumerWidget {
                                   Wrap(
                                     spacing: 8,
                                     runSpacing: 8,
-                                    children: book.categories.map((c) => Chip(label: Text(c))).toList(),
+                                    children: book.categories
+                                        .map((c) => Chip(label: Text(c)))
+                                        .toList(),
                                   ),
                                   const SizedBox(height: 24),
                                   Row(
                                     children: [
                                       _buildInfoCol('ISBN', book.isbn13),
                                       const SizedBox(width: 32),
-                                      _buildInfoCol('Publisher', book.publisher),
+                                      _buildInfoCol(
+                                          'Publisher', book.publisher),
                                       const SizedBox(width: 32),
-                                      _buildInfoCol('Year', book.publicationDate),
+                                      _buildInfoCol(
+                                          'Year', book.publicationDate),
                                     ],
                                   ),
                                 ],
@@ -123,7 +134,8 @@ class BookDetailsScreen extends ConsumerWidget {
                     const SizedBox(height: 32),
                     Text(
                       'Copies & Status',
-                      style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                      style: theme.textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 16),
                     _buildCopiesList(ref, book.id),
@@ -145,7 +157,9 @@ class BookDetailsScreen extends ConsumerWidget {
       children: [
         Text(label, style: const TextStyle(color: Colors.grey, fontSize: 12)),
         const SizedBox(height: 4),
-        Text(value, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: valueColor)),
+        Text(value,
+            style: TextStyle(
+                fontWeight: FontWeight.bold, fontSize: 16, color: valueColor)),
       ],
     );
   }
@@ -182,9 +196,12 @@ class BookDetailsScreen extends ConsumerWidget {
                 subtitle: Text('Condition: ${copy.condition}'),
                 trailing: Chip(
                   label: Text(copy.status),
-                  backgroundColor: isOnLoan ? Colors.orange.shade100 : Colors.green.shade100,
+                  backgroundColor:
+                      isOnLoan ? Colors.orange.shade100 : Colors.green.shade100,
                   labelStyle: TextStyle(
-                    color: isOnLoan ? Colors.orange.shade900 : Colors.green.shade900,
+                    color: isOnLoan
+                        ? Colors.orange.shade900
+                        : Colors.green.shade900,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

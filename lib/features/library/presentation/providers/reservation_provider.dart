@@ -3,17 +3,20 @@ import '../../data/models/reservation_model.dart';
 import '../../data/repositories/library_repository.dart';
 import '../../../../features/auth/presentation/providers/auth_provider.dart';
 
-final reservationProvider = StateNotifierProvider<ReservationNotifier, AsyncValue<List<ReservationModel>>>((ref) {
+final reservationProvider = StateNotifierProvider<ReservationNotifier,
+    AsyncValue<List<ReservationModel>>>((ref) {
   final repo = ref.watch(libraryRepositoryProvider);
   final user = ref.watch(authProvider).user;
   return ReservationNotifier(repo, user?.id ?? '');
 });
 
-class ReservationNotifier extends StateNotifier<AsyncValue<List<ReservationModel>>> {
+class ReservationNotifier
+    extends StateNotifier<AsyncValue<List<ReservationModel>>> {
   final LibraryRepository _repository;
   final String _memberId;
 
-  ReservationNotifier(this._repository, this._memberId) : super(const AsyncValue.loading()) {
+  ReservationNotifier(this._repository, this._memberId)
+      : super(const AsyncValue.loading()) {
     if (_memberId.isNotEmpty) {
       _loadReservations();
     }
@@ -35,7 +38,7 @@ class ReservationNotifier extends StateNotifier<AsyncValue<List<ReservationModel
       state.whenData((reservations) {
         state = AsyncValue.data([...reservations, newReservation]);
       });
-    } catch (e, st) {
+    } catch (e) {
       // In a real app we might want to propagate this error back to the UI explicitly
       print('Error reserving book: $e');
     }

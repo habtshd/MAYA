@@ -24,16 +24,25 @@ class HostelDetailScreen extends ConsumerWidget {
       ),
       body: hostelsAsync.when(
         data: (hostels) {
-          final hostel = hostels.firstWhere((h) => h.id == hostelId, orElse: () => HostelModel(id: '', name: 'Not Found', capacity: 0, wardenId: '', wardenName: '', gender: ''));
-          
+          final hostel = hostels.firstWhere((h) => h.id == hostelId,
+              orElse: () => HostelModel(
+                  id: '',
+                  name: 'Not Found',
+                  capacity: 0,
+                  wardenId: '',
+                  wardenName: '',
+                  gender: ''));
+
           if (hostel.id.isEmpty) {
             return const Center(child: Text('Hostel not found'));
           }
 
           return roomsAsync.when(
             data: (rooms) {
-              final hostelRooms = rooms.where((r) => r.hostelId == hostelId).toList();
-              final totalOccupants = hostelRooms.fold<int>(0, (sum, room) => sum + room.currentOccupants.length);
+              final hostelRooms =
+                  rooms.where((r) => r.hostelId == hostelId).toList();
+              final totalOccupants = hostelRooms.fold<int>(
+                  0, (sum, room) => sum + room.currentOccupants.length);
 
               return Center(
                 child: ConstrainedBox(
@@ -44,26 +53,27 @@ class HostelDetailScreen extends ConsumerWidget {
                       // Header Card
                       Card(
                         elevation: 4,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16)),
                         child: Padding(
                           padding: const EdgeInsets.all(32.0),
                           child: Row(
                             children: [
                               CircleAvatar(
                                 radius: 40,
-                                backgroundColor: hostel.gender == 'Girls' 
-                                  ? Colors.pink.shade100 
-                                  : hostel.gender == 'Boys' 
-                                    ? Colors.blue.shade100 
-                                    : Colors.purple.shade100,
+                                backgroundColor: hostel.gender == 'Girls'
+                                    ? Colors.pink.shade100
+                                    : hostel.gender == 'Boys'
+                                        ? Colors.blue.shade100
+                                        : Colors.purple.shade100,
                                 child: Icon(
                                   Icons.apartment,
                                   size: 40,
-                                  color: hostel.gender == 'Girls' 
-                                    ? Colors.pink 
-                                    : hostel.gender == 'Boys' 
-                                      ? Colors.blue 
-                                      : Colors.purple,
+                                  color: hostel.gender == 'Girls'
+                                      ? Colors.pink
+                                      : hostel.gender == 'Boys'
+                                          ? Colors.blue
+                                          : Colors.purple,
                                 ),
                               ),
                               const SizedBox(width: 24),
@@ -73,21 +83,26 @@ class HostelDetailScreen extends ConsumerWidget {
                                   children: [
                                     Text(
                                       hostel.name,
-                                      style: theme.textTheme.headlineMedium?.copyWith(
+                                      style: theme.textTheme.headlineMedium
+                                          ?.copyWith(
                                         fontWeight: FontWeight.bold,
                                         color: AppTheme.primaryColor,
                                       ),
                                     ),
                                     const SizedBox(height: 8),
-                                    Text('Warden: ${hostel.wardenName}', style: const TextStyle(fontSize: 16)),
+                                    Text('Warden: ${hostel.wardenName}',
+                                        style: const TextStyle(fontSize: 16)),
                                     const SizedBox(height: 16),
                                     Row(
                                       children: [
-                                        _buildInfoChip('Gender: ${hostel.gender}'),
+                                        _buildInfoChip(
+                                            'Gender: ${hostel.gender}'),
                                         const SizedBox(width: 12),
-                                        _buildInfoChip('Capacity: $totalOccupants / ${hostel.capacity}'),
+                                        _buildInfoChip(
+                                            'Capacity: $totalOccupants / ${hostel.capacity}'),
                                         const SizedBox(width: 12),
-                                        _buildInfoChip('Rooms: ${hostelRooms.length}'),
+                                        _buildInfoChip(
+                                            'Rooms: ${hostelRooms.length}'),
                                       ],
                                     ),
                                   ],
@@ -111,7 +126,8 @@ class HostelDetailScreen extends ConsumerWidget {
                       const SizedBox(height: 32),
                       Text(
                         'Rooms & Occupants',
-                        style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+                        style: theme.textTheme.headlineSmall
+                            ?.copyWith(fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 16),
                       ListView.builder(
@@ -120,32 +136,46 @@ class HostelDetailScreen extends ConsumerWidget {
                         itemCount: hostelRooms.length,
                         itemBuilder: (context, index) {
                           final room = hostelRooms[index];
-                          final isFull = room.currentOccupants.length >= room.capacity;
+                          final isFull =
+                              room.currentOccupants.length >= room.capacity;
                           return Card(
                             margin: const EdgeInsets.only(bottom: 12),
                             child: ExpansionTile(
-                              leading: Icon(Icons.meeting_room, color: isFull ? Colors.red : Colors.green),
-                              title: Text('Room ${room.roomNumber}', style: const TextStyle(fontWeight: FontWeight.bold)),
-                              subtitle: Text('${room.currentOccupants.length} / ${room.capacity} Beds Occupied'),
+                              leading: Icon(Icons.meeting_room,
+                                  color: isFull ? Colors.red : Colors.green),
+                              title: Text('Room ${room.roomNumber}',
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold)),
+                              subtitle: Text(
+                                  '${room.currentOccupants.length} / ${room.capacity} Beds Occupied'),
                               children: [
                                 if (room.currentOccupants.isEmpty)
                                   const Padding(
                                     padding: EdgeInsets.all(16.0),
-                                    child: Text('No occupants assigned to this room yet.', style: TextStyle(color: Colors.grey)),
+                                    child: Text(
+                                        'No occupants assigned to this room yet.',
+                                        style: TextStyle(color: Colors.grey)),
                                   )
                                 else
                                   ...room.currentOccupants.map((studentId) {
                                     return ListTile(
-                                      leading: const CircleAvatar(child: Icon(Icons.person, size: 16)),
+                                      leading: const CircleAvatar(
+                                          child: Icon(Icons.person, size: 16)),
                                       title: Text(studentId),
                                       trailing: IconButton(
-                                        icon: const Icon(Icons.remove_circle_outline, color: Colors.red),
+                                        icon: const Icon(
+                                            Icons.remove_circle_outline,
+                                            color: Colors.red),
                                         onPressed: () {
-                                          ref.read(hostelActionProvider.notifier).removeStudentFromRoom(room.id, studentId);
+                                          ref
+                                              .read(
+                                                  hostelActionProvider.notifier)
+                                              .removeStudentFromRoom(
+                                                  room.id, studentId);
                                         },
                                       ),
                                     );
-                                  }).toList(),
+                                  }),
                                 if (!isFull)
                                   Padding(
                                     padding: const EdgeInsets.all(8.0),
@@ -184,7 +214,8 @@ class HostelDetailScreen extends ConsumerWidget {
         color: Colors.grey.shade200,
         borderRadius: BorderRadius.circular(20),
       ),
-      child: Text(label, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+      child: Text(label,
+          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
     );
   }
 }

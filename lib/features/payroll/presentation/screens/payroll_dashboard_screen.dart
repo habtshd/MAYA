@@ -14,7 +14,7 @@ class PayrollDashboardScreen extends ConsumerWidget {
     final totalPaid = payrollState.records
         .where((r) => r.status == 'Paid')
         .fold(0.0, (sum, r) => sum + r.netSalary);
-    
+
     final totalPending = payrollState.records
         .where((r) => r.status == 'Pending')
         .fold(0.0, (sum, r) => sum + r.netSalary);
@@ -22,7 +22,8 @@ class PayrollDashboardScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('Staff Payroll', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Staff Payroll',
+            style: TextStyle(fontWeight: FontWeight.bold)),
         backgroundColor: theme.cardColor,
         elevation: 0,
       ),
@@ -39,57 +40,92 @@ class PayrollDashboardScreen extends ConsumerWidget {
                         // Summary Cards
                         Row(
                           children: [
-                            Expanded(child: _buildSummaryCard('Total Paid', '\$${totalPaid.toStringAsFixed(2)}', Colors.green, theme)),
+                            Expanded(
+                                child: _buildSummaryCard(
+                                    'Total Paid',
+                                    '\$${totalPaid.toStringAsFixed(2)}',
+                                    Colors.green,
+                                    theme)),
                             const SizedBox(width: 16),
-                            Expanded(child: _buildSummaryCard('Total Pending', '\$${totalPending.toStringAsFixed(2)}', Colors.orange, theme)),
+                            Expanded(
+                                child: _buildSummaryCard(
+                                    'Total Pending',
+                                    '\$${totalPending.toStringAsFixed(2)}',
+                                    Colors.orange,
+                                    theme)),
                           ],
                         ),
                         const SizedBox(height: 32),
-                        Text('Payroll Records', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+                        Text('Payroll Records',
+                            style: theme.textTheme.headlineSmall
+                                ?.copyWith(fontWeight: FontWeight.bold)),
                         const SizedBox(height: 16),
-                        
+
                         // Records Table/List
                         Container(
                           decoration: BoxDecoration(
                             color: theme.cardColor,
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: theme.dividerColor.withAlpha(25)),
+                            border: Border.all(
+                                color: theme.dividerColor.withAlpha(25)),
                           ),
                           child: ListView.separated(
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: payrollState.records.length,
-                            separatorBuilder: (_, __) => const Divider(height: 1),
+                            separatorBuilder: (_, __) =>
+                                const Divider(height: 1),
                             itemBuilder: (context, index) {
                               final record = payrollState.records[index];
                               return ListTile(
-                                contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                                contentPadding: const EdgeInsets.symmetric(
+                                    horizontal: 24, vertical: 12),
                                 leading: CircleAvatar(
-                                  backgroundColor: AppTheme.primaryColor.withOpacity(0.1),
-                                  child: const Icon(Icons.person, color: AppTheme.primaryColor),
+                                  backgroundColor: AppTheme.primaryColor
+                                      .withValues(alpha: 0.1),
+                                  child: const Icon(Icons.person,
+                                      color: AppTheme.primaryColor),
                                 ),
-                                title: Text(record.staffName, style: const TextStyle(fontWeight: FontWeight.bold)),
-                                subtitle: Text('${record.period} • Basic: \$${record.basicSalary.toStringAsFixed(0)}'),
+                                title: Text(record.staffName,
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.bold)),
+                                subtitle: Text(
+                                    '${record.period} • Basic: \$${record.basicSalary.toStringAsFixed(0)}'),
                                 trailing: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Column(
-                                      crossAxisAlignment: CrossAxisAlignment.end,
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.end,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
-                                        Text('\$${record.netSalary.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                                        Text(
+                                            '\$${record.netSalary.toStringAsFixed(2)}',
+                                            style: const TextStyle(
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 16)),
                                         const SizedBox(height: 4),
                                         Container(
-                                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 8, vertical: 2),
                                           decoration: BoxDecoration(
-                                            color: record.status == 'Paid' ? Colors.green.withOpacity(0.1) : Colors.orange.withOpacity(0.1),
-                                            borderRadius: BorderRadius.circular(8),
+                                            color: record.status == 'Paid'
+                                                ? Colors.green
+                                                    .withValues(alpha: 0.1)
+                                                : Colors.orange
+                                                    .withValues(alpha: 0.1),
+                                            borderRadius:
+                                                BorderRadius.circular(8),
                                           ),
-                                          child: Text(record.status, style: TextStyle(
-                                            color: record.status == 'Paid' ? Colors.green : Colors.orange,
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.bold,
-                                          )),
+                                          child: Text(record.status,
+                                              style: TextStyle(
+                                                color: record.status == 'Paid'
+                                                    ? Colors.green
+                                                    : Colors.orange,
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.bold,
+                                              )),
                                         ),
                                       ],
                                     ),
@@ -97,12 +133,17 @@ class PayrollDashboardScreen extends ConsumerWidget {
                                     if (record.status == 'Pending')
                                       TextButton(
                                         onPressed: () {
-                                          ref.read(payrollProvider.notifier).updateStatus(record.id, 'Paid');
+                                          ref
+                                              .read(payrollProvider.notifier)
+                                              .updateStatus(record.id, 'Paid');
                                         },
                                         child: const Text('Mark Paid'),
                                       )
                                     else
-                                      const IconButton(icon: Icon(Icons.check_circle, color: Colors.green), onPressed: null),
+                                      const IconButton(
+                                          icon: Icon(Icons.check_circle,
+                                              color: Colors.green),
+                                          onPressed: null),
                                   ],
                                 ),
                               );
@@ -118,7 +159,8 @@ class PayrollDashboardScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildSummaryCard(String title, String value, Color color, ThemeData theme) {
+  Widget _buildSummaryCard(
+      String title, String value, Color color, ThemeData theme) {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
@@ -129,9 +171,12 @@ class PayrollDashboardScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: theme.textTheme.titleMedium?.copyWith(color: Colors.grey)),
+          Text(title,
+              style: theme.textTheme.titleMedium?.copyWith(color: Colors.grey)),
           const SizedBox(height: 8),
-          Text(value, style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold, color: color)),
+          Text(value,
+              style: theme.textTheme.headlineMedium
+                  ?.copyWith(fontWeight: FontWeight.bold, color: color)),
         ],
       ),
     );

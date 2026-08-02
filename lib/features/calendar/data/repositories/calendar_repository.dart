@@ -6,8 +6,6 @@ import '../models/calendar_event_model.dart';
 
 class CalendarRepository {
   // Mock data backend
-  List<CalendarEvent> _events = [];
-
   CalendarRepository() {
     // We will initialize from SharedPreferences in getEvents.
   }
@@ -15,7 +13,7 @@ class CalendarRepository {
   Future<void> _seedInitialData(SharedPreferences prefs) async {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    
+
     final initialEvents = [
       CalendarEvent(
         id: 'evt_1',
@@ -69,21 +67,24 @@ class CalendarRepository {
         color: Colors.red,
       ),
     ];
-    await prefs.setString('calendar_events', jsonEncode(initialEvents.map((e) => e.toJson()).toList()));
+    await prefs.setString('calendar_events',
+        jsonEncode(initialEvents.map((e) => e.toJson()).toList()));
   }
 
   Future<List<CalendarEvent>> getEvents() async {
     final prefs = await SharedPreferences.getInstance();
     String? raw = prefs.getString('calendar_events');
-    
+
     if (raw == null) {
       await _seedInitialData(prefs);
       raw = prefs.getString('calendar_events');
     }
-    
+
     if (raw != null) {
       final list = jsonDecode(raw) as List;
-      return list.map((e) => CalendarEvent.fromJson(e as Map<String, dynamic>)).toList();
+      return list
+          .map((e) => CalendarEvent.fromJson(e as Map<String, dynamic>))
+          .toList();
     }
     return [];
   }
@@ -91,22 +92,25 @@ class CalendarRepository {
   Future<CalendarEvent> createEvent(CalendarEvent event) async {
     final prefs = await SharedPreferences.getInstance();
     final events = await getEvents();
-    
-    final newEvent = event.copyWith(id: 'evt_${DateTime.now().millisecondsSinceEpoch}');
+
+    final newEvent =
+        event.copyWith(id: 'evt_${DateTime.now().millisecondsSinceEpoch}');
     events.add(newEvent);
-    
-    await prefs.setString('calendar_events', jsonEncode(events.map((e) => e.toJson()).toList()));
+
+    await prefs.setString(
+        'calendar_events', jsonEncode(events.map((e) => e.toJson()).toList()));
     return newEvent;
   }
 
   Future<CalendarEvent> updateEvent(CalendarEvent event) async {
     final prefs = await SharedPreferences.getInstance();
     final events = await getEvents();
-    
+
     final index = events.indexWhere((e) => e.id == event.id);
     if (index != -1) {
       events[index] = event;
-      await prefs.setString('calendar_events', jsonEncode(events.map((e) => e.toJson()).toList()));
+      await prefs.setString('calendar_events',
+          jsonEncode(events.map((e) => e.toJson()).toList()));
     }
     return event;
   }
@@ -114,9 +118,10 @@ class CalendarRepository {
   Future<void> deleteEvent(String id) async {
     final prefs = await SharedPreferences.getInstance();
     final events = await getEvents();
-    
+
     events.removeWhere((e) => e.id == id);
-    await prefs.setString('calendar_events', jsonEncode(events.map((e) => e.toJson()).toList()));
+    await prefs.setString(
+        'calendar_events', jsonEncode(events.map((e) => e.toJson()).toList()));
   }
 }
 

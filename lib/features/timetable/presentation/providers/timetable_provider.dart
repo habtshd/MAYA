@@ -1,16 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/models/timetable_model.dart';
 import '../../data/repositories/timetable_repository.dart';
-import 'package:flutter/material.dart';
 
 class TimetableState {
   final bool isLoading;
   final List<TimetableSession> sessions;
   final String? error;
 
-  TimetableState({this.isLoading = false, this.sessions = const [], this.error});
+  TimetableState(
+      {this.isLoading = false, this.sessions = const [], this.error});
 
-  TimetableState copyWith({bool? isLoading, List<TimetableSession>? sessions, String? error}) {
+  TimetableState copyWith(
+      {bool? isLoading, List<TimetableSession>? sessions, String? error}) {
     return TimetableState(
       isLoading: isLoading ?? this.isLoading,
       sessions: sessions ?? this.sessions,
@@ -39,7 +40,7 @@ class TimetableNotifier extends StateNotifier<TimetableState> {
   // Conflict Detection Logic
   List<String> checkConflicts(TimetableSession newSession) {
     final conflicts = <String>[];
-    
+
     // Skip checking breaks without teacher/room
     if (newSession.type == 'Break') return conflicts;
 
@@ -57,18 +58,24 @@ class TimetableNotifier extends StateNotifier<TimetableState> {
       bool overlaps = (newStart < existingEnd && newEnd > existingStart);
 
       if (overlaps) {
-        if (existing.teacherId == newSession.teacherId && existing.teacherId.isNotEmpty) {
-          conflicts.add('Teacher double-booked: Teacher ${existing.teacherId} is already teaching ${existing.classId} at this time.');
+        if (existing.teacherId == newSession.teacherId &&
+            existing.teacherId.isNotEmpty) {
+          conflicts.add(
+              'Teacher double-booked: Teacher ${existing.teacherId} is already teaching ${existing.classId} at this time.');
         }
-        if (existing.roomId == newSession.roomId && existing.roomId.isNotEmpty) {
-          conflicts.add('Room double-booked: Room ${existing.roomId} is already used for ${existing.classId} at this time.');
+        if (existing.roomId == newSession.roomId &&
+            existing.roomId.isNotEmpty) {
+          conflicts.add(
+              'Room double-booked: Room ${existing.roomId} is already used for ${existing.classId} at this time.');
         }
-        if (existing.classId == newSession.classId && existing.classId.isNotEmpty) {
-          conflicts.add('Class double-booked: Class ${existing.classId} already has ${existing.subjectId} at this time.');
+        if (existing.classId == newSession.classId &&
+            existing.classId.isNotEmpty) {
+          conflicts.add(
+              'Class double-booked: Class ${existing.classId} already has ${existing.subjectId} at this time.');
         }
       }
     }
-    
+
     return conflicts;
   }
 
@@ -99,14 +106,16 @@ class TimetableNotifier extends StateNotifier<TimetableState> {
   }
 }
 
-final timetableProvider = StateNotifierProvider<TimetableNotifier, TimetableState>((ref) {
+final timetableProvider =
+    StateNotifierProvider<TimetableNotifier, TimetableState>((ref) {
   return TimetableNotifier(ref.watch(timetableRepositoryProvider));
 });
 
 // View mode (Class, Teacher, Room)
 final timetableViewModeProvider = StateProvider<String>((ref) => 'Class');
 // Selected Entity (e.g. 'Grade 6A' or 'TCH-001')
-final timetableSelectedEntityProvider = StateProvider<String>((ref) => 'Grade 6A');
+final timetableSelectedEntityProvider =
+    StateProvider<String>((ref) => 'Grade 6A');
 
 // Filtered sessions based on view mode and entity
 final filteredTimetableProvider = Provider<List<TimetableSession>>((ref) {

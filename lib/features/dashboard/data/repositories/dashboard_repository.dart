@@ -27,7 +27,6 @@ class DashboardRepository {
 
   Future<void> updateDashboardData(DashboardData data) async {
     try {
-      final prefs = await SharedPreferences.getInstance();
       // We assume DashboardData can be converted back to JSON.
       // Wait, DashboardData doesn't have a toJson() currently.
       // We'll need to implement toJson or just save the raw fields if we add it.

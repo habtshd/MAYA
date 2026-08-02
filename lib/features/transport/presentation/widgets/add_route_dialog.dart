@@ -39,31 +39,36 @@ class _AddRouteDialogState extends ConsumerState<AddRouteDialog> {
                   Container(
                     padding: const EdgeInsets.all(8),
                     margin: const EdgeInsets.only(bottom: 16),
-                    color: Colors.red.withOpacity(0.1),
-                    child: Text(_errorMsg!, style: const TextStyle(color: Colors.red)),
+                    color: Colors.red.withValues(alpha: 0.1),
+                    child: Text(_errorMsg!,
+                        style: const TextStyle(color: Colors.red)),
                   ),
                 TextFormField(
                   decoration: const InputDecoration(labelText: 'Route Name'),
                   onChanged: (val) => _routeName = val,
-                  validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                  validator: (val) =>
+                      val == null || val.isEmpty ? 'Required' : null,
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
                   decoration: const InputDecoration(labelText: 'Bus Number'),
                   onChanged: (val) => _busNumber = val,
-                  validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                  validator: (val) =>
+                      val == null || val.isEmpty ? 'Required' : null,
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
                   decoration: const InputDecoration(labelText: 'Driver Name'),
                   onChanged: (val) => _driverName = val,
-                  validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                  validator: (val) =>
+                      val == null || val.isEmpty ? 'Required' : null,
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
                   decoration: const InputDecoration(labelText: 'Driver Phone'),
                   onChanged: (val) => _driverPhone = val,
-                  validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                  validator: (val) =>
+                      val == null || val.isEmpty ? 'Required' : null,
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
@@ -71,7 +76,9 @@ class _AddRouteDialogState extends ConsumerState<AddRouteDialog> {
                   keyboardType: TextInputType.number,
                   initialValue: _capacity.toString(),
                   onChanged: (val) => _capacity = int.tryParse(val) ?? 40,
-                  validator: (val) => val == null || int.tryParse(val) == null ? 'Must be a valid number' : null,
+                  validator: (val) => val == null || int.tryParse(val) == null
+                      ? 'Must be a valid number'
+                      : null,
                 ),
               ],
             ),
@@ -85,8 +92,15 @@ class _AddRouteDialogState extends ConsumerState<AddRouteDialog> {
         ),
         ElevatedButton(
           onPressed: _isSubmitting ? null : _submit,
-          style: ElevatedButton.styleFrom(backgroundColor: AppTheme.primaryColor, foregroundColor: Colors.white),
-          child: _isSubmitting ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Text('Save'),
+          style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.primaryColor,
+              foregroundColor: Colors.white),
+          child: _isSubmitting
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2))
+              : const Text('Save'),
         ),
       ],
     );
@@ -94,7 +108,7 @@ class _AddRouteDialogState extends ConsumerState<AddRouteDialog> {
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
-    
+
     setState(() {
       _isSubmitting = true;
       _errorMsg = null;
@@ -112,8 +126,9 @@ class _AddRouteDialogState extends ConsumerState<AddRouteDialog> {
         stops: ['Main Campus'],
       );
 
-      final newRoute = await ref.read(transportProvider.notifier).addRoute(route);
-      
+      final newRoute =
+          await ref.read(transportProvider.notifier).addRoute(route);
+
       if (newRoute != null) {
         if (mounted) Navigator.of(context).pop();
       } else {

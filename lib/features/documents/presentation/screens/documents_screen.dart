@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../../shared/widgets/maya_button.dart';
 import '../providers/documents_provider.dart';
 import '../../data/models/document_model.dart';
 
@@ -1005,8 +1004,9 @@ class _DocumentsScreenState extends ConsumerState<DocumentsScreen>
                       fileSizeBytes: 512000,
                       mimeType: 'application/pdf',
                     );
-                if (context.mounted)
+                if (context.mounted) {
                   _showSnack(context, 'Document uploaded securely to vault');
+                }
               },
             ),
           ],

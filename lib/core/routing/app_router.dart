@@ -75,12 +75,10 @@ import '../../features/canteen/presentation/screens/canteen_dashboard_screen.dar
 import '../../features/visitors/presentation/screens/visitor_dashboard_screen.dart';
 import '../../features/visitors/presentation/screens/visitor_check_in_screen.dart';
 import '../../features/alumni/presentation/screens/alumni_directory_screen.dart';
-import '../../features/inventory/presentation/screens/inventory_screen.dart' as school_inventory;
+import '../../features/inventory/presentation/screens/inventory_screen.dart'
+    as school_inventory;
 import '../../features/inventory/presentation/screens/maintenance_screen.dart';
 import '../../features/payroll/presentation/screens/payroll_dashboard_screen.dart';
-import '../../features/support/presentation/screens/support_screen.dart';
-import '../../features/reports/presentation/screens/reports_screen.dart';
-import '../../features/maya_ai/presentation/screens/maya_ai_screen.dart';
 import '../presentation/app_shell.dart';
 
 CustomTransitionPage _buildPageTransition(Widget child) {
@@ -121,19 +119,34 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       if (isAuth && isLoginRoute) {
         return '/';
       }
-      
+
       if (isAuth && authState.user != null) {
         final role = authState.user!.role.toLowerCase();
         final path = state.uri.path;
 
-        if (isUnauthorizedRoute) return null; // Always allow viewing the unauthorized screen if logged in
+        if (isUnauthorizedRoute)
+          return null; // Always allow viewing the unauthorized screen if logged in
 
         // Admin has full access
         if (role == 'admin') return null;
 
         // Teacher access
         if (role == 'teacher') {
-          final allowedPrefixes = ['/', '/students', '/classes', '/attendance', '/grades', '/assignments', '/timetable', '/messages', '/calendar', '/announcements', '/library', '/documents', '/maya-ai'];
+          final allowedPrefixes = [
+            '/',
+            '/students',
+            '/classes',
+            '/attendance',
+            '/grades',
+            '/assignments',
+            '/timetable',
+            '/messages',
+            '/calendar',
+            '/announcements',
+            '/library',
+            '/documents',
+            '/maya-ai'
+          ];
           bool allowed = false;
           for (var prefix in allowedPrefixes) {
             if (path == prefix || path.startsWith('$prefix/')) {
@@ -147,7 +160,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 
         // Parent access
         if (role == 'parent') {
-          final allowedPrefixes = ['/', '/students', '/payments', '/messages', '/calendar', '/announcements', '/documents', '/attendance', '/grades'];
+          final allowedPrefixes = [
+            '/',
+            '/students',
+            '/payments',
+            '/messages',
+            '/calendar',
+            '/announcements',
+            '/documents',
+            '/attendance',
+            '/grades'
+          ];
           bool allowed = false;
           for (var prefix in allowedPrefixes) {
             if (path == prefix || path.startsWith('$prefix/')) {
@@ -158,10 +181,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           if (!allowed) return '/unauthorized';
           return null;
         }
-        
+
         // Student access
         if (role == 'student') {
-          final allowedPrefixes = ['/', '/grades', '/assignments', '/timetable', '/calendar', '/announcements', '/library'];
+          final allowedPrefixes = [
+            '/',
+            '/grades',
+            '/assignments',
+            '/timetable',
+            '/calendar',
+            '/announcements',
+            '/library'
+          ];
           bool allowed = false;
           for (var prefix in allowedPrefixes) {
             if (path == prefix || path.startsWith('$prefix/')) {
@@ -199,25 +230,27 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/maya-ai',
-            pageBuilder: (context, state) => _buildPageTransition(
-                MayaAiScreen(initialSection: state.uri.queryParameters['section'])),
+            pageBuilder: (context, state) => _buildPageTransition(MayaAiScreen(
+                initialSection: state.uri.queryParameters['section'])),
             routes: [
               GoRoute(
                 path: ':section',
                 pageBuilder: (context, state) => _buildPageTransition(
-                    MayaAiScreen(initialSection: state.pathParameters['section'])),
+                    MayaAiScreen(
+                        initialSection: state.pathParameters['section'])),
               ),
             ],
           ),
           GoRoute(
             path: '/bright-ai',
-            pageBuilder: (context, state) => _buildPageTransition(
-                MayaAiScreen(initialSection: state.uri.queryParameters['section'])),
+            pageBuilder: (context, state) => _buildPageTransition(MayaAiScreen(
+                initialSection: state.uri.queryParameters['section'])),
             routes: [
               GoRoute(
                 path: ':section',
                 pageBuilder: (context, state) => _buildPageTransition(
-                    MayaAiScreen(initialSection: state.pathParameters['section'])),
+                    MayaAiScreen(
+                        initialSection: state.pathParameters['section'])),
               ),
             ],
           ),
@@ -228,27 +261,33 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: 'add',
-                pageBuilder: (context, state) => _buildPageTransition(const AddBookScreen()),
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const AddBookScreen()),
               ),
               GoRoute(
                 path: 'book/:id',
-                pageBuilder: (context, state) => _buildPageTransition(BookDetailsScreen(bookId: state.pathParameters['id']!)),
+                pageBuilder: (context, state) => _buildPageTransition(
+                    BookDetailsScreen(bookId: state.pathParameters['id']!)),
               ),
               GoRoute(
                 path: 'circulation',
-                pageBuilder: (context, state) => _buildPageTransition(const CirculationScreen()),
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const CirculationScreen()),
               ),
               GoRoute(
                 path: 'catalog',
-                pageBuilder: (context, state) => _buildPageTransition(const CatalogScreen()),
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const CatalogScreen()),
               ),
               GoRoute(
                 path: 'inventory',
-                pageBuilder: (context, state) => _buildPageTransition(const InventoryScreen()),
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const InventoryScreen()),
               ),
               GoRoute(
                 path: 'acquisitions',
-                pageBuilder: (context, state) => _buildPageTransition(const AcquisitionsScreen()),
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const AcquisitionsScreen()),
               ),
             ],
           ),
@@ -259,7 +298,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: 'add',
-                pageBuilder: (context, state) => _buildPageTransition(const AddStudentScreen()),
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const AddStudentScreen()),
               ),
               GoRoute(
                 path: ':id',
@@ -293,7 +333,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: 'add',
-                pageBuilder: (context, state) => _buildPageTransition(const AddParentScreen()),
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const AddParentScreen()),
               ),
               GoRoute(
                 path: ':id',
@@ -329,15 +370,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: 'add',
-                pageBuilder: (context, state) => _buildPageTransition(const AddStaffScreen()),
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const AddStaffScreen()),
               ),
               GoRoute(
                 path: 'departments',
-                pageBuilder: (context, state) => _buildPageTransition(const DepartmentsScreen()),
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const DepartmentsScreen()),
               ),
               GoRoute(
                 path: 'leave',
-                pageBuilder: (context, state) => _buildPageTransition(const LeaveManagementScreen()),
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const LeaveManagementScreen()),
               ),
               GoRoute(
                 path: ':id',
@@ -353,7 +397,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: 'add',
-                pageBuilder: (context, state) => _buildPageTransition(const AddClassScreen()),
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const AddClassScreen()),
               ),
               GoRoute(
                 path: ':id',
@@ -434,18 +479,39 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 _buildPageTransition(const AcademicsScreen()),
             routes: [
               GoRoute(
-                path: 'add',
-                pageBuilder: (context, state) => _buildPageTransition(const AddAcademicItemScreen()),
-                routes: [
-                  GoRoute(path: 'year', pageBuilder: (context, state) => _buildPageTransition(const AddYearWizard())),
-                  GoRoute(path: 'term', pageBuilder: (context, state) => _buildPageTransition(const AddTermWizard())),
-                  GoRoute(path: 'curriculum', pageBuilder: (context, state) => _buildPageTransition(const AddCurriculumWizard())),
-                  GoRoute(path: 'grade', pageBuilder: (context, state) => _buildPageTransition(const AddGradeWizard())),
-                  GoRoute(path: 'subject', pageBuilder: (context, state) => _buildPageTransition(const AddSubjectWizard())),
-                  GoRoute(path: 'assessment', pageBuilder: (context, state) => _buildPageTransition(const AddAssessmentWizard())),
-                  GoRoute(path: 'grading_scale', pageBuilder: (context, state) => _buildPageTransition(const AddGradingScaleWizard())),
-                ]
-              ),
+                  path: 'add',
+                  pageBuilder: (context, state) =>
+                      _buildPageTransition(const AddAcademicItemScreen()),
+                  routes: [
+                    GoRoute(
+                        path: 'year',
+                        pageBuilder: (context, state) =>
+                            _buildPageTransition(const AddYearWizard())),
+                    GoRoute(
+                        path: 'term',
+                        pageBuilder: (context, state) =>
+                            _buildPageTransition(const AddTermWizard())),
+                    GoRoute(
+                        path: 'curriculum',
+                        pageBuilder: (context, state) =>
+                            _buildPageTransition(const AddCurriculumWizard())),
+                    GoRoute(
+                        path: 'grade',
+                        pageBuilder: (context, state) =>
+                            _buildPageTransition(const AddGradeWizard())),
+                    GoRoute(
+                        path: 'subject',
+                        pageBuilder: (context, state) =>
+                            _buildPageTransition(const AddSubjectWizard())),
+                    GoRoute(
+                        path: 'assessment',
+                        pageBuilder: (context, state) =>
+                            _buildPageTransition(const AddAssessmentWizard())),
+                    GoRoute(
+                        path: 'grading_scale',
+                        pageBuilder: (context, state) => _buildPageTransition(
+                            const AddGradingScaleWizard())),
+                  ]),
             ],
           ),
           GoRoute(
@@ -456,7 +522,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: ':id',
                 pageBuilder: (context, state) => _buildPageTransition(
-                    StudentAttendanceDetailScreen(studentId: state.pathParameters['id']!)),
+                    StudentAttendanceDetailScreen(
+                        studentId: state.pathParameters['id']!)),
               ),
             ],
           ),
@@ -467,12 +534,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: 'create',
-                pageBuilder: (context, state) => _buildPageTransition(const CreateAssignmentScreen()),
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const CreateAssignmentScreen()),
               ),
               GoRoute(
                 path: ':id',
                 pageBuilder: (context, state) => _buildPageTransition(
-                    AssignmentDetailScreen(assignmentId: state.pathParameters['id']!)),
+                    AssignmentDetailScreen(
+                        assignmentId: state.pathParameters['id']!)),
               ),
             ],
           ),
@@ -483,16 +552,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: 'entry',
-                pageBuilder: (context, state) => _buildPageTransition(const GradeEntryScreen()),
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const GradeEntryScreen()),
               ),
               GoRoute(
                 path: 'assessment/create',
-                pageBuilder: (context, state) => _buildPageTransition(const CreateAssessmentScreen()),
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const CreateAssessmentScreen()),
               ),
               GoRoute(
                 path: ':id',
                 pageBuilder: (context, state) => _buildPageTransition(
-                    StudentGradeDetailScreen(studentId: state.pathParameters['id']!)),
+                    StudentGradeDetailScreen(
+                        studentId: state.pathParameters['id']!)),
               ),
             ],
           ),
@@ -503,12 +575,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: 'invoice/create',
-                pageBuilder: (context, state) => _buildPageTransition(const CreateInvoiceScreen()),
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const CreateInvoiceScreen()),
               ),
               GoRoute(
                 path: ':id',
                 pageBuilder: (context, state) => _buildPageTransition(
-                    PaymentDetailScreen(transactionId: state.pathParameters['id']!)),
+                    PaymentDetailScreen(
+                        transactionId: state.pathParameters['id']!)),
               ),
             ],
           ),
@@ -520,7 +594,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: ':id',
                 pageBuilder: (context, state) => _buildPageTransition(
-                    MobileChatScreen(conversationId: state.pathParameters['id']!)),
+                    MobileChatScreen(
+                        conversationId: state.pathParameters['id']!)),
               ),
             ],
           ),
@@ -536,12 +611,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: 'create',
-                pageBuilder: (context, state) => _buildPageTransition(const CreateAnnouncementScreen()),
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const CreateAnnouncementScreen()),
               ),
               GoRoute(
                 path: ':id',
                 pageBuilder: (context, state) => _buildPageTransition(
-                    AnnouncementDetailScreen(announcementId: state.pathParameters['id']!)),
+                    AnnouncementDetailScreen(
+                        announcementId: state.pathParameters['id']!)),
               ),
             ],
           ),

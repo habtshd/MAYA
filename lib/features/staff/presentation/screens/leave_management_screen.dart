@@ -45,15 +45,22 @@ class LeaveManagementScreen extends ConsumerWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(req.staffName, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                          Text(req.staffName,
+                              style: theme.textTheme.titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.bold)),
                           _buildStatusChip(req.status),
                         ],
                       ),
                       const SizedBox(height: 8),
-                      Text('${req.type} Leave', style: const TextStyle(fontWeight: FontWeight.w500)),
-                      Text('From: ${req.startDate.split('T').first} To: ${req.endDate.split('T').first}', style: theme.textTheme.bodySmall),
+                      Text('${req.type} Leave',
+                          style: const TextStyle(fontWeight: FontWeight.w500)),
+                      Text(
+                          'From: ${req.startDate.split('T').first} To: ${req.endDate.split('T').first}',
+                          style: theme.textTheme.bodySmall),
                       const SizedBox(height: 8),
-                      Text('Reason: ${req.reason}', style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+                      Text('Reason: ${req.reason}',
+                          style: theme.textTheme.bodyMedium
+                              ?.copyWith(color: Colors.grey)),
                       if (req.status == 'Pending') ...[
                         const SizedBox(height: 16),
                         Row(
@@ -61,16 +68,25 @@ class LeaveManagementScreen extends ConsumerWidget {
                           children: [
                             TextButton(
                               onPressed: () {
-                                ref.read(leaveRequestsProvider.notifier).updateLeaveStatus(req.id, 'Rejected', 'ADM-001');
+                                ref
+                                    .read(leaveRequestsProvider.notifier)
+                                    .updateLeaveStatus(
+                                        req.id, 'Rejected', 'ADM-001');
                               },
-                              child: const Text('Reject', style: TextStyle(color: Colors.red)),
+                              child: const Text('Reject',
+                                  style: TextStyle(color: Colors.red)),
                             ),
                             const SizedBox(width: 8),
                             ElevatedButton(
                               onPressed: () {
-                                ref.read(leaveRequestsProvider.notifier).updateLeaveStatus(req.id, 'Approved', 'ADM-001');
+                                ref
+                                    .read(leaveRequestsProvider.notifier)
+                                    .updateLeaveStatus(
+                                        req.id, 'Approved', 'ADM-001');
                               },
-                              style: ElevatedButton.styleFrom(backgroundColor: Colors.green, foregroundColor: Colors.white),
+                              style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.green,
+                                  foregroundColor: Colors.white),
                               child: const Text('Approve'),
                             ),
                           ],
@@ -92,13 +108,19 @@ class LeaveManagementScreen extends ConsumerWidget {
   Widget _buildStatusChip(String status) {
     Color color;
     switch (status) {
-      case 'Approved': color = Colors.green; break;
-      case 'Rejected': color = Colors.red; break;
-      default: color = Colors.orange; break;
+      case 'Approved':
+        color = Colors.green;
+        break;
+      case 'Rejected':
+        color = Colors.red;
+        break;
+      default:
+        color = Colors.orange;
+        break;
     }
     return Chip(
       label: Text(status),
-      backgroundColor: color.withOpacity(0.1),
+      backgroundColor: color.withValues(alpha: 0.1),
       labelStyle: TextStyle(color: color, fontSize: 12),
       padding: EdgeInsets.zero,
     );
@@ -107,34 +129,39 @@ class LeaveManagementScreen extends ConsumerWidget {
   void _showAddLeaveDialog(BuildContext context, WidgetRef ref) {
     // Simple stub for adding leave
     showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: const Text('Request Leave'),
-          content: const Text('Form to request leave would go here.'),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-            ElevatedButton(
-              onPressed: () {
-                final newRequest = LeaveRequestModel(
-                  id: '',
-                  staffId: 'STF-001',
-                  staffName: 'John Doe',
-                  type: 'Sick',
-                  startDate: DateTime.now().toIso8601String(),
-                  endDate: DateTime.now().add(const Duration(days: 2)).toIso8601String(),
-                  status: 'Pending',
-                  reason: 'Not feeling well',
-                  reviewerId: '',
-                );
-                ref.read(leaveRequestsProvider.notifier).submitLeaveRequest(newRequest);
-                Navigator.pop(context);
-              },
-              child: const Text('Submit Dummy Request'),
-            ),
-          ],
-        );
-      }
-    );
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title: const Text('Request Leave'),
+            content: const Text('Form to request leave would go here.'),
+            actions: [
+              TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Cancel')),
+              ElevatedButton(
+                onPressed: () {
+                  final newRequest = LeaveRequestModel(
+                    id: '',
+                    staffId: 'STF-001',
+                    staffName: 'John Doe',
+                    type: 'Sick',
+                    startDate: DateTime.now().toIso8601String(),
+                    endDate: DateTime.now()
+                        .add(const Duration(days: 2))
+                        .toIso8601String(),
+                    status: 'Pending',
+                    reason: 'Not feeling well',
+                    reviewerId: '',
+                  );
+                  ref
+                      .read(leaveRequestsProvider.notifier)
+                      .submitLeaveRequest(newRequest);
+                  Navigator.pop(context);
+                },
+                child: const Text('Submit Dummy Request'),
+              ),
+            ],
+          );
+        });
   }
 }

@@ -13,7 +13,7 @@ class CatalogScreen extends ConsumerStatefulWidget {
 
 class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   String _searchQuery = '';
-  
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -31,7 +31,8 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
           Padding(
             padding: const EdgeInsets.all(24.0),
             child: TextField(
-              onChanged: (val) => setState(() => _searchQuery = val.toLowerCase()),
+              onChanged: (val) =>
+                  setState(() => _searchQuery = val.toLowerCase()),
               decoration: InputDecoration(
                 hintText: 'Search by title, author, or ISBN...',
                 prefixIcon: const Icon(Icons.search),
@@ -48,9 +49,10 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
             margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
             decoration: BoxDecoration(
-              color: const Color(0xFF3B82F6).withOpacity(0.1),
+              color: const Color(0xFF3B82F6).withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFF3B82F6).withOpacity(0.3)),
+              border: Border.all(
+                  color: const Color(0xFF3B82F6).withValues(alpha: 0.3)),
             ),
             child: Row(
               children: [
@@ -59,9 +61,9 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                   child: Transform.scale(
                     scale: 3.5,
                     child: Image.asset(
-                      'assets/images/mayaai_logo.png', 
-                      width: 28, 
-                      height: 28, 
+                      'assets/images/mayaai_logo.png',
+                      width: 28,
+                      height: 28,
                       filterQuality: FilterQuality.high,
                       isAntiAlias: true,
                     ),
@@ -71,13 +73,16 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                 Expanded(
                   child: Text(
                     'Maya AI: "Recommend science books for Grade 7..."',
-                    style: TextStyle(color: theme.textTheme.bodyLarge?.color?.withOpacity(0.7)),
+                    style: TextStyle(
+                        color: theme.textTheme.bodyLarge?.color
+                            ?.withValues(alpha: 0.7)),
                   ),
                 ),
                 ElevatedButton(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('AI analyzing library catalog...')),
+                      const SnackBar(
+                          content: Text('AI analyzing library catalog...')),
                     );
                   },
                   style: ElevatedButton.styleFrom(
@@ -95,12 +100,13 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
               data: (books) {
                 final filteredBooks = books.where((b) {
                   return b.title.toLowerCase().contains(_searchQuery) ||
-                         b.author.toLowerCase().contains(_searchQuery) ||
-                         b.isbn13.contains(_searchQuery);
+                      b.author.toLowerCase().contains(_searchQuery) ||
+                      b.isbn13.contains(_searchQuery);
                 }).toList();
 
                 if (filteredBooks.isEmpty) {
-                  return const Center(child: Text('No books found matching your search.'));
+                  return const Center(
+                      child: Text('No books found matching your search.'));
                 }
 
                 return ListView.builder(
@@ -110,7 +116,8 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                     final book = filteredBooks[index];
                     return Card(
                       margin: const EdgeInsets.only(bottom: 16),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12)),
                       child: Padding(
                         padding: const EdgeInsets.all(16.0),
                         child: Row(
@@ -120,34 +127,51 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                               width: 80,
                               height: 120,
                               decoration: BoxDecoration(
-                                color: AppTheme.primaryColor.withOpacity(0.1),
+                                color: AppTheme.primaryColor
+                                    .withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(8),
                               ),
-                              child: const Icon(Icons.book, size: 40, color: AppTheme.primaryColor),
+                              child: const Icon(Icons.book,
+                                  size: 40, color: AppTheme.primaryColor),
                             ),
                             const SizedBox(width: 16),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(book.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                                  Text(book.title,
+                                      style: const TextStyle(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.bold)),
                                   const SizedBox(height: 4),
-                                  Text('by ${book.author}', style: TextStyle(color: Colors.grey[600], fontSize: 14)),
+                                  Text('by ${book.author}',
+                                      style: TextStyle(
+                                          color: Colors.grey[600],
+                                          fontSize: 14)),
                                   const SizedBox(height: 8),
                                   Wrap(
                                     spacing: 8,
-                                    children: book.categories.map((c) => Chip(
-                                      label: Text(c, style: const TextStyle(fontSize: 10)),
-                                      padding: EdgeInsets.zero,
-                                      visualDensity: VisualDensity.compact,
-                                    )).toList(),
+                                    children: book.categories
+                                        .map((c) => Chip(
+                                              label: Text(c,
+                                                  style: const TextStyle(
+                                                      fontSize: 10)),
+                                              padding: EdgeInsets.zero,
+                                              visualDensity:
+                                                  VisualDensity.compact,
+                                            ))
+                                        .toList(),
                                   ),
                                   const SizedBox(height: 8),
                                   Row(
                                     children: [
-                                      const Icon(Icons.qr_code, size: 14, color: Colors.grey),
+                                      const Icon(Icons.qr_code,
+                                          size: 14, color: Colors.grey),
                                       const SizedBox(width: 4),
-                                      Text(book.isbn13, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                                      Text(book.isbn13,
+                                          style: const TextStyle(
+                                              fontSize: 12,
+                                              color: Colors.grey)),
                                     ],
                                   )
                                 ],
@@ -160,11 +184,15 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                                     padding: const EdgeInsets.only(bottom: 8.0),
                                     child: ElevatedButton.icon(
                                       onPressed: () {
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                          SnackBar(content: Text('Opening digital resource for ${book.title}')),
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                          SnackBar(
+                                              content: Text(
+                                                  'Opening digital resource for ${book.title}')),
                                         );
                                       },
-                                      icon: const Icon(Icons.picture_as_pdf, size: 16),
+                                      icon: const Icon(Icons.picture_as_pdf,
+                                          size: 16),
                                       label: const Text('Read eBook'),
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor: Colors.green,
@@ -174,9 +202,13 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                                   ),
                                 ElevatedButton(
                                   onPressed: () {
-                                    ref.read(reservationProvider.notifier).reserveBook(book.id);
+                                    ref
+                                        .read(reservationProvider.notifier)
+                                        .reserveBook(book.id);
                                     ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(content: Text('Successfully reserved ${book.title}')),
+                                      SnackBar(
+                                          content: Text(
+                                              'Successfully reserved ${book.title}')),
                                     );
                                   },
                                   style: ElevatedButton.styleFrom(

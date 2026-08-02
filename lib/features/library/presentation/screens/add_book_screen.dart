@@ -19,7 +19,7 @@ class _AddBookScreenState extends ConsumerState<AddBookScreen> {
   final _isbnController = TextEditingController();
   final _publisherController = TextEditingController();
   final _yearController = TextEditingController();
-  
+
   String _category = 'Fiction';
   bool _hasDigitalResource = false;
   bool _isSubmitting = false;
@@ -110,7 +110,8 @@ class _AddBookScreenState extends ConsumerState<AddBookScreen> {
             padding: const EdgeInsets.all(24.0),
             child: Card(
               elevation: 4,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
               child: Padding(
                 padding: const EdgeInsets.all(32.0),
                 child: Form(
@@ -133,7 +134,8 @@ class _AddBookScreenState extends ConsumerState<AddBookScreen> {
                           border: OutlineInputBorder(),
                           prefixIcon: Icon(Icons.book),
                         ),
-                        validator: (value) => value == null || value.isEmpty ? 'Required' : null,
+                        validator: (value) =>
+                            value == null || value.isEmpty ? 'Required' : null,
                       ),
                       const SizedBox(height: 16),
                       TextFormField(
@@ -143,7 +145,8 @@ class _AddBookScreenState extends ConsumerState<AddBookScreen> {
                           border: OutlineInputBorder(),
                           prefixIcon: Icon(Icons.person),
                         ),
-                        validator: (value) => value == null || value.isEmpty ? 'Required' : null,
+                        validator: (value) =>
+                            value == null || value.isEmpty ? 'Required' : null,
                       ),
                       const SizedBox(height: 16),
                       Row(
@@ -156,20 +159,24 @@ class _AddBookScreenState extends ConsumerState<AddBookScreen> {
                                 border: OutlineInputBorder(),
                                 prefixIcon: Icon(Icons.qr_code),
                               ),
-                              validator: (value) => value == null || value.isEmpty ? 'Required' : null,
+                              validator: (value) =>
+                                  value == null || value.isEmpty
+                                      ? 'Required'
+                                      : null,
                             ),
                           ),
                           const SizedBox(width: 16),
                           Expanded(
                             child: DropdownButtonFormField<String>(
-                              value: _category,
+                              initialValue: _category,
                               decoration: const InputDecoration(
                                 labelText: 'Category',
                                 border: OutlineInputBorder(),
                                 prefixIcon: Icon(Icons.category),
                               ),
                               items: _categories.map((c) {
-                                return DropdownMenuItem(value: c, child: Text(c));
+                                return DropdownMenuItem(
+                                    value: c, child: Text(c));
                               }).toList(),
                               onChanged: (v) {
                                 if (v != null) setState(() => _category = v);
@@ -208,9 +215,11 @@ class _AddBookScreenState extends ConsumerState<AddBookScreen> {
                       const SizedBox(height: 16),
                       SwitchListTile(
                         title: const Text('Digital Resource Available?'),
-                        subtitle: const Text('eBook or online access available'),
+                        subtitle:
+                            const Text('eBook or online access available'),
                         value: _hasDigitalResource,
-                        onChanged: (v) => setState(() => _hasDigitalResource = v),
+                        onChanged: (v) =>
+                            setState(() => _hasDigitalResource = v),
                         secondary: const Icon(Icons.tablet_mac),
                       ),
                       const SizedBox(height: 32),
@@ -226,8 +235,11 @@ class _AddBookScreenState extends ConsumerState<AddBookScreen> {
                             ),
                           ),
                           child: _isSubmitting
-                              ? const CircularProgressIndicator(color: Colors.white)
-                              : const Text('Save Book', style: TextStyle(fontSize: 16, color: Colors.white)),
+                              ? const CircularProgressIndicator(
+                                  color: Colors.white)
+                              : const Text('Save Book',
+                                  style: TextStyle(
+                                      fontSize: 16, color: Colors.white)),
                         ),
                       ),
                     ],

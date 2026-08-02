@@ -19,34 +19,34 @@ class StaffDocument {
 // Mock documents per staff ID
 final Map<String, List<StaffDocument>> mockStaffDocuments = {
   'default': [
-    StaffDocument(
+    const StaffDocument(
       id: 'd1',
       name: 'Employment Contract',
       category: 'HR',
       uploadDate: '2024-09-01',
     ),
-    StaffDocument(
+    const StaffDocument(
       id: 'd2',
       name: 'Teaching Certification',
       category: 'Certification',
       uploadDate: '2024-08-15',
       expirationDate: '2026-08-15',
     ),
-    StaffDocument(
+    const StaffDocument(
       id: 'd3',
       name: 'DBS / Background Check',
       category: 'Compliance',
       uploadDate: '2024-07-20',
       expirationDate: '2025-07-20',
     ),
-    StaffDocument(
+    const StaffDocument(
       id: 'd4',
       name: 'First Aid Certificate',
       category: 'Training',
       uploadDate: '2024-06-10',
       expirationDate: '2027-06-10',
     ),
-    StaffDocument(
+    const StaffDocument(
       id: 'd5',
       name: 'Performance Review – Term 1',
       category: 'Appraisal',
@@ -185,8 +185,7 @@ class StaffDocumentsTab extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.orange.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(12),
-                border:
-                    Border.all(color: Colors.orange.withValues(alpha: 0.4)),
+                border: Border.all(color: Colors.orange.withValues(alpha: 0.4)),
               ),
               child: Row(
                 children: [
@@ -242,11 +241,16 @@ class StaffDocumentsTab extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: (isExpiringSoon ? Colors.orange : const Color(0xFF8B5CF6)).withValues(alpha: 0.12),
+                        color: (isExpiringSoon
+                                ? Colors.orange
+                                : const Color(0xFF8B5CF6))
+                            .withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(Icons.description_rounded,
-                          color: isExpiringSoon ? Colors.orange : const Color(0xFF8B5CF6),
+                          color: isExpiringSoon
+                              ? Colors.orange
+                              : const Color(0xFF8B5CF6),
                           size: 22),
                     ),
                     const SizedBox(width: 14),
@@ -267,7 +271,8 @@ class StaffDocumentsTab extends StatelessWidget {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 7, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFF8B5CF6).withValues(alpha: 0.12),
+                                  color: const Color(0xFF8B5CF6)
+                                      .withValues(alpha: 0.12),
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(doc.category.toUpperCase(),

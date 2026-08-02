@@ -29,7 +29,9 @@ class _AcquisitionsScreenState extends ConsumerState<AcquisitionsScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Purchase Requests', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                Text('Purchase Requests',
+                    style: theme.textTheme.titleLarge
+                        ?.copyWith(fontWeight: FontWeight.bold)),
                 ElevatedButton.icon(
                   onPressed: () {},
                   icon: const Icon(Icons.add_shopping_cart),
@@ -75,7 +77,12 @@ class _AcquisitionsScreenState extends ConsumerState<AcquisitionsScreen> {
     );
   }
 
-  Widget _buildRequestCard({required String title, required String requester, required String status, required String cost, required Color color}) {
+  Widget _buildRequestCard(
+      {required String title,
+      required String requester,
+      required String status,
+      required String cost,
+      required Color color}) {
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
       child: Padding(
@@ -85,22 +92,29 @@ class _AcquisitionsScreenState extends ConsumerState<AcquisitionsScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: color.withOpacity(0.1),
+                color: color.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: Text(status, style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 12)),
+              child: Text(status,
+                  style: TextStyle(
+                      color: color, fontWeight: FontWeight.bold, fontSize: 12)),
             ),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                  Text('Requested by: $requester', style: const TextStyle(color: Colors.grey)),
+                  Text(title,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.bold, fontSize: 16)),
+                  Text('Requested by: $requester',
+                      style: const TextStyle(color: Colors.grey)),
                 ],
               ),
             ),
-            Text(cost, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            Text(cost,
+                style:
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
             const SizedBox(width: 16),
             IconButton(
               icon: const Icon(Icons.more_vert),

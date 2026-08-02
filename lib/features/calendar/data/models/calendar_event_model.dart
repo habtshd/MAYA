@@ -7,7 +7,8 @@ class CalendarEvent {
   final DateTime startTime;
   final DateTime endTime;
   final bool isAllDay;
-  final String category; // Therapy Session, Appointment, Meeting, Deadline, Holiday, etc.
+  final String
+      category; // Therapy Session, Appointment, Meeting, Deadline, Holiday, etc.
   final String location;
   final String status; // Scheduled, In Progress, Completed, Cancelled
   final List<String> participants;
@@ -68,13 +69,20 @@ class CalendarEvent {
       id: json['id'] as String? ?? '',
       title: json['title'] as String? ?? '',
       description: json['description'] as String? ?? '',
-      startTime: json['startTime'] != null ? DateTime.parse(json['startTime']) : DateTime.now(),
-      endTime: json['endTime'] != null ? DateTime.parse(json['endTime']) : DateTime.now(),
+      startTime: json['startTime'] != null
+          ? DateTime.parse(json['startTime'])
+          : DateTime.now(),
+      endTime: json['endTime'] != null
+          ? DateTime.parse(json['endTime'])
+          : DateTime.now(),
       isAllDay: json['isAllDay'] as bool? ?? false,
       category: json['category'] as String? ?? 'General',
       location: json['location'] as String? ?? '',
       status: json['status'] as String? ?? 'Scheduled',
-      participants: (json['participants'] as List<dynamic>?)?.map((e) => e.toString()).toList() ?? const [],
+      participants: (json['participants'] as List<dynamic>?)
+              ?.map((e) => e.toString())
+              .toList() ??
+          const [],
       studentId: json['studentId'] as String?,
       staffId: json['staffId'] as String?,
       color: json['color'] != null ? Color(json['color'] as int) : null,
@@ -95,7 +103,7 @@ class CalendarEvent {
       'participants': participants,
       'studentId': studentId,
       'staffId': staffId,
-      'color': color?.value,
+      'color': color?.toARGB32(),
     };
   }
 }

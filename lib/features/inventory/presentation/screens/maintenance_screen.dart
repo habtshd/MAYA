@@ -22,7 +22,8 @@ class MaintenanceScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('Maintenance', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Maintenance',
+            style: TextStyle(fontWeight: FontWeight.bold)),
         backgroundColor: theme.cardColor,
         elevation: 0,
         actions: [
@@ -40,11 +41,16 @@ class MaintenanceScreen extends ConsumerWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.build_outlined, size: 64, color: theme.dividerColor),
+                  Icon(Icons.build_outlined,
+                      size: 64, color: theme.dividerColor),
                   const SizedBox(height: 16),
-                  Text('No maintenance records', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                  Text('No maintenance records',
+                      style: theme.textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
-                  Text('Log a maintenance task using the + button above.', style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+                  Text('Log a maintenance task using the + button above.',
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(color: Colors.grey)),
                 ],
               ),
             );
@@ -78,12 +84,16 @@ class MaintenanceScreen extends ConsumerWidget {
               children: [
                 Expanded(
                   child: Text(record.assetName,
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      style: const TextStyle(
+                          fontWeight: FontWeight.bold, fontSize: 16)),
                 ),
                 Chip(
                   label: Text(record.status),
-                  backgroundColor: statusColor.withOpacity(0.1),
-                  labelStyle: TextStyle(color: statusColor, fontSize: 12, fontWeight: FontWeight.bold),
+                  backgroundColor: statusColor.withValues(alpha: 0.1),
+                  labelStyle: TextStyle(
+                      color: statusColor,
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold),
                   padding: EdgeInsets.zero,
                 ),
               ],
@@ -94,22 +104,27 @@ class MaintenanceScreen extends ConsumerWidget {
             const Divider(height: 20),
             Row(
               children: [
-                const Icon(Icons.calendar_today_outlined, size: 14, color: Colors.grey),
+                const Icon(Icons.calendar_today_outlined,
+                    size: 14, color: Colors.grey),
                 const SizedBox(width: 6),
-                Text('Scheduled: ${record.scheduledDate}', style: theme.textTheme.bodySmall),
+                Text('Scheduled: ${record.scheduledDate}',
+                    style: theme.textTheme.bodySmall),
                 if (record.completedDate != null) ...[
                   const SizedBox(width: 16),
-                  const Icon(Icons.check_circle_outline, size: 14, color: Colors.green),
+                  const Icon(Icons.check_circle_outline,
+                      size: 14, color: Colors.green),
                   const SizedBox(width: 6),
                   Text('Completed: ${record.completedDate}',
-                      style: theme.textTheme.bodySmall?.copyWith(color: Colors.green)),
+                      style: theme.textTheme.bodySmall
+                          ?.copyWith(color: Colors.green)),
                 ],
               ],
             ),
             if (record.notes.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(record.notes,
-                  style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey[600])),
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(color: Colors.grey[600])),
             ],
             if (record.cost > 0) ...[
               const SizedBox(height: 8),
@@ -138,24 +153,36 @@ class MaintenanceScreen extends ConsumerWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                TextField(controller: assetCtrl, decoration: const InputDecoration(labelText: 'Asset Name')),
+                TextField(
+                    controller: assetCtrl,
+                    decoration: const InputDecoration(labelText: 'Asset Name')),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
-                  value: type,
+                  initialValue: type,
                   decoration: const InputDecoration(labelText: 'Type'),
-                  items: ['Routine', 'Repair', 'Inspection'].map((t) =>
-                      DropdownMenuItem(value: t, child: Text(t))).toList(),
+                  items: ['Routine', 'Repair', 'Inspection']
+                      .map((t) => DropdownMenuItem(value: t, child: Text(t)))
+                      .toList(),
                   onChanged: (val) => setState(() => type = val!),
                 ),
                 const SizedBox(height: 12),
-                TextField(controller: notesCtrl, decoration: const InputDecoration(labelText: 'Notes'), maxLines: 2),
+                TextField(
+                    controller: notesCtrl,
+                    decoration: const InputDecoration(labelText: 'Notes'),
+                    maxLines: 2),
                 const SizedBox(height: 12),
-                TextField(controller: costCtrl, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Estimated Cost (\$)')),
+                TextField(
+                    controller: costCtrl,
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(
+                        labelText: 'Estimated Cost (\$)')),
               ],
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+            TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Cancel')),
             ElevatedButton(
               onPressed: () async {
                 final record = MaintenanceModel(
@@ -164,14 +191,20 @@ class MaintenanceScreen extends ConsumerWidget {
                   assetName: assetCtrl.text,
                   type: type,
                   status: 'Scheduled',
-                  scheduledDate: DateTime.now().add(const Duration(days: 7)).toIso8601String().split('T').first,
+                  scheduledDate: DateTime.now()
+                      .add(const Duration(days: 7))
+                      .toIso8601String()
+                      .split('T')
+                      .first,
                   notes: notesCtrl.text,
                   cost: double.tryParse(costCtrl.text) ?? 0,
                 );
                 await ref.read(maintenanceProvider.notifier).addRecord(record);
                 if (ctx.mounted) Navigator.pop(ctx);
               },
-              style: ElevatedButton.styleFrom(backgroundColor: AppTheme.primaryColor, foregroundColor: Colors.white),
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: AppTheme.primaryColor,
+                  foregroundColor: Colors.white),
               child: const Text('Save'),
             ),
           ],

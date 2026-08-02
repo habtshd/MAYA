@@ -22,13 +22,16 @@ class DisciplineDashboardScreen extends ConsumerWidget {
       ),
       body: recordsAsync.when(
         data: (records) {
-          final sortedRecords = List.of(records)..sort((a, b) => b.date.compareTo(a.date));
+          final sortedRecords = List.of(records)
+            ..sort((a, b) => b.date.compareTo(a.date));
           final recentRecords = sortedRecords.take(10).toList();
 
           // Calculate some stats
           final meritsCount = records.where((r) => r.type == 'Merit').length;
-          final demeritsCount = records.where((r) => r.type == 'Demerit').length;
-          final infractionsCount = records.where((r) => r.type == 'Infraction').length;
+          final demeritsCount =
+              records.where((r) => r.type == 'Demerit').length;
+          final infractionsCount =
+              records.where((r) => r.type == 'Infraction').length;
 
           return Center(
             child: ConstrainedBox(
@@ -62,17 +65,29 @@ class DisciplineDashboardScreen extends ConsumerWidget {
                   const SizedBox(height: 24),
                   Row(
                     children: [
-                      _buildStatCard('Merits Awarded', meritsCount.toString(), Colors.green, Icons.star, theme),
+                      _buildStatCard('Merits Awarded', meritsCount.toString(),
+                          Colors.green, Icons.star, theme),
                       const SizedBox(width: 16),
-                      _buildStatCard('Demerits Issued', demeritsCount.toString(), Colors.orange, Icons.warning, theme),
+                      _buildStatCard(
+                          'Demerits Issued',
+                          demeritsCount.toString(),
+                          Colors.orange,
+                          Icons.warning,
+                          theme),
                       const SizedBox(width: 16),
-                      _buildStatCard('Major Infractions', infractionsCount.toString(), Colors.red, Icons.gavel, theme),
+                      _buildStatCard(
+                          'Major Infractions',
+                          infractionsCount.toString(),
+                          Colors.red,
+                          Icons.gavel,
+                          theme),
                     ],
                   ),
                   const SizedBox(height: 32),
                   Text(
                     'Recent Records',
-                    style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+                    style: theme.textTheme.headlineSmall
+                        ?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 16),
                   if (recentRecords.isEmpty)
@@ -80,27 +95,45 @@ class DisciplineDashboardScreen extends ConsumerWidget {
                   else
                     Card(
                       elevation: 4,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16)),
                       child: ListView.separated(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: recentRecords.length,
-                        separatorBuilder: (context, index) => const Divider(height: 1),
+                        separatorBuilder: (context, index) =>
+                            const Divider(height: 1),
                         itemBuilder: (context, index) {
                           final record = recentRecords[index];
                           final isMerit = record.type == 'Merit';
                           final isInfraction = record.type == 'Infraction';
 
                           return ListTile(
-                            contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                            contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 24, vertical: 8),
                             leading: CircleAvatar(
-                              backgroundColor: isMerit ? Colors.green.shade100 : isInfraction ? Colors.red.shade100 : Colors.orange.shade100,
+                              backgroundColor: isMerit
+                                  ? Colors.green.shade100
+                                  : isInfraction
+                                      ? Colors.red.shade100
+                                      : Colors.orange.shade100,
                               child: Icon(
-                                isMerit ? Icons.thumb_up : isInfraction ? Icons.error : Icons.warning,
-                                color: isMerit ? Colors.green : isInfraction ? Colors.red : Colors.orange,
+                                isMerit
+                                    ? Icons.thumb_up
+                                    : isInfraction
+                                        ? Icons.error
+                                        : Icons.warning,
+                                color: isMerit
+                                    ? Colors.green
+                                    : isInfraction
+                                        ? Colors.red
+                                        : Colors.orange,
                               ),
                             ),
-                            title: Text('Student: ${record.studentId} - ${record.type}', style: const TextStyle(fontWeight: FontWeight.bold)),
+                            title: Text(
+                                'Student: ${record.studentId} - ${record.type}',
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold)),
                             subtitle: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -109,7 +142,8 @@ class DisciplineDashboardScreen extends ConsumerWidget {
                                 const SizedBox(height: 4),
                                 Text(
                                   'By ${record.reportedBy} on ${DateFormat('MMM d, yyyy').format(record.date)}',
-                                  style: const TextStyle(color: Colors.grey, fontSize: 12),
+                                  style: const TextStyle(
+                                      color: Colors.grey, fontSize: 12),
                                 ),
                               ],
                             ),
@@ -121,11 +155,18 @@ class DisciplineDashboardScreen extends ConsumerWidget {
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 18,
-                                    color: record.points > 0 ? Colors.green : Colors.red,
+                                    color: record.points > 0
+                                        ? Colors.green
+                                        : Colors.red,
                                   ),
                                 ),
                                 const SizedBox(height: 4),
-                                Text(record.status, style: TextStyle(fontSize: 10, color: record.status == 'Active' ? Colors.red : Colors.green)),
+                                Text(record.status,
+                                    style: TextStyle(
+                                        fontSize: 10,
+                                        color: record.status == 'Active'
+                                            ? Colors.red
+                                            : Colors.green)),
                               ],
                             ),
                             onTap: () {
@@ -147,7 +188,8 @@ class DisciplineDashboardScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildStatCard(String title, String value, Color color, IconData icon, ThemeData theme) {
+  Widget _buildStatCard(
+      String title, String value, Color color, IconData icon, ThemeData theme) {
     return Expanded(
       child: Card(
         elevation: 4,
@@ -160,13 +202,15 @@ class DisciplineDashboardScreen extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
+                  color: color.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(icon, color: color, size: 28),
               ),
               const SizedBox(height: 16),
-              Text(value, style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+              Text(value,
+                  style: theme.textTheme.headlineMedium
+                      ?.copyWith(fontWeight: FontWeight.bold)),
               const SizedBox(height: 4),
               Text(title, style: const TextStyle(color: Colors.grey)),
             ],

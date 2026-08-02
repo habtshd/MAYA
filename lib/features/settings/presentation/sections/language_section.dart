@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../shared/widgets/maya_button.dart';
 import '../providers/settings_provider.dart';
 import '../widgets/settings_card.dart';
-import '../widgets/settings_form_field.dart';
 
 class LanguageSection extends ConsumerWidget {
   const LanguageSection({super.key});

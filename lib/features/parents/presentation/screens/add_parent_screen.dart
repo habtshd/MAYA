@@ -30,7 +30,8 @@ class AddParentScreen extends ConsumerWidget {
           onPressed: () => context.pop(),
           tooltip: 'Back to Parents',
         ),
-        title: const Text('Add Parent', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Add Parent',
+            style: TextStyle(fontWeight: FontWeight.bold)),
         backgroundColor: theme.cardColor,
         elevation: 0,
       ),
@@ -43,7 +44,8 @@ class AddParentScreen extends ConsumerWidget {
               child: Center(
                 child: Container(
                   constraints: const BoxConstraints(maxWidth: 600),
-                  child: _buildCurrentStep(state.currentStep, state, notifier, theme),
+                  child: _buildCurrentStep(
+                      state.currentStep, state, notifier, theme),
                 ),
               ),
             ),
@@ -54,7 +56,8 @@ class AddParentScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildHorizontalStepper(AddParentState state, AddParentNotifier notifier, ThemeData theme) {
+  Widget _buildHorizontalStepper(
+      AddParentState state, AddParentNotifier notifier, ThemeData theme) {
     return Container(
       width: double.infinity,
       color: theme.cardColor,
@@ -72,37 +75,53 @@ class AddParentScreen extends ConsumerWidget {
                   ),
                 );
               }
-              
+
               final stepIndex = index ~/ 2;
               final isCurrent = stepIndex == state.currentStep;
               final isPast = stepIndex < state.currentStep;
-              
+
               return InkWell(
                 onTap: isPast ? () => notifier.jumpToStep(stepIndex) : null,
                 borderRadius: BorderRadius.circular(16),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 8.0, vertical: 4.0),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Container(
-                        width: 24, height: 24,
+                        width: 24,
+                        height: 24,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: isCurrent ? AppTheme.primaryColor : (isPast ? Colors.green : theme.dividerColor.withAlpha(50)),
+                          color: isCurrent
+                              ? AppTheme.primaryColor
+                              : (isPast
+                                  ? Colors.green
+                                  : theme.dividerColor.withAlpha(50)),
                         ),
-                        child: isPast 
-                            ? const Icon(Icons.check, size: 14, color: Colors.white)
-                            : (isCurrent 
-                                ? Container(width: 8, height: 8, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.white))
+                        child: isPast
+                            ? const Icon(Icons.check,
+                                size: 14, color: Colors.white)
+                            : (isCurrent
+                                ? Container(
+                                    width: 8,
+                                    height: 8,
+                                    decoration: const BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: Colors.white))
                                 : const SizedBox()),
                       ),
                       const SizedBox(width: 8),
-                      Text(_stepTitles[stepIndex], style: TextStyle(
-                        fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
-                        color: isCurrent ? AppTheme.primaryColor : theme.textTheme.bodyMedium?.color,
-                      )),
+                      Text(_stepTitles[stepIndex],
+                          style: TextStyle(
+                            fontWeight:
+                                isCurrent ? FontWeight.bold : FontWeight.normal,
+                            color: isCurrent
+                                ? AppTheme.primaryColor
+                                : theme.textTheme.bodyMedium?.color,
+                          )),
                     ],
                   ),
                 ),
@@ -114,20 +133,28 @@ class AddParentScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildCurrentStep(int step, AddParentState state, AddParentNotifier notifier, ThemeData theme) {
+  Widget _buildCurrentStep(int step, AddParentState state,
+      AddParentNotifier notifier, ThemeData theme) {
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 300),
-      child: step == 0 ? _buildStep1(state, notifier, theme) : _buildStep2(state, theme),
+      child: step == 0
+          ? _buildStep1(state, notifier, theme)
+          : _buildStep2(state, theme),
     );
   }
 
-  Widget _buildStep1(AddParentState state, AddParentNotifier notifier, ThemeData theme) {
+  Widget _buildStep1(
+      AddParentState state, AddParentNotifier notifier, ThemeData theme) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Parent Information', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+        Text('Parent Information',
+            style: theme.textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        Text('Enter the personal and contact details for the parent or guardian.', style: TextStyle(color: Colors.grey.shade600)),
+        Text(
+            'Enter the personal and contact details for the parent or guardian.',
+            style: TextStyle(color: Colors.grey.shade600)),
         const SizedBox(height: 24),
         if (state.validationErrors.isNotEmpty)
           Container(
@@ -194,16 +221,18 @@ class AddParentScreen extends ConsumerWidget {
           label: 'Communication Preference',
           value: state.draft.communicationPreference,
           items: const ['Email', 'Phone', 'SMS', 'Message'],
-          onChanged: (val) => notifier.updateField(communicationPreference: val),
+          onChanged: (val) =>
+              notifier.updateField(communicationPreference: val),
           theme: theme,
         ),
         const SizedBox(height: 24),
         SwitchListTile(
-          title: const Text('Emergency Contact', style: TextStyle(fontWeight: FontWeight.w600)),
+          title: const Text('Emergency Contact',
+              style: TextStyle(fontWeight: FontWeight.w600)),
           subtitle: const Text('Designate as a primary emergency contact.'),
           value: state.draft.isEmergencyContact,
           onChanged: (val) => notifier.updateField(isEmergencyContact: val),
-          activeColor: AppTheme.primaryColor,
+          activeThumbColor: AppTheme.primaryColor,
           contentPadding: EdgeInsets.zero,
         ),
       ],
@@ -214,9 +243,12 @@ class AddParentScreen extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Review Details', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+        Text('Review Details',
+            style: theme.textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        Text('Review the parent details before saving.', style: TextStyle(color: Colors.grey.shade600)),
+        Text('Review the parent details before saving.',
+            style: TextStyle(color: Colors.grey.shade600)),
         const SizedBox(height: 24),
         Container(
           padding: const EdgeInsets.all(24),
@@ -231,13 +263,17 @@ class AddParentScreen extends ConsumerWidget {
               const Divider(),
               _buildReviewRow('Relationship', state.draft.relation, theme),
               const Divider(),
-              _buildReviewRow('Email', state.draft.email.isEmpty ? 'N/A' : state.draft.email, theme),
+              _buildReviewRow('Email',
+                  state.draft.email.isEmpty ? 'N/A' : state.draft.email, theme),
               const Divider(),
-              _buildReviewRow('Phone', state.draft.phone.isEmpty ? 'N/A' : state.draft.phone, theme),
+              _buildReviewRow('Phone',
+                  state.draft.phone.isEmpty ? 'N/A' : state.draft.phone, theme),
               const Divider(),
-              _buildReviewRow('Preference', state.draft.communicationPreference, theme),
+              _buildReviewRow(
+                  'Preference', state.draft.communicationPreference, theme),
               const Divider(),
-              _buildReviewRow('Emergency', state.draft.isEmergencyContact ? 'Yes' : 'No', theme),
+              _buildReviewRow('Emergency',
+                  state.draft.isEmergencyContact ? 'Yes' : 'No', theme),
             ],
           ),
         ),
@@ -268,7 +304,8 @@ class AddParentScreen extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+        Text(label,
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
         const SizedBox(height: 8),
         TextFormField(
           initialValue: initialValue,
@@ -289,7 +326,8 @@ class AddParentScreen extends ConsumerWidget {
               borderRadius: BorderRadius.circular(8),
               borderSide: const BorderSide(color: AppTheme.primaryColor),
             ),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           ),
         ),
       ],
@@ -307,12 +345,15 @@ class AddParentScreen extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+        Text(label,
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
           initialValue: value,
           onChanged: onChanged,
-          items: items.map((item) => DropdownMenuItem(value: item, child: Text(item))).toList(),
+          items: items
+              .map((item) => DropdownMenuItem(value: item, child: Text(item)))
+              .toList(),
           decoration: InputDecoration(
             errorText: errorText,
             filled: true,
@@ -325,19 +366,22 @@ class AddParentScreen extends ConsumerWidget {
               borderRadius: BorderRadius.circular(8),
               borderSide: BorderSide(color: theme.dividerColor.withAlpha(25)),
             ),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           ),
         ),
       ],
     );
   }
 
-  Widget _buildBottomNavigation(BuildContext context, AddParentState state, AddParentNotifier notifier, ThemeData theme) {
+  Widget _buildBottomNavigation(BuildContext context, AddParentState state,
+      AddParentNotifier notifier, ThemeData theme) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
       decoration: BoxDecoration(
         color: theme.scaffoldBackgroundColor,
-        border: Border(top: BorderSide(color: theme.dividerColor.withAlpha(25))),
+        border:
+            Border(top: BorderSide(color: theme.dividerColor.withAlpha(25))),
       ),
       child: Center(
         child: ConstrainedBox(
@@ -347,22 +391,26 @@ class AddParentScreen extends ConsumerWidget {
             children: [
               if (state.currentStep > 0)
                 TextButton.icon(
-                  onPressed: state.isSaving ? null : () => notifier.previousStep(),
+                  onPressed:
+                      state.isSaving ? null : () => notifier.previousStep(),
                   icon: const Icon(Icons.arrow_back),
                   label: const Text('Back'),
-                  style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16)),
+                  style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 24, vertical: 16)),
                 )
               else
                 const SizedBox(),
-                
               if (state.currentStep < 1)
                 ElevatedButton(
                   onPressed: () => notifier.nextStep(),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppTheme.primaryColor,
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 32, vertical: 16),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30)),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
@@ -375,13 +423,21 @@ class AddParentScreen extends ConsumerWidget {
                 )
               else
                 ElevatedButton.icon(
-                  icon: state.isSaving ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2)) : const Icon(Icons.check),
+                  icon: state.isSaving
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                              color: Colors.white, strokeWidth: 2))
+                      : const Icon(Icons.check),
                   label: Text(state.isSaving ? 'Saving...' : 'Confirm'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.green, 
+                    backgroundColor: Colors.green,
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 32, vertical: 16),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30)),
                   ),
                   onPressed: state.isSaving ? null : () => notifier.submit(),
                 ),
@@ -392,7 +448,8 @@ class AddParentScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildSuccessState(BuildContext context, AddParentState state, ThemeData theme) {
+  Widget _buildSuccessState(
+      BuildContext context, AddParentState state, ThemeData theme) {
     final p = state.draft;
     return Scaffold(
       body: Center(
@@ -404,25 +461,32 @@ class AddParentScreen extends ConsumerWidget {
             children: [
               Container(
                 padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(color: Colors.green.withAlpha(25), shape: BoxShape.circle),
+                decoration: BoxDecoration(
+                    color: Colors.green.withAlpha(25), shape: BoxShape.circle),
                 child: const Icon(Icons.check, size: 64, color: Colors.green),
               ),
               const SizedBox(height: 32),
-              Text('Parent successfully added', style: theme.textTheme.titleMedium?.copyWith(color: Colors.green)),
+              Text('Parent successfully added',
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(color: Colors.green)),
               const SizedBox(height: 16),
-              Text(p.fullName, style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+              Text(p.fullName,
+                  style: theme.textTheme.headlineMedium
+                      ?.copyWith(fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
-              Text(p.id, style: theme.textTheme.bodyLarge?.copyWith(color: Colors.grey)),
+              Text(p.id,
+                  style:
+                      theme.textTheme.bodyLarge?.copyWith(color: Colors.grey)),
               const SizedBox(height: 48),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppTheme.primaryColor,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16), 
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30))
-                  ),
+                      backgroundColor: AppTheme.primaryColor,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30))),
                   onPressed: () => context.go('/parents/${p.id}'),
                   child: const Text('View Parent Profile'),
                 ),
@@ -431,7 +495,10 @@ class AddParentScreen extends ConsumerWidget {
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30))),
+                  style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30))),
                   onPressed: () {
                     context.pop();
                     context.push('/parents/add');

@@ -22,8 +22,10 @@ class VisitorDashboardScreen extends ConsumerWidget {
       ),
       body: visitorsAsync.when(
         data: (visitors) {
-          final activeVisitors = visitors.where((v) => v.status == 'Active').toList();
-          final historyVisitors = visitors.where((v) => v.status == 'CheckedOut').toList();
+          final activeVisitors =
+              visitors.where((v) => v.status == 'Active').toList();
+          final historyVisitors =
+              visitors.where((v) => v.status == 'CheckedOut').toList();
 
           return Center(
             child: ConstrainedBox(
@@ -50,7 +52,8 @@ class VisitorDashboardScreen extends ConsumerWidget {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.green,
                           foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 24, vertical: 16),
                         ),
                       ),
                     ],
@@ -59,18 +62,24 @@ class VisitorDashboardScreen extends ConsumerWidget {
                   if (activeVisitors.isEmpty)
                     Card(
                       elevation: 0,
-                      color: Colors.green.withOpacity(0.1),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      color: Colors.green.withValues(alpha: 0.1),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16)),
                       child: const Padding(
                         padding: EdgeInsets.all(32.0),
-                        child: Center(child: Text('No active visitors on campus.', style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold))),
+                        child: Center(
+                            child: Text('No active visitors on campus.',
+                                style: TextStyle(
+                                    color: Colors.green,
+                                    fontWeight: FontWeight.bold))),
                       ),
                     )
                   else
                     GridView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                      gridDelegate:
+                          const SliverGridDelegateWithMaxCrossAxisExtent(
                         maxCrossAxisExtent: 400,
                         mainAxisSpacing: 16,
                         crossAxisSpacing: 16,
@@ -78,25 +87,32 @@ class VisitorDashboardScreen extends ConsumerWidget {
                       ),
                       itemCount: activeVisitors.length,
                       itemBuilder: (context, index) {
-                        return _buildVisitorCard(context, ref, activeVisitors[index], theme, isActive: true);
+                        return _buildVisitorCard(
+                            context, ref, activeVisitors[index], theme,
+                            isActive: true);
                       },
                     ),
                   const SizedBox(height: 48),
-                  Text('Visitor History', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+                  Text('Visitor History',
+                      style: theme.textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 16),
                   if (historyVisitors.isEmpty)
                     const Text('No historical visitor data.')
                   else
                     Card(
                       elevation: 4,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16)),
                       child: ListView.separated(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: historyVisitors.length,
-                        separatorBuilder: (context, index) => const Divider(height: 1),
+                        separatorBuilder: (context, index) =>
+                            const Divider(height: 1),
                         itemBuilder: (context, index) {
-                          return _buildVisitorListTile(historyVisitors[index], theme);
+                          return _buildVisitorListTile(
+                              historyVisitors[index], theme);
                         },
                       ),
                     ),
@@ -111,13 +127,16 @@ class VisitorDashboardScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildVisitorCard(BuildContext context, WidgetRef ref, visitor, ThemeData theme, {required bool isActive}) {
+  Widget _buildVisitorCard(
+      BuildContext context, WidgetRef ref, visitor, ThemeData theme,
+      {required bool isActive}) {
     final timeFormat = DateFormat('h:mm a');
     return Card(
       elevation: 4,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: AppTheme.primaryColor.withOpacity(0.3), width: 2),
+        side: BorderSide(
+            color: AppTheme.primaryColor.withValues(alpha: 0.3), width: 2),
       ),
       child: Padding(
         padding: const EdgeInsets.all(20.0),
@@ -134,7 +153,8 @@ class VisitorDashboardScreen extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     visitor.name,
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: 18),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -142,15 +162,18 @@ class VisitorDashboardScreen extends ConsumerWidget {
               ],
             ),
             const Spacer(),
-            Text('Purpose: ${visitor.purpose}', style: const TextStyle(fontWeight: FontWeight.w500)),
+            Text('Purpose: ${visitor.purpose}',
+                style: const TextStyle(fontWeight: FontWeight.w500)),
             const SizedBox(height: 4),
-            Text('Host: ${visitor.hostName}', style: const TextStyle(color: Colors.grey, fontSize: 13)),
+            Text('Host: ${visitor.hostName}',
+                style: const TextStyle(color: Colors.grey, fontSize: 13)),
             const SizedBox(height: 8),
             Row(
               children: [
                 const Icon(Icons.access_time, size: 14, color: Colors.grey),
                 const SizedBox(width: 4),
-                Text('In: ${timeFormat.format(visitor.checkInTime)}', style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                Text('In: ${timeFormat.format(visitor.checkInTime)}',
+                    style: const TextStyle(color: Colors.grey, fontSize: 12)),
               ],
             ),
             const SizedBox(height: 16),
@@ -183,7 +206,8 @@ class VisitorDashboardScreen extends ConsumerWidget {
         backgroundColor: Colors.grey.shade200,
         child: const Icon(Icons.history, color: Colors.grey),
       ),
-      title: Text(visitor.name, style: const TextStyle(fontWeight: FontWeight.bold)),
+      title: Text(visitor.name,
+          style: const TextStyle(fontWeight: FontWeight.bold)),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

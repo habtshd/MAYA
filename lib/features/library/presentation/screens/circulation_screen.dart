@@ -13,7 +13,7 @@ class CirculationScreen extends ConsumerStatefulWidget {
 class _CirculationScreenState extends ConsumerState<CirculationScreen> {
   final _copyIdController = TextEditingController();
   final _memberIdController = TextEditingController();
-  
+
   bool _isCheckoutMode = true;
 
   @override
@@ -31,12 +31,14 @@ class _CirculationScreenState extends ConsumerState<CirculationScreen> {
       final memberId = _memberIdController.text.trim();
       if (memberId.isEmpty) return;
       ref.read(circulationProvider.notifier).checkoutCopy(copyId, memberId);
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Checkout successful')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Checkout successful')));
     } else {
       ref.read(circulationProvider.notifier).returnCopy(copyId);
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Return successful')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Return successful')));
     }
-    
+
     _copyIdController.clear();
     _memberIdController.clear();
   }
@@ -61,7 +63,7 @@ class _CirculationScreenState extends ConsumerState<CirculationScreen> {
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withValues(alpha: 0.05),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -78,14 +80,15 @@ class _CirculationScreenState extends ConsumerState<CirculationScreen> {
                     label: const Text('Check Out'),
                     selected: _isCheckoutMode,
                     onSelected: (val) => setState(() => _isCheckoutMode = true),
-                    selectedColor: AppTheme.primaryColor.withOpacity(0.2),
+                    selectedColor: AppTheme.primaryColor.withValues(alpha: 0.2),
                   ),
                   const SizedBox(width: 16),
                   ChoiceChip(
                     label: const Text('Return'),
                     selected: !_isCheckoutMode,
-                    onSelected: (val) => setState(() => _isCheckoutMode = false),
-                    selectedColor: AppTheme.primaryColor.withOpacity(0.2),
+                    onSelected: (val) =>
+                        setState(() => _isCheckoutMode = false),
+                    selectedColor: AppTheme.primaryColor.withValues(alpha: 0.2),
                   ),
                 ],
               ),
@@ -117,7 +120,10 @@ class _CirculationScreenState extends ConsumerState<CirculationScreen> {
                 ),
                 child: Text(
                   _isCheckoutMode ? 'Process Checkout' : 'Process Return',
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                  style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white),
                 ),
               ),
             ],

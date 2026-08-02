@@ -9,7 +9,8 @@ class ParentsState {
 
   ParentsState({this.isLoading = false, this.parents = const [], this.error});
 
-  ParentsState copyWith({bool? isLoading, List<ParentModel>? parents, String? error}) {
+  ParentsState copyWith(
+      {bool? isLoading, List<ParentModel>? parents, String? error}) {
     return ParentsState(
       isLoading: isLoading ?? this.isLoading,
       parents: parents ?? this.parents,
@@ -51,10 +52,10 @@ class ParentsNotifier extends StateNotifier<ParentsState> {
   }
 }
 
-final parentsProvider = StateNotifierProvider<ParentsNotifier, ParentsState>((ref) {
+final parentsProvider =
+    StateNotifierProvider<ParentsNotifier, ParentsState>((ref) {
   return ParentsNotifier(ref.watch(parentRepositoryProvider));
 });
-
 
 class ParentFilterState {
   final String searchQuery;
@@ -206,8 +207,9 @@ final filteredParentsProvider = Provider<List<ParentModel>>((ref) {
       final matchesStudent = parent.connectedStudents
           .any((s) => s.fullName.toLowerCase().contains(query));
 
-      if (!matchesName && !matchesPhone && !matchesEmail && !matchesStudent)
+      if (!matchesName && !matchesPhone && !matchesEmail && !matchesStudent) {
         return false;
+      }
     }
 
     // Relation Filter
@@ -220,14 +222,18 @@ final filteredParentsProvider = Provider<List<ParentModel>>((ref) {
     if (filterState.gradeFilter != null &&
         filterState.gradeFilter!.isNotEmpty) {
       if (!parent.connectedStudents
-          .any((s) => s.grade == filterState.gradeFilter)) return false;
+          .any((s) => s.grade == filterState.gradeFilter)) {
+        return false;
+      }
     }
 
     // Class Filter
     if (filterState.classFilter != null &&
         filterState.classFilter!.isNotEmpty) {
       if (!parent.connectedStudents
-          .any((s) => s.className == filterState.classFilter)) return false;
+          .any((s) => s.className == filterState.classFilter)) {
+        return false;
+      }
     }
 
     // Multiple Children

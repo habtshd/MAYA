@@ -45,35 +45,45 @@ class _AddSessionDialogState extends ConsumerState<AddSessionDialog> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   margin: const EdgeInsets.only(bottom: 16),
-                  color: Colors.red.withOpacity(0.1),
-                  child: Text(_errorMsg!, style: const TextStyle(color: Colors.red)),
+                  color: Colors.red.withValues(alpha: 0.1),
+                  child: Text(_errorMsg!,
+                      style: const TextStyle(color: Colors.red)),
                 ),
               DropdownButtonFormField<String>(
-                value: _selectedClass,
+                initialValue: _selectedClass,
                 decoration: const InputDecoration(labelText: 'Class'),
-                items: ['Grade 6A', 'Grade 6B', 'Grade 7A'].map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
+                items: ['Grade 6A', 'Grade 6B', 'Grade 7A']
+                    .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                    .toList(),
                 onChanged: (val) => setState(() => _selectedClass = val!),
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
-                value: _selectedSubject,
+                initialValue: _selectedSubject,
                 decoration: const InputDecoration(labelText: 'Subject'),
-                items: ['Mathematics', 'Science', 'History', 'English'].map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
+                items: ['Mathematics', 'Science', 'History', 'English']
+                    .map((s) => DropdownMenuItem(value: s, child: Text(s)))
+                    .toList(),
                 onChanged: (val) => setState(() => _selectedSubject = val!),
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
-                value: _selectedTeacher,
+                initialValue: _selectedTeacher,
                 decoration: const InputDecoration(labelText: 'Teacher'),
-                items: ['TCH-001', 'TCH-002', 'TCH-003'].map((t) => DropdownMenuItem(value: t, child: Text(t))).toList(),
+                items: ['TCH-001', 'TCH-002', 'TCH-003']
+                    .map((t) => DropdownMenuItem(value: t, child: Text(t)))
+                    .toList(),
                 onChanged: (val) => setState(() => _selectedTeacher = val!),
               ),
               const SizedBox(height: 16),
               roomsAsync.when(
                 data: (rooms) => DropdownButtonFormField<String>(
-                  value: _selectedRoomId,
+                  initialValue: _selectedRoomId,
                   decoration: const InputDecoration(labelText: 'Room'),
-                  items: rooms.map((r) => DropdownMenuItem(value: (r as RoomModel).id, child: Text(r.name))).toList(),
+                  items: rooms
+                      .map((r) => DropdownMenuItem(
+                          value: (r as RoomModel).id, child: Text(r.name)))
+                      .toList(),
                   onChanged: (val) => setState(() => _selectedRoomId = val),
                   validator: (val) => val == null ? 'Required' : null,
                 ),
@@ -82,7 +92,7 @@ class _AddSessionDialogState extends ConsumerState<AddSessionDialog> {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<int>(
-                value: _selectedDay,
+                initialValue: _selectedDay,
                 decoration: const InputDecoration(labelText: 'Day'),
                 items: const [
                   DropdownMenuItem(value: 1, child: Text('Monday')),
@@ -96,16 +106,22 @@ class _AddSessionDialogState extends ConsumerState<AddSessionDialog> {
               const SizedBox(height: 16),
               periodsAsync.when(
                 data: (periods) => DropdownButtonFormField<String>(
-                  value: _selectedPeriodId,
+                  initialValue: _selectedPeriodId,
                   decoration: const InputDecoration(labelText: 'Period'),
                   items: periods.map((p) {
                     final pd = p as PeriodModel;
-                    return DropdownMenuItem(value: pd.id, child: Text('${pd.name} (${pd.startTime} - ${pd.endTime})'));
+                    return DropdownMenuItem(
+                        value: pd.id,
+                        child: Text(
+                            '${pd.name} (${pd.startTime} - ${pd.endTime})'));
                   }).toList(),
                   onChanged: (val) {
                     setState(() {
                       _selectedPeriodId = val;
-                      _selectedType = (periods.firstWhere((p) => (p as PeriodModel).id == val) as PeriodModel).type;
+                      _selectedType = (periods.firstWhere(
+                                  (p) => (p as PeriodModel).id == val)
+                              as PeriodModel)
+                          .type;
                     });
                   },
                   validator: (val) => val == null ? 'Required' : null,
@@ -124,8 +140,15 @@ class _AddSessionDialogState extends ConsumerState<AddSessionDialog> {
         ),
         ElevatedButton(
           onPressed: _isSubmitting ? null : _submit,
-          style: ElevatedButton.styleFrom(backgroundColor: AppTheme.primaryColor, foregroundColor: Colors.white),
-          child: _isSubmitting ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Text('Save'),
+          style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.primaryColor,
+              foregroundColor: Colors.white),
+          child: _isSubmitting
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2))
+              : const Text('Save'),
         ),
       ],
     );
@@ -133,7 +156,7 @@ class _AddSessionDialogState extends ConsumerState<AddSessionDialog> {
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
-    
+
     setState(() {
       _isSubmitting = true;
       _errorMsg = null;
@@ -142,7 +165,9 @@ class _AddSessionDialogState extends ConsumerState<AddSessionDialog> {
     try {
       final periodsAsync = ref.read(timetablePeriodsProvider);
       final periods = periodsAsync.value!;
-      final period = periods.firstWhere((p) => (p as PeriodModel).id == _selectedPeriodId) as PeriodModel;
+      final period =
+          periods.firstWhere((p) => (p as PeriodModel).id == _selectedPeriodId)
+              as PeriodModel;
 
       final session = TimetableSession(
         id: '',
@@ -156,8 +181,9 @@ class _AddSessionDialogState extends ConsumerState<AddSessionDialog> {
         type: _selectedType,
       );
 
-      final success = await ref.read(timetableProvider.notifier).addSession(session);
-      
+      final success =
+          await ref.read(timetableProvider.notifier).addSession(session);
+
       if (success) {
         if (mounted) Navigator.of(context).pop();
       } else {

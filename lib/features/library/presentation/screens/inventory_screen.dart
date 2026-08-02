@@ -53,14 +53,17 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Scan Items', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                  Text('Scan Items',
+                      style: theme.textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 16),
                   Container(
                     padding: const EdgeInsets.all(24),
                     decoration: BoxDecoration(
                       color: theme.cardColor,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppTheme.primaryColor.withOpacity(0.3)),
+                      border: Border.all(
+                          color: AppTheme.primaryColor.withValues(alpha: 0.3)),
                     ),
                     child: Column(
                       children: [
@@ -96,7 +99,8 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
           Expanded(
             flex: 3,
             child: Padding(
-              padding: const EdgeInsets.only(top: 24.0, right: 24.0, bottom: 24.0),
+              padding:
+                  const EdgeInsets.only(top: 24.0, right: 24.0, bottom: 24.0),
               child: Container(
                 decoration: BoxDecoration(
                   color: theme.cardColor,
@@ -107,14 +111,19 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: AppTheme.primaryColor.withOpacity(0.1),
-                        borderRadius: const BorderRadius.only(topLeft: Radius.circular(16), topRight: Radius.circular(16)),
+                        color: AppTheme.primaryColor.withValues(alpha: 0.1),
+                        borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(16),
+                            topRight: Radius.circular(16)),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('Recently Scanned', style: TextStyle(fontWeight: FontWeight.bold)),
-                          Text('Count: ${_scannedBarcodes.length}', style: const TextStyle(fontWeight: FontWeight.bold)),
+                          const Text('Recently Scanned',
+                              style: TextStyle(fontWeight: FontWeight.bold)),
+                          Text('Count: ${_scannedBarcodes.length}',
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold)),
                         ],
                       ),
                     ),
@@ -123,7 +132,8 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
                         itemCount: _scannedBarcodes.length,
                         itemBuilder: (context, index) {
                           return ListTile(
-                            leading: const Icon(Icons.check_circle, color: Colors.green),
+                            leading: const Icon(Icons.check_circle,
+                                color: Colors.green),
                             title: Text('Barcode: ${_scannedBarcodes[index]}'),
                             subtitle: const Text('Status: Verified'),
                           );

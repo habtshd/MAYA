@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../providers/transport_provider.dart';
 import '../../data/models/transport_model.dart';
@@ -65,9 +64,14 @@ class TransportScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Transport', style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+              Text('Transport',
+                  style: theme.textTheme.headlineMedium
+                      ?.copyWith(fontWeight: FontWeight.bold)),
               const SizedBox(height: 4),
-              Text('Manage school buses, routes, drivers, and student assignments.', style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+              Text(
+                  'Manage school buses, routes, drivers, and student assignments.',
+                  style:
+                      theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
             ],
           ),
         ),
@@ -95,8 +99,10 @@ class TransportScreen extends ConsumerWidget {
     if (routes.isEmpty) return const SizedBox();
 
     final totalRoutes = routes.length;
-    final totalCapacity = routes.fold<int>(0, (sum, route) => sum + route.capacity);
-    final totalStudents = routes.fold<int>(0, (sum, route) => sum + route.studentIds.length);
+    final totalCapacity =
+        routes.fold<int>(0, (sum, route) => sum + route.capacity);
+    final totalStudents =
+        routes.fold<int>(0, (sum, route) => sum + route.studentIds.length);
     final availableSeats = totalCapacity - totalStudents;
 
     return Wrap(
@@ -111,7 +117,8 @@ class TransportScreen extends ConsumerWidget {
     );
   }
 
-  Widget _summaryCard(String title, String value, ThemeData theme, bool isMobile) {
+  Widget _summaryCard(
+      String title, String value, ThemeData theme, bool isMobile) {
     final width = isMobile ? 160.0 : 200.0;
     return Container(
       width: width,
@@ -124,9 +131,13 @@ class TransportScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(value, style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold, color: AppTheme.primaryColor)),
+          Text(value,
+              style: theme.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.bold, color: AppTheme.primaryColor)),
           const SizedBox(height: 8),
-          Text(title, style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500)),
+          Text(title,
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(fontWeight: FontWeight.w500)),
         ],
       ),
     );
@@ -144,12 +155,14 @@ class TransportScreen extends ConsumerWidget {
               border: Border.all(color: theme.dividerColor.withAlpha(25)),
             ),
             child: TextField(
-              onChanged: ref.read(transportFilterProvider.notifier).updateSearch,
+              onChanged:
+                  ref.read(transportFilterProvider.notifier).updateSearch,
               decoration: const InputDecoration(
                 hintText: 'Search routes, buses, or drivers...',
                 prefixIcon: Icon(Icons.search, color: Colors.grey),
                 border: InputBorder.none,
-                contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               ),
             ),
           ),
@@ -163,7 +176,9 @@ class TransportScreen extends ConsumerWidget {
     final isLoading = ref.watch(transportProvider).isLoading;
 
     if (isLoading) {
-      return const Center(child: Padding(padding: EdgeInsets.all(32), child: CircularProgressIndicator()));
+      return const Center(
+          child: Padding(
+              padding: EdgeInsets.all(32), child: CircularProgressIndicator()));
     }
 
     if (routes.isEmpty) {
@@ -172,11 +187,16 @@ class TransportScreen extends ConsumerWidget {
         alignment: Alignment.center,
         child: Column(
           children: [
-            Icon(Icons.directions_bus_outlined, size: 64, color: theme.dividerColor),
+            Icon(Icons.directions_bus_outlined,
+                size: 64, color: theme.dividerColor),
             const SizedBox(height: 16),
-            Text('No routes found', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+            Text('No routes found',
+                style: theme.textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
-            Text('Try adjusting your search query.', style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+            Text('Try adjusting your search query.',
+                style:
+                    theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
           ],
         ),
       );
@@ -187,18 +207,23 @@ class TransportScreen extends ConsumerWidget {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: routes.length,
-            itemBuilder: (context, index) => _buildRouteCard(routes[index], theme),
+            itemBuilder: (context, index) =>
+                _buildRouteCard(routes[index], theme),
           )
         : Wrap(
             spacing: 24,
             runSpacing: 24,
-            children: routes.map((route) => SizedBox(width: 400, child: _buildRouteCard(route, theme))).toList(),
+            children: routes
+                .map((route) =>
+                    SizedBox(width: 400, child: _buildRouteCard(route, theme)))
+                .toList(),
           );
   }
 
   Widget _buildRouteCard(TransportRoute route, ThemeData theme) {
-    final utilization = route.capacity > 0 ? (route.studentIds.length / route.capacity) : 0.0;
-    
+    final utilization =
+        route.capacity > 0 ? (route.studentIds.length / route.capacity) : 0.0;
+
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
@@ -215,17 +240,25 @@ class TransportScreen extends ConsumerWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(route.routeName, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-                  Text(route.id, style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey)),
+                  Text(route.routeName,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.bold, fontSize: 18)),
+                  Text(route.id,
+                      style: theme.textTheme.bodySmall
+                          ?.copyWith(color: Colors.grey)),
                 ],
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   color: AppTheme.primaryColor.withAlpha(20),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Text('Bus ${route.busNumber}', style: const TextStyle(color: AppTheme.primaryColor, fontWeight: FontWeight.bold)),
+                child: Text('Bus ${route.busNumber}',
+                    style: const TextStyle(
+                        color: AppTheme.primaryColor,
+                        fontWeight: FontWeight.bold)),
               ),
             ],
           ),
@@ -234,7 +267,8 @@ class TransportScreen extends ConsumerWidget {
             children: [
               const Icon(Icons.person_outline, size: 16, color: Colors.grey),
               const SizedBox(width: 8),
-              Text(route.driverName, style: const TextStyle(fontWeight: FontWeight.w500)),
+              Text(route.driverName,
+                  style: const TextStyle(fontWeight: FontWeight.w500)),
             ],
           ),
           const SizedBox(height: 8),
@@ -242,40 +276,52 @@ class TransportScreen extends ConsumerWidget {
             children: [
               const Icon(Icons.phone_outlined, size: 16, color: Colors.grey),
               const SizedBox(width: 8),
-              Text(route.driverPhone, style: const TextStyle(color: Colors.grey)),
+              Text(route.driverPhone,
+                  style: const TextStyle(color: Colors.grey)),
             ],
           ),
           const SizedBox(height: 24),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Utilization', style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold)),
-              Text('${route.studentIds.length} / ${route.capacity}', style: theme.textTheme.bodySmall),
+              Text('Utilization',
+                  style: theme.textTheme.bodySmall
+                      ?.copyWith(fontWeight: FontWeight.bold)),
+              Text('${route.studentIds.length} / ${route.capacity}',
+                  style: theme.textTheme.bodySmall),
             ],
           ),
           const SizedBox(height: 8),
           LinearProgressIndicator(
             value: utilization,
             backgroundColor: theme.dividerColor.withAlpha(25),
-            color: utilization > 0.9 ? Colors.red : (utilization > 0.7 ? Colors.orange : Colors.green),
+            color: utilization > 0.9
+                ? Colors.red
+                : (utilization > 0.7 ? Colors.orange : Colors.green),
             minHeight: 8,
             borderRadius: BorderRadius.circular(4),
           ),
           const SizedBox(height: 24),
-          Text('Key Stops:', style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold)),
+          Text('Key Stops:',
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: route.stops.map((stop) => Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: theme.scaffoldBackgroundColor,
-                borderRadius: BorderRadius.circular(4),
-                border: Border.all(color: theme.dividerColor.withAlpha(25)),
-              ),
-              child: Text(stop, style: const TextStyle(fontSize: 11)),
-            )).toList(),
+            children: route.stops
+                .map((stop) => Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: theme.scaffoldBackgroundColor,
+                        borderRadius: BorderRadius.circular(4),
+                        border:
+                            Border.all(color: theme.dividerColor.withAlpha(25)),
+                      ),
+                      child: Text(stop, style: const TextStyle(fontSize: 11)),
+                    ))
+                .toList(),
           ),
           const SizedBox(height: 24),
           SizedBox(
