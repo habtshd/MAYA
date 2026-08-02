@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/teacher/timetable/data/models/timetable_model.dart';
-import 'package:maya_flutter/portal/teacher/timetable/data/models/room_model.dart';
-import 'package:maya_flutter/portal/teacher/timetable/data/models/period_model.dart';
+import 'package:maya_flutter/portal/pages/teacher/timetable/data/models/timetable_model.dart';
+import 'package:maya_flutter/portal/pages/teacher/timetable/data/models/room_model.dart';
+import 'package:maya_flutter/portal/pages/teacher/timetable/data/models/period_model.dart';
 import 'package:maya_flutter/core/error/failure.dart';
 import 'package:maya_flutter/core/network/mock_timetable_data.dart';
 import 'package:maya_flutter/core/network/mock_timetable_infrastructure_data.dart';

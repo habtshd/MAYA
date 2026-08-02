@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/librarian/presentation/providers/circulation_provider.dart';
+import 'package:maya_flutter/portal/pages/librarian/presentation/providers/circulation_provider.dart';
 
 class CirculationScreen extends ConsumerStatefulWidget {
   const CirculationScreen({super.key});

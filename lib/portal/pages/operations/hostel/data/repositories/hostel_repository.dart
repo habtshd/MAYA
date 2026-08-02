@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:maya_flutter/portal/operations/hostel/data/models/hostel_model.dart';
+import 'package:maya_flutter/portal/pages/operations/hostel/data/models/hostel_model.dart';
 import 'package:maya_flutter/core/network/mock_hostel_data.dart';
 
 class HostelRepository {

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/operations/visitors/presentation/providers/visitor_provider.dart';
-import 'package:maya_flutter/portal/operations/visitors/data/models/visitor_model.dart';
+import 'package:maya_flutter/portal/pages/operations/visitors/presentation/providers/visitor_provider.dart';
+import 'package:maya_flutter/portal/pages/operations/visitors/data/models/visitor_model.dart';
 
 class VisitorCheckInScreen extends ConsumerStatefulWidget {
   const VisitorCheckInScreen({super.key});

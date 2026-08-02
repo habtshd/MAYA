@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:maya_flutter/portal/admin/dashboard/data/models/dashboard_model.dart';
+import 'package:maya_flutter/portal/pages/admin/home/data/models/dashboard_model.dart';
 
 class AttendanceAreaChart extends StatelessWidget {
   final List<ChartData> data;

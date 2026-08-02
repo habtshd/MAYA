@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/teacher/grades/presentation/widgets/grades_academic_header.dart';
-import 'package:maya_flutter/portal/teacher/grades/presentation/widgets/grades_analytics_dashboard.dart';
-import 'package:maya_flutter/portal/teacher/grades/presentation/widgets/grades_gradebook_matrix.dart';
+import 'package:maya_flutter/portal/pages/teacher/grades/presentation/widgets/grades_academic_header.dart';
+import 'package:maya_flutter/portal/pages/teacher/grades/presentation/widgets/grades_analytics_dashboard.dart';
+import 'package:maya_flutter/portal/pages/teacher/grades/presentation/widgets/grades_gradebook_matrix.dart';
 
 class GradesScreen extends ConsumerStatefulWidget {
   const GradesScreen({super.key});

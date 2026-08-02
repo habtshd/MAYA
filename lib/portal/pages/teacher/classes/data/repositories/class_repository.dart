@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/teacher/classes/data/models/class_model.dart';
+import 'package:maya_flutter/portal/pages/teacher/classes/data/models/class_model.dart';
 import 'package:maya_flutter/core/network/mock_data.dart';
 
 final classRepositoryProvider = Provider<ClassRepository>((ref) {

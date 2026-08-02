@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/teacher/discipline/presentation/providers/discipline_provider.dart';
+import 'package:maya_flutter/portal/pages/teacher/discipline/presentation/providers/discipline_provider.dart';
 
 class DisciplineDashboardScreen extends ConsumerWidget {
   const DisciplineDashboardScreen({super.key});

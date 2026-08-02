@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/core/error/failure.dart';
-import 'package:maya_flutter/portal/hr/payroll/data/models/payroll_model.dart';
+import 'package:maya_flutter/portal/pages/hr/payroll/data/models/payroll_model.dart';
 import 'package:maya_flutter/core/network/mock_payroll_data.dart';
 
 final payrollRepositoryProvider = Provider<PayrollRepository>((ref) {

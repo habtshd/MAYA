@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/teacher/grades/presentation/providers/grades_provider.dart';
+import 'package:maya_flutter/portal/pages/teacher/grades/presentation/providers/grades_provider.dart';
 
 class GradesAcademicHeader extends ConsumerWidget {
   const GradesAcademicHeader({super.key, required this.isMobile});

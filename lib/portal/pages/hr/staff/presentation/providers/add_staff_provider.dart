@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/hr/staff/data/models/staff_model.dart';
-import 'package:maya_flutter/portal/hr/staff/presentation/providers/staff_provider.dart';
+import 'package:maya_flutter/portal/pages/hr/staff/data/models/staff_model.dart';
+import 'package:maya_flutter/portal/pages/hr/staff/presentation/providers/staff_provider.dart';
 
 class AddStaffState {
   final int currentStep;

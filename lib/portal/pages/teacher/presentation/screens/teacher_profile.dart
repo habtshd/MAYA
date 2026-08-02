@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:maya_flutter/portal/teacher/presentation/providers/teacher_provider.dart';
+import 'package:maya_flutter/portal/pages/teacher/presentation/providers/teacher_provider.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/teacher/data/models/teacher_model.dart';
+import 'package:maya_flutter/portal/pages/teacher/data/models/teacher_model.dart';
 
 class TeacherProfileScreen extends ConsumerStatefulWidget {
   final String teacherId;

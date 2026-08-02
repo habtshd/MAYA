@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:maya_flutter/portal/operations/visitors/data/models/visitor_model.dart';
+import 'package:maya_flutter/portal/pages/operations/visitors/data/models/visitor_model.dart';
 import 'package:maya_flutter/core/network/mock_visitor_data.dart';
 
 class VisitorRepository {

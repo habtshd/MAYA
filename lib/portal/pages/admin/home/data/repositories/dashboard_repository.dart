@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/admin/dashboard/data/models/dashboard_model.dart';
+import 'package:maya_flutter/portal/pages/admin/home/data/models/dashboard_model.dart';
 import 'package:maya_flutter/core/error/failure.dart';
 
 final dashboardRepositoryProvider = Provider<DashboardRepository>((ref) {

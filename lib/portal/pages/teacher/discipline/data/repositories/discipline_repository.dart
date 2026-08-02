@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:maya_flutter/portal/teacher/discipline/data/models/behavior_record_model.dart';
+import 'package:maya_flutter/portal/pages/teacher/discipline/data/models/behavior_record_model.dart';
 import 'package:maya_flutter/core/network/mock_discipline_data.dart';
 
 class DisciplineRepository {

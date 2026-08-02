@@ -3,11 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/teacher/academics/presentation/providers/academics_provider.dart';
-import 'package:maya_flutter/portal/teacher/presentation/providers/teacher_provider.dart';
-import 'package:maya_flutter/portal/teacher/classes/data/models/class_model.dart';
-import 'package:maya_flutter/portal/teacher/classes/presentation/providers/add_class_provider.dart';
-import 'package:maya_flutter/portal/teacher/classes/presentation/providers/class_provider.dart';
+import 'package:maya_flutter/portal/pages/teacher/academics/presentation/providers/academics_provider.dart';
+import 'package:maya_flutter/portal/pages/teacher/presentation/providers/teacher_provider.dart';
+import 'package:maya_flutter/portal/pages/teacher/classes/data/models/class_model.dart';
+import 'package:maya_flutter/portal/pages/teacher/classes/presentation/providers/add_class_provider.dart';
+import 'package:maya_flutter/portal/pages/teacher/classes/presentation/providers/class_provider.dart';
 
 class AddClassScreen extends ConsumerStatefulWidget {
   const AddClassScreen({super.key});

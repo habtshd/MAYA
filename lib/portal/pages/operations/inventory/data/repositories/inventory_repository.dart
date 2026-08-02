@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/core/error/failure.dart';
-import 'package:maya_flutter/portal/operations/inventory/data/models/asset_model.dart';
-import 'package:maya_flutter/portal/operations/inventory/data/models/maintenance_model.dart';
+import 'package:maya_flutter/portal/pages/operations/inventory/data/models/asset_model.dart';
+import 'package:maya_flutter/portal/pages/operations/inventory/data/models/maintenance_model.dart';
 import 'package:maya_flutter/core/network/mock_inventory_data.dart';
 
 final inventoryRepositoryProvider = Provider<InventoryRepository>((ref) {

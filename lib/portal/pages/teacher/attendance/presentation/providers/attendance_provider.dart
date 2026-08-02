@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/teacher/attendance/data/models/attendance_model.dart';
-import 'package:maya_flutter/portal/teacher/attendance/data/repositories/attendance_repository.dart';
+import 'package:maya_flutter/portal/pages/teacher/attendance/data/models/attendance_model.dart';
+import 'package:maya_flutter/portal/pages/teacher/attendance/data/repositories/attendance_repository.dart';
 
 class AttendanceState {
   final bool isLoading;

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/admin/dashboard/data/models/dashboard_model.dart';
+import 'package:maya_flutter/portal/pages/admin/home/data/models/dashboard_model.dart';
 
 class DashboardPulseSections extends StatelessWidget {
   final DashboardData data;

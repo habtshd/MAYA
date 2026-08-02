@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:maya_flutter/portal/admin/settings/presentation/widgets/settings_card.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/widgets/settings_card.dart';
 
 class PermissionsSection extends StatelessWidget {
   const PermissionsSection({super.key});

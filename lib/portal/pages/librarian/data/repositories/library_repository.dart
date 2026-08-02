@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/librarian/data/models/book_model.dart';
-import 'package:maya_flutter/portal/librarian/data/models/copy_model.dart';
-import 'package:maya_flutter/portal/librarian/data/models/loan_model.dart';
-import 'package:maya_flutter/portal/librarian/data/models/fine_model.dart';
-import 'package:maya_flutter/portal/librarian/data/models/reservation_model.dart';
+import 'package:maya_flutter/portal/pages/librarian/data/models/book_model.dart';
+import 'package:maya_flutter/portal/pages/librarian/data/models/copy_model.dart';
+import 'package:maya_flutter/portal/pages/librarian/data/models/loan_model.dart';
+import 'package:maya_flutter/portal/pages/librarian/data/models/fine_model.dart';
+import 'package:maya_flutter/portal/pages/librarian/data/models/reservation_model.dart';
 import 'package:maya_flutter/core/network/library_mock_data.dart';
 import 'package:maya_flutter/core/error/failure.dart';
 

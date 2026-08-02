@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:maya_flutter/portal/admin/alumni/data/models/alumni_model.dart';
+import 'package:maya_flutter/portal/pages/admin/people/alumni/data/models/alumni_model.dart';
 import 'package:maya_flutter/core/network/mock_alumni_data.dart';
 
 class AlumniRepository {

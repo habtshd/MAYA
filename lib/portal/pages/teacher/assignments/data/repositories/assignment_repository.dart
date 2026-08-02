@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/teacher/assignments/data/models/assignment_model.dart';
+import 'package:maya_flutter/portal/pages/teacher/assignments/data/models/assignment_model.dart';
 import 'package:maya_flutter/core/error/failure.dart';
 import 'package:maya_flutter/core/network/mock_assignments_data.dart';
 

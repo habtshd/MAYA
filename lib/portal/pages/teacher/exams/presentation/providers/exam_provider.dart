@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/teacher/exams/data/models/exam_model.dart';
-import 'package:maya_flutter/portal/teacher/exams/data/repositories/exam_repository.dart';
+import 'package:maya_flutter/portal/pages/teacher/exams/data/models/exam_model.dart';
+import 'package:maya_flutter/portal/pages/teacher/exams/data/repositories/exam_repository.dart';
 
 final examRepositoryProvider = Provider<ExamRepository>((ref) {
   return ExamRepository();

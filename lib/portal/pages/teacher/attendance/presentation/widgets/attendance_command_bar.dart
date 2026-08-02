@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/teacher/attendance/presentation/providers/attendance_provider.dart';
+import 'package:maya_flutter/portal/pages/teacher/attendance/presentation/providers/attendance_provider.dart';
 
 class AttendanceCommandBar extends ConsumerWidget {
   const AttendanceCommandBar({super.key, required this.isMobile});

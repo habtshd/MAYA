@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/teacher/exams/presentation/providers/exam_provider.dart';
+import 'package:maya_flutter/portal/pages/teacher/exams/presentation/providers/exam_provider.dart';
 
 class ExamsDashboardScreen extends ConsumerWidget {
   const ExamsDashboardScreen({super.key});

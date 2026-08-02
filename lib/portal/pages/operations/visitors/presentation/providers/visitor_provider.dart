@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/operations/visitors/data/models/visitor_model.dart';
-import 'package:maya_flutter/portal/operations/visitors/data/repositories/visitor_repository.dart';
+import 'package:maya_flutter/portal/pages/operations/visitors/data/models/visitor_model.dart';
+import 'package:maya_flutter/portal/pages/operations/visitors/data/repositories/visitor_repository.dart';
 
 final visitorRepositoryProvider = Provider<VisitorRepository>((ref) {
   return VisitorRepository();

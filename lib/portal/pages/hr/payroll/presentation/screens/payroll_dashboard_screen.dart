@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/hr/payroll/presentation/providers/payroll_provider.dart';
+import 'package:maya_flutter/portal/pages/hr/payroll/presentation/providers/payroll_provider.dart';
 
 class PayrollDashboardScreen extends ConsumerWidget {
   const PayrollDashboardScreen({super.key});

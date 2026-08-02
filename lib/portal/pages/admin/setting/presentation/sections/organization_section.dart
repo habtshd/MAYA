@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/shared/widgets/maya_button.dart';
-import 'package:maya_flutter/portal/admin/settings/presentation/providers/settings_provider.dart';
-import 'package:maya_flutter/portal/admin/settings/presentation/widgets/settings_card.dart';
-import 'package:maya_flutter/portal/admin/settings/presentation/widgets/settings_form_field.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/providers/settings_provider.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/widgets/settings_card.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/widgets/settings_form_field.dart';
 
 class OrganizationSection extends ConsumerStatefulWidget {
   const OrganizationSection({super.key});

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/teacher/grades/data/models/grade_model.dart';
-import 'package:maya_flutter/portal/teacher/grades/presentation/providers/grades_provider.dart';
+import 'package:maya_flutter/portal/pages/teacher/grades/data/models/grade_model.dart';
+import 'package:maya_flutter/portal/pages/teacher/grades/presentation/providers/grades_provider.dart';
 
 class CreateAssessmentScreen extends ConsumerStatefulWidget {
   const CreateAssessmentScreen({super.key});

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/teacher/academics/presentation/providers/academics_provider.dart';
+import 'package:maya_flutter/portal/pages/teacher/academics/presentation/providers/academics_provider.dart';
 
 class AcademicsOverviewTab extends ConsumerWidget {
   const AcademicsOverviewTab({super.key});

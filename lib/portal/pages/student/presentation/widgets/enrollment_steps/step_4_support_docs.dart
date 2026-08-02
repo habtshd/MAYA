@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/student/presentation/providers/add_student_provider.dart';
+import 'package:maya_flutter/portal/pages/student/presentation/providers/add_student_provider.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
 
 class Step4SupportDocs extends ConsumerWidget {

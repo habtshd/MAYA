@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/student/data/models/student_model.dart';
-import 'package:maya_flutter/portal/student/data/repositories/student_repository.dart';
+import 'package:maya_flutter/portal/pages/student/data/models/student_model.dart';
+import 'package:maya_flutter/portal/pages/student/data/repositories/student_repository.dart';
 
 class StudentsState {
   final bool isLoading;

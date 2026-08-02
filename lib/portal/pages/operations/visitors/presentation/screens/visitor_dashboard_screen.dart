@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/operations/visitors/presentation/providers/visitor_provider.dart';
+import 'package:maya_flutter/portal/pages/operations/visitors/presentation/providers/visitor_provider.dart';
 
 class VisitorDashboardScreen extends ConsumerWidget {
   const VisitorDashboardScreen({super.key});

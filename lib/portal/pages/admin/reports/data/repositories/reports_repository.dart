@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/core/network/api_client.dart';
 import 'package:maya_flutter/core/error/failure.dart';
-import 'package:maya_flutter/portal/admin/reports/data/models/report_model.dart';
+import 'package:maya_flutter/portal/pages/admin/reports/data/models/report_model.dart';
 
 final reportsRepositoryProvider = Provider<ReportsRepository>((ref) {
   final dio = ref.watch(apiClientProvider);

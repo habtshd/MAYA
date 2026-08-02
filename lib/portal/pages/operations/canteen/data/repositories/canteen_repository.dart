@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:maya_flutter/portal/operations/canteen/data/models/meal_plan_model.dart';
+import 'package:maya_flutter/portal/pages/operations/canteen/data/models/meal_plan_model.dart';
 import 'package:maya_flutter/core/network/mock_canteen_data.dart';
 
 class CanteenRepository {

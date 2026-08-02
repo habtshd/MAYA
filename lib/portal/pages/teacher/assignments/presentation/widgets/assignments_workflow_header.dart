@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/teacher/assignments/presentation/providers/assignments_provider.dart';
+import 'package:maya_flutter/portal/pages/teacher/assignments/presentation/providers/assignments_provider.dart';
 
 class AssignmentsWorkflowHeader extends ConsumerWidget {
   const AssignmentsWorkflowHeader({super.key, required this.isMobile});

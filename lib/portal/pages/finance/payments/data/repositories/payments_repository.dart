@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/core/network/mock_payments_data.dart';
-import 'package:maya_flutter/portal/finance/payments/data/models/payment_model.dart';
+import 'package:maya_flutter/portal/pages/finance/payments/data/models/payment_model.dart';
 
 class PaymentsRepository {
   PaymentsRepository();

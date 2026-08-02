@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/teacher/classes/data/models/class_model.dart';
-import 'package:maya_flutter/portal/teacher/classes/data/repositories/class_repository.dart';
+import 'package:maya_flutter/portal/pages/teacher/classes/data/models/class_model.dart';
+import 'package:maya_flutter/portal/pages/teacher/classes/data/repositories/class_repository.dart';
 
 final classesProvider =
     StateNotifierProvider<ClassesNotifier, AsyncValue<List<ClassModel>>>((ref) {

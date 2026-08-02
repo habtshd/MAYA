@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:maya_flutter/portal/teacher/exams/data/models/exam_model.dart';
+import 'package:maya_flutter/portal/pages/teacher/exams/data/models/exam_model.dart';
 import 'package:maya_flutter/core/network/mock_exam_data.dart';
 
 class ExamRepository {

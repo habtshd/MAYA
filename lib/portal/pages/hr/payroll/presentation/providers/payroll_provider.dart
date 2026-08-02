@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/hr/payroll/data/models/payroll_model.dart';
-import 'package:maya_flutter/portal/hr/payroll/data/repositories/payroll_repository.dart';
+import 'package:maya_flutter/portal/pages/hr/payroll/data/models/payroll_model.dart';
+import 'package:maya_flutter/portal/pages/hr/payroll/data/repositories/payroll_repository.dart';
 
 class PayrollState {
   final bool isLoading;

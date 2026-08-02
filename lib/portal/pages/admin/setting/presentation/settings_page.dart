@@ -5,25 +5,25 @@ import 'package:maya_flutter/shared/widgets/maya_button.dart';
 import 'package:maya_flutter/shared/widgets/responsive_layout.dart';
 import 'package:maya_flutter/shared/features/auth/presentation/providers/auth_provider.dart';
 
-import 'package:maya_flutter/portal/admin/settings/presentation/providers/settings_provider.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/providers/settings_provider.dart';
 
 // Sections
-import 'package:maya_flutter/portal/admin/settings/presentation/sections/appearance_section.dart';
-import 'package:maya_flutter/portal/admin/settings/presentation/sections/data_storage_section.dart';
-import 'package:maya_flutter/portal/admin/settings/presentation/sections/help_section.dart';
-import 'package:maya_flutter/portal/admin/settings/presentation/sections/integrations_section.dart';
-import 'package:maya_flutter/portal/admin/settings/presentation/sections/language_section.dart';
-import 'package:maya_flutter/portal/admin/settings/presentation/sections/notifications_section.dart';
-import 'package:maya_flutter/portal/admin/settings/presentation/sections/organization_section.dart';
-import 'package:maya_flutter/portal/admin/settings/presentation/sections/permissions_section.dart';
-import 'package:maya_flutter/portal/admin/settings/presentation/sections/profile_section.dart';
-import 'package:maya_flutter/portal/admin/settings/presentation/sections/security_section.dart';
-import 'package:maya_flutter/portal/admin/settings/presentation/sections/system_section.dart';
-import 'package:maya_flutter/portal/admin/settings/presentation/sections/user_management_section.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/sections/appearance_section.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/sections/data_storage_section.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/sections/help_section.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/sections/integrations_section.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/sections/language_section.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/sections/notifications_section.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/sections/organization_section.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/sections/permissions_section.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/sections/profile_section.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/sections/security_section.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/sections/system_section.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/sections/user_management_section.dart';
 
 // Widgets
-import 'package:maya_flutter/portal/admin/settings/presentation/widgets/settings_nav_item.dart';
-import 'package:maya_flutter/portal/admin/settings/presentation/widgets/settings_section_tile.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/widgets/settings_nav_item.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/widgets/settings_section_tile.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});

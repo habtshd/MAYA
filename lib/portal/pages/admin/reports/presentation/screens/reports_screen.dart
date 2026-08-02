@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/admin/reports/presentation/providers/reports_provider.dart';
-import 'package:maya_flutter/portal/admin/reports/data/models/report_model.dart';
+import 'package:maya_flutter/portal/pages/admin/reports/presentation/providers/reports_provider.dart';
+import 'package:maya_flutter/portal/pages/admin/reports/data/models/report_model.dart';
 
 class ReportsScreen extends ConsumerStatefulWidget {
   const ReportsScreen({super.key});

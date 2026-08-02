@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/transport/presentation/providers/transport_provider.dart';
-import 'package:maya_flutter/portal/transport/data/models/transport_model.dart';
+import 'package:maya_flutter/portal/pages/transport/presentation/providers/transport_provider.dart';
+import 'package:maya_flutter/portal/pages/transport/data/models/transport_model.dart';
 
 class AddRouteDialog extends ConsumerStatefulWidget {
   const AddRouteDialog({super.key});

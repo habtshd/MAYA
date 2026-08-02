@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/core/theme/theme_provider.dart';
-import 'package:maya_flutter/portal/admin/settings/presentation/widgets/settings_card.dart';
+import 'package:maya_flutter/portal/pages/admin/setting/presentation/widgets/settings_card.dart';
 
 class AppearanceSection extends ConsumerWidget {
   const AppearanceSection({super.key});

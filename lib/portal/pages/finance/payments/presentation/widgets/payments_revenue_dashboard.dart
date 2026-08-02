@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
-import 'package:maya_flutter/portal/finance/payments/presentation/providers/payments_provider.dart';
+import 'package:maya_flutter/portal/pages/finance/payments/presentation/providers/payments_provider.dart';
 
 class PaymentsRevenueDashboard extends ConsumerWidget {
   const PaymentsRevenueDashboard({super.key, required this.isMobile});

@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/admin/dashboard/data/repositories/dashboard_repository.dart';
-import 'package:maya_flutter/portal/admin/dashboard/data/models/dashboard_model.dart';
+import 'package:maya_flutter/portal/pages/admin/home/data/repositories/dashboard_repository.dart';
+import 'package:maya_flutter/portal/pages/admin/home/data/models/dashboard_model.dart';
 
 class DashboardState {
   final bool isLoading;
