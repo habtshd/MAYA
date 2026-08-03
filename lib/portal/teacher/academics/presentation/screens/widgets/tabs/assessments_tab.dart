@@ -38,8 +38,9 @@ class AcademicsAssessmentsTab extends ConsumerWidget {
         Expanded(
           child: assessmentsAsync.when(
             data: (assessments) {
-              if (assessments.isEmpty)
+              if (assessments.isEmpty) {
                 return const Center(child: Text('No assessments scheduled.'));
+              }
 
               final upcoming =
                   assessments.where((a) => a.status == 'Upcoming').toList();

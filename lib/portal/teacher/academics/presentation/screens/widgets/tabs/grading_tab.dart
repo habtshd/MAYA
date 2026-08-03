@@ -37,8 +37,9 @@ class AcademicsGradingTab extends ConsumerWidget {
           const SizedBox(height: 24),
           gradingAsync.when(
             data: (scales) {
-              if (scales.isEmpty)
+              if (scales.isEmpty) {
                 return const Text('No grading scales defined.');
+              }
               return _buildGradingTable(scales, theme);
             },
             loading: () => const Center(child: CircularProgressIndicator()),

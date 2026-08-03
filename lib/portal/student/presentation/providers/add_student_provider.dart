@@ -192,18 +192,22 @@ class AddStudentNotifier extends StateNotifier<AddStudentState> {
     final s = state.draft.student;
 
     if (state.currentStep == 0) {
-      if (s.firstName.trim().isEmpty)
+      if (s.firstName.trim().isEmpty) {
         errors['firstName'] = 'First name is required';
-      if (s.lastName.trim().isEmpty)
+      }
+      if (s.lastName.trim().isEmpty) {
         errors['lastName'] = 'Last name is required';
+      }
       if (s.dob.trim().isEmpty) errors['dob'] = 'Date of birth is required';
     } else if (state.currentStep == 1) {
-      if (s.guardians.isEmpty)
+      if (s.guardians.isEmpty) {
         errors['guardians'] = 'At least one guardian is required';
+      }
     } else if (state.currentStep == 2) {
       if (s.grade.trim().isEmpty) errors['grade'] = 'Grade is required';
-      if (s.academicYear.trim().isEmpty)
+      if (s.academicYear.trim().isEmpty) {
         errors['academicYear'] = 'Academic year is required';
+      }
     }
 
     if (errors.isNotEmpty) {

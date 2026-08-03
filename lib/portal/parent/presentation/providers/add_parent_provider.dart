@@ -109,10 +109,12 @@ class AddParentNotifier extends StateNotifier<AddParentState> {
     final d = state.draft;
 
     if (state.currentStep == 0) {
-      if (d.fullName.trim().isEmpty)
+      if (d.fullName.trim().isEmpty) {
         errors['fullName'] = 'Full name is required';
-      if (d.relation.trim().isEmpty)
+      }
+      if (d.relation.trim().isEmpty) {
         errors['relation'] = 'Relationship is required';
+      }
       if (d.phone.trim().isEmpty && d.email.trim().isEmpty) {
         errors['contact'] = 'Phone or Email is required';
       }

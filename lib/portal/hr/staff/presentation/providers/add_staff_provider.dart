@@ -126,16 +126,20 @@ class AddStaffNotifier extends StateNotifier<AddStaffState> {
     final d = state.draft;
 
     if (state.currentStep == 0) {
-      if (d.firstName.trim().isEmpty)
+      if (d.firstName.trim().isEmpty) {
         errors['firstName'] = 'First name is required';
-      if (d.lastName.trim().isEmpty)
+      }
+      if (d.lastName.trim().isEmpty) {
         errors['lastName'] = 'Last name is required';
+      }
       if (d.email.trim().isEmpty) errors['email'] = 'Email is required';
     } else if (state.currentStep == 1) {
-      if (d.jobTitle.trim().isEmpty)
+      if (d.jobTitle.trim().isEmpty) {
         errors['jobTitle'] = 'Job title is required';
-      if (d.department.trim().isEmpty)
+      }
+      if (d.department.trim().isEmpty) {
         errors['department'] = 'Department is required';
+      }
     }
 
     if (errors.isNotEmpty) {

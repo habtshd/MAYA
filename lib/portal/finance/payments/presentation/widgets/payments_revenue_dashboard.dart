@@ -111,8 +111,9 @@ class PaymentsRevenueDashboard extends ConsumerWidget {
                           showTitles: true,
                           reservedSize: 40,
                           getTitlesWidget: (value, meta) {
-                            if (value == meta.min || value == meta.max)
+                            if (value == meta.min || value == meta.max) {
                               return const SizedBox();
+                            }
                             return SideTitleWidget(
                               axisSide: meta.axisSide,
                               child: Text(

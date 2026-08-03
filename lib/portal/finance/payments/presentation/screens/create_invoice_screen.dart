@@ -92,10 +92,12 @@ class _CreateInvoiceScreenState extends ConsumerState<CreateInvoiceScreen> {
                               border: OutlineInputBorder()),
                           keyboardType: TextInputType.number,
                           validator: (value) {
-                            if (value == null || value.isEmpty)
+                            if (value == null || value.isEmpty) {
                               return 'Amount is required';
-                            if (double.tryParse(value) == null)
+                            }
+                            if (double.tryParse(value) == null) {
                               return 'Enter a valid number';
+                            }
                             return null;
                           },
                           onSaved: (val) =>
@@ -112,8 +114,9 @@ class _CreateInvoiceScreenState extends ConsumerState<CreateInvoiceScreen> {
                                 firstDate: DateTime.now(),
                                 lastDate: DateTime.now()
                                     .add(const Duration(days: 365)));
-                            if (picked != null)
+                            if (picked != null) {
                               setState(() => _dueDate = picked);
+                            }
                           },
                           child: InputDecorator(
                             decoration: const InputDecoration(

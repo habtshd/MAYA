@@ -12,11 +12,6 @@ class PortalSidebar extends ConsumerStatefulWidget {
 }
 
 class _PortalSidebarState extends ConsumerState<PortalSidebar> {
-  // Store expanded state for each section to keep them open when clicking inside
-  final Map<String, bool> _expandedSections = {
-    'Home': true,
-  };
-
   Widget _buildNavItem(
     BuildContext context, {
     IconData? icon,
@@ -81,45 +76,49 @@ class _PortalSidebarState extends ConsumerState<PortalSidebar> {
   }) {
     final theme = Theme.of(context);
     
-    // Check if any child is active to auto-expand
-    bool isExpanded = _expandedSections[section.title] ?? false;
-
-    return Theme(
-      data: theme.copyWith(dividerColor: Colors.transparent),
-      child: ExpansionTile(
-        initiallyExpanded: isExpanded,
-        onExpansionChanged: (expanded) {
-          setState(() {
-            _expandedSections[section.title] = expanded;
-          });
-        },
-        leading: Icon(section.icon, size: 20, color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7)),
-        title: Text(
-          section.title,
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.bold,
-            color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.9),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 20, right: 20, top: 16, bottom: 8),
+          child: Row(
+            children: [
+              Icon(section.icon, size: 20, color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7)),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Text(
+                  section.title,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                    color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.9),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
-        tilePadding: const EdgeInsets.symmetric(horizontal: 20),
-        childrenPadding: const EdgeInsets.only(left: 12, bottom: 8),
-        children: section.items.map((item) {
-          bool isActive = currentRoute == item.route;
-          if (item.route != '/' && currentRoute.startsWith(item.route)) {
-             // For nested routes under the item route
-             isActive = true; 
-          }
-          return _buildNavItem(
-            context,
-            title: item.title,
-            route: item.route,
-            icon: Icons.circle_outlined, // Fallback icon, could be added to config
-            customIcon: item.customIcon,
-            isActive: isActive,
-          );
-        }).toList(),
-      ),
+        Padding(
+          padding: const EdgeInsets.only(left: 12, bottom: 8),
+          child: Column(
+            children: section.items.map((item) {
+              bool isActive = currentRoute == item.route;
+              if (item.route != '/' && currentRoute.startsWith(item.route)) {
+                 // For nested routes under the item route
+                 isActive = true; 
+              }
+              return _buildNavItem(
+                context,
+                title: item.title,
+                route: item.route,
+                icon: item.icon ?? Icons.circle_outlined,
+                customIcon: item.customIcon,
+                isActive: isActive,
+              );
+            }).toList(),
+          ),
+        ),
+      ],
     );
   }
 
