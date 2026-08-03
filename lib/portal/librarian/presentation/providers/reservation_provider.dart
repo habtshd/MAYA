@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/admin/facility/library/data/models/reservation_model.dart';
-import 'package:maya_flutter/portal/admin/facility/library/data/repositories/library_repository.dart';
+import 'package:maya_flutter/portal/librarian/data/models/reservation_model.dart';
+import 'package:maya_flutter/portal/librarian/data/repositories/library_repository.dart';
 import 'package:maya_flutter/shared/features/auth/presentation/providers/auth_provider.dart';
 
 final reservationProvider = StateNotifierProvider<ReservationNotifier,

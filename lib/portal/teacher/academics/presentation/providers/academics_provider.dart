@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/admin/people/teachers/academics/data/models/academic_models.dart';
-import 'package:maya_flutter/portal/admin/people/teachers/academics/data/repositories/academics_repository.dart';
+import 'package:maya_flutter/portal/teacher/academics/data/models/academic_models.dart';
+import 'package:maya_flutter/portal/teacher/academics/data/repositories/academics_repository.dart';
 
 // --- Selected Filters ---
 

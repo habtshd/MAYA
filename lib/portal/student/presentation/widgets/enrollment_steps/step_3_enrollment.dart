@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/admin/people/students/presentation/providers/add_student_provider.dart';
+import 'package:maya_flutter/portal/student/presentation/providers/add_student_provider.dart';
 
 class Step3Enrollment extends ConsumerWidget {
   const Step3Enrollment({super.key});

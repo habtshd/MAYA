@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/admin/people/parents/data/models/parent_model.dart';
-import 'package:maya_flutter/portal/admin/people/parents/presentation/providers/parent_provider.dart';
+import 'package:maya_flutter/portal/parent/data/models/parent_model.dart';
+import 'package:maya_flutter/portal/parent/presentation/providers/parent_provider.dart';
 
 class AddParentState {
   final int currentStep;

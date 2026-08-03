@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/admin/transport/transport_module/presentation/providers/transport_provider.dart';
-import 'package:maya_flutter/portal/admin/transport/transport_module/data/models/transport_model.dart';
-import 'package:maya_flutter/portal/admin/transport/transport_module/presentation/widgets/add_route_dialog.dart';
+import 'package:maya_flutter/portal/transport/presentation/providers/transport_provider.dart';
+import 'package:maya_flutter/portal/transport/data/models/transport_model.dart';
+import 'package:maya_flutter/portal/transport/presentation/widgets/add_route_dialog.dart';
 
 class TransportScreen extends ConsumerWidget {
   const TransportScreen({super.key});

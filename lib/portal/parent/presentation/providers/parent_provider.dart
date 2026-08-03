@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/admin/people/parents/data/models/parent_model.dart';
-import 'package:maya_flutter/portal/admin/people/parents/data/repositories/parent_repository.dart';
+import 'package:maya_flutter/portal/parent/data/models/parent_model.dart';
+import 'package:maya_flutter/portal/parent/data/repositories/parent_repository.dart';
 
 class ParentsState {
   final bool isLoading;

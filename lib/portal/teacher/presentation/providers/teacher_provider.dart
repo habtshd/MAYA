@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/admin/people/teachers/data/models/teacher_model.dart';
-import 'package:maya_flutter/portal/admin/people/teachers/data/repositories/teacher_repository.dart';
+import 'package:maya_flutter/portal/teacher/data/models/teacher_model.dart';
+import 'package:maya_flutter/portal/teacher/data/repositories/teacher_repository.dart';
 
 class TeachersNotifier extends StateNotifier<AsyncValue<List<Teacher>>> {
   final TeacherRepository _repository;

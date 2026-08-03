@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/admin/people/teachers/academics/presentation/providers/add_academic_wizard_providers.dart';
-import 'package:maya_flutter/portal/admin/people/teachers/academics/presentation/providers/academics_provider.dart';
-import 'package:maya_flutter/portal/admin/people/teachers/academics/data/models/academic_models.dart';
-import 'package:maya_flutter/portal/admin/people/teachers/academics/data/repositories/academics_repository.dart';
+import 'package:maya_flutter/portal/teacher/academics/presentation/providers/add_academic_wizard_providers.dart';
+import 'package:maya_flutter/portal/teacher/academics/presentation/providers/academics_provider.dart';
+import 'package:maya_flutter/portal/teacher/academics/data/models/academic_models.dart';
+import 'package:maya_flutter/portal/teacher/academics/data/repositories/academics_repository.dart';
 
 class AddYearWizard extends ConsumerStatefulWidget {
   const AddYearWizard({super.key});

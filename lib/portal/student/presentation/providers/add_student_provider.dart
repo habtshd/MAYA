@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maya_flutter/portal/admin/people/students/data/models/student_model.dart';
-import 'package:maya_flutter/portal/admin/people/students/presentation/providers/student_provider.dart';
+import 'package:maya_flutter/portal/student/data/models/student_model.dart';
+import 'package:maya_flutter/portal/student/presentation/providers/student_provider.dart';
 
 class AddStudentState {
   final int currentStep;

@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:maya_flutter/portal/admin/people/students/presentation/providers/student_provider.dart';
+import 'package:maya_flutter/portal/student/presentation/providers/student_provider.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/admin/people/students/data/models/student_model.dart';
+import 'package:maya_flutter/portal/student/data/models/student_model.dart';
 
-import 'package:maya_flutter/portal/admin/people/students/presentation/widgets/profile_tabs/overview_tab.dart';
-import 'package:maya_flutter/portal/admin/people/students/presentation/widgets/profile_tabs/academic_tab.dart';
-import 'package:maya_flutter/portal/admin/people/students/presentation/widgets/profile_tabs/attendance_tab.dart';
-import 'package:maya_flutter/portal/admin/people/students/presentation/widgets/profile_tabs/student_discipline_tab.dart';
-import 'package:maya_flutter/portal/admin/people/students/presentation/widgets/profile_tabs/student_canteen_tab.dart';
-import 'package:maya_flutter/portal/admin/people/students/presentation/widgets/profile_tabs/support_tab.dart';
-import 'package:maya_flutter/portal/admin/people/students/presentation/widgets/profile_tabs/health_tab.dart';
-import 'package:maya_flutter/portal/admin/people/students/presentation/widgets/profile_tabs/sessions_tab.dart';
-import 'package:maya_flutter/portal/admin/people/students/presentation/widgets/profile_tabs/reports_tab.dart';
-import 'package:maya_flutter/portal/admin/people/students/presentation/widgets/profile_tabs/documents_tab.dart';
-import 'package:maya_flutter/portal/admin/people/students/presentation/widgets/profile_tabs/communication_tab.dart';
-import 'package:maya_flutter/portal/admin/people/students/presentation/widgets/profile_tabs/timeline_tab.dart';
+import 'package:maya_flutter/portal/student/presentation/widgets/profile_tabs/overview_tab.dart';
+import 'package:maya_flutter/portal/student/presentation/widgets/profile_tabs/academic_tab.dart';
+import 'package:maya_flutter/portal/student/presentation/widgets/profile_tabs/attendance_tab.dart';
+import 'package:maya_flutter/portal/student/presentation/widgets/profile_tabs/student_discipline_tab.dart';
+import 'package:maya_flutter/portal/student/presentation/widgets/profile_tabs/student_canteen_tab.dart';
+import 'package:maya_flutter/portal/student/presentation/widgets/profile_tabs/support_tab.dart';
+import 'package:maya_flutter/portal/student/presentation/widgets/profile_tabs/health_tab.dart';
+import 'package:maya_flutter/portal/student/presentation/widgets/profile_tabs/sessions_tab.dart';
+import 'package:maya_flutter/portal/student/presentation/widgets/profile_tabs/reports_tab.dart';
+import 'package:maya_flutter/portal/student/presentation/widgets/profile_tabs/documents_tab.dart';
+import 'package:maya_flutter/portal/student/presentation/widgets/profile_tabs/communication_tab.dart';
+import 'package:maya_flutter/portal/student/presentation/widgets/profile_tabs/timeline_tab.dart';
 
 class StudentProfileScreen extends ConsumerStatefulWidget {
   final String studentId;

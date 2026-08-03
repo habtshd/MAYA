@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:maya_flutter/core/theme/app_theme.dart';
-import 'package:maya_flutter/portal/admin/people/teachers/academics/presentation/providers/academics_provider.dart';
-import 'package:maya_flutter/portal/admin/people/teachers/presentation/providers/teacher_provider.dart';
+import 'package:maya_flutter/portal/teacher/academics/presentation/providers/academics_provider.dart';
+import 'package:maya_flutter/portal/teacher/presentation/providers/teacher_provider.dart';
 import 'package:maya_flutter/portal/admin/academics/classes/data/models/class_model.dart';
 import 'package:maya_flutter/portal/admin/academics/classes/presentation/providers/add_class_provider.dart';
 import 'package:maya_flutter/portal/admin/academics/classes/presentation/providers/class_provider.dart';
