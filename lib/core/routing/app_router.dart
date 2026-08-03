@@ -7,79 +7,86 @@ import 'package:maya_flutter/shared/features/auth/presentation/screens/unauthori
 import 'package:maya_flutter/portal/admin/home/presentation/screens/admin_dashboard.dart';
 import 'package:maya_flutter/shared/features/messaging/presentation/screens/messaging_screen.dart';
 import 'package:maya_flutter/shared/features/messaging/presentation/screens/chat_room_screen.dart';
-import 'package:maya_flutter/portal/student/presentation/screens/students_directory.dart';
-import 'package:maya_flutter/portal/student/presentation/screens/student_profile.dart';
-import 'package:maya_flutter/portal/student/presentation/screens/add_student_screen.dart';
+import 'package:maya_flutter/portal/admin/people/students/presentation/screens/students_directory.dart';
+import 'package:maya_flutter/portal/admin/people/students/presentation/screens/student_profile.dart';
+import 'package:maya_flutter/portal/admin/people/students/presentation/screens/add_student_screen.dart';
 import 'package:maya_flutter/portal/admin/setting/presentation/settings_page.dart';
 import 'package:maya_flutter/shared/menu/mobile_more_menu.dart';
-import 'package:maya_flutter/portal/teacher/presentation/screens/teachers_directory.dart';
-import 'package:maya_flutter/portal/teacher/presentation/screens/teacher_profile.dart';
-import 'package:maya_flutter/portal/teacher/presentation/screens/add_teacher_screen.dart';
-import 'package:maya_flutter/portal/teacher/classes/presentation/screens/classes_directory_screen.dart';
-import 'package:maya_flutter/portal/teacher/classes/presentation/screens/class_profile_screen.dart';
-import 'package:maya_flutter/portal/teacher/classes/presentation/screens/add_class_screen.dart';
-import 'package:maya_flutter/portal/teacher/academics/presentation/screens/academics_screen.dart';
-import 'package:maya_flutter/portal/parent/presentation/screens/parents_directory_screen.dart';
-import 'package:maya_flutter/portal/parent/presentation/screens/parent_profile.dart';
-import 'package:maya_flutter/portal/parent/presentation/screens/add_parent_screen.dart';
-import 'package:maya_flutter/portal/hr/staff/presentation/screens/staff_directory_screen.dart';
-import 'package:maya_flutter/portal/hr/staff/presentation/screens/staff_profile_screen.dart';
-import 'package:maya_flutter/portal/hr/staff/presentation/screens/add_staff_screen.dart';
-import 'package:maya_flutter/portal/hr/staff/presentation/screens/departments_screen.dart';
-import 'package:maya_flutter/portal/hr/staff/presentation/screens/leave_management_screen.dart';
-import 'package:maya_flutter/portal/teacher/timetable/presentation/screens/timetable_screen.dart';
-import 'package:maya_flutter/portal/transport/presentation/screens/transport_screen.dart';
-import 'package:maya_flutter/portal/teacher/academics/presentation/screens/add_academic_item_screen.dart';
-import 'package:maya_flutter/portal/teacher/academics/presentation/screens/wizards/add_year_wizard.dart';
-import 'package:maya_flutter/portal/teacher/academics/presentation/screens/wizards/add_term_wizard.dart';
-import 'package:maya_flutter/portal/teacher/academics/presentation/screens/wizards/add_curriculum_wizard.dart';
-import 'package:maya_flutter/portal/teacher/academics/presentation/screens/wizards/add_grade_wizard.dart';
-import 'package:maya_flutter/portal/teacher/academics/presentation/screens/wizards/add_subject_wizard.dart';
-import 'package:maya_flutter/portal/teacher/academics/presentation/screens/wizards/add_assessment_wizard.dart';
-import 'package:maya_flutter/portal/teacher/academics/presentation/screens/wizards/add_grading_scale_wizard.dart';
-import 'package:maya_flutter/portal/teacher/attendance/presentation/screens/attendance_screen.dart';
-import 'package:maya_flutter/portal/teacher/attendance/presentation/screens/student_attendance_detail_screen.dart';
-import 'package:maya_flutter/portal/teacher/assignments/presentation/screens/assignments_screen.dart';
-import 'package:maya_flutter/portal/teacher/assignments/presentation/screens/create_assignment_screen.dart';
-import 'package:maya_flutter/portal/teacher/assignments/presentation/screens/assignment_detail_screen.dart';
-import 'package:maya_flutter/portal/teacher/grades/presentation/screens/grades_screen.dart';
-import 'package:maya_flutter/portal/teacher/grades/presentation/screens/grade_entry_screen.dart';
-import 'package:maya_flutter/portal/teacher/grades/presentation/screens/create_assessment_screen.dart';
-import 'package:maya_flutter/portal/teacher/grades/presentation/screens/student_grade_detail_screen.dart';
-import 'package:maya_flutter/portal/finance/payments/presentation/screens/payments_screen.dart';
-import 'package:maya_flutter/portal/finance/payments/presentation/screens/create_invoice_screen.dart';
-import 'package:maya_flutter/portal/finance/payments/presentation/screens/payment_detail_screen.dart';
-import 'package:maya_flutter/shared/features/communication/presentation/screens/communications_screen.dart';
-import 'package:maya_flutter/shared/features/communication/presentation/screens/mobile_chat_screen.dart';
-import 'package:maya_flutter/shared/features/announcements/presentation/screens/announcements_screen.dart';
-import 'package:maya_flutter/shared/features/announcements/presentation/screens/create_announcement_screen.dart';
-import 'package:maya_flutter/shared/features/announcements/presentation/screens/announcement_detail_screen.dart';
-import 'package:maya_flutter/shared/features/calendar/presentation/screens/calendar_screen.dart';
+import 'package:maya_flutter/portal/admin/people/teachers/presentation/screens/teachers_directory.dart';
+import 'package:maya_flutter/portal/admin/people/teachers/presentation/screens/teacher_profile.dart';
+import 'package:maya_flutter/portal/admin/people/teachers/presentation/screens/add_teacher_screen.dart';
+import 'package:maya_flutter/portal/admin/academics/classes/presentation/screens/classes_directory_screen.dart';
+import 'package:maya_flutter/portal/admin/academics/classes/presentation/screens/class_profile_screen.dart';
+import 'package:maya_flutter/portal/admin/academics/classes/presentation/screens/add_class_screen.dart';
+import 'package:maya_flutter/portal/admin/people/teachers/academics/presentation/screens/academics_screen.dart';
+import 'package:maya_flutter/portal/admin/people/parents/presentation/screens/parents_directory_screen.dart';
+import 'package:maya_flutter/portal/admin/people/parents/presentation/screens/parent_profile.dart';
+import 'package:maya_flutter/portal/admin/people/parents/presentation/screens/add_parent_screen.dart';
+import 'package:maya_flutter/portal/admin/people/staff/presentation/screens/staff_directory_screen.dart';
+import 'package:maya_flutter/portal/admin/people/staff/presentation/screens/staff_profile_screen.dart';
+import 'package:maya_flutter/portal/admin/people/staff/presentation/screens/add_staff_screen.dart';
+import 'package:maya_flutter/portal/admin/people/staff/presentation/screens/departments_screen.dart';
+import 'package:maya_flutter/portal/admin/people/staff/presentation/screens/leave_management_screen.dart';
+import 'package:maya_flutter/portal/admin/academics/timetable/presentation/screens/timetable_screen.dart';
+import 'package:maya_flutter/portal/admin/transport/transport_module/presentation/screens/transport_screen.dart';
+import 'package:maya_flutter/portal/admin/people/teachers/academics/presentation/screens/add_academic_item_screen.dart';
+import 'package:maya_flutter/portal/admin/people/teachers/academics/presentation/screens/wizards/add_year_wizard.dart';
+import 'package:maya_flutter/portal/admin/people/teachers/academics/presentation/screens/wizards/add_term_wizard.dart';
+import 'package:maya_flutter/portal/admin/people/teachers/academics/presentation/screens/wizards/add_curriculum_wizard.dart';
+import 'package:maya_flutter/portal/admin/people/teachers/academics/presentation/screens/wizards/add_grade_wizard.dart';
+import 'package:maya_flutter/portal/admin/people/teachers/academics/presentation/screens/wizards/add_subject_wizard.dart';
+import 'package:maya_flutter/portal/admin/people/teachers/academics/presentation/screens/wizards/add_assessment_wizard.dart';
+import 'package:maya_flutter/portal/admin/people/teachers/academics/presentation/screens/wizards/add_grading_scale_wizard.dart';
+import 'package:maya_flutter/portal/admin/academics/attendance/presentation/screens/attendance_screen.dart';
+import 'package:maya_flutter/portal/admin/academics/attendance/presentation/screens/student_attendance_detail_screen.dart';
+import 'package:maya_flutter/portal/admin/academics/assignments/presentation/screens/assignments_screen.dart';
+import 'package:maya_flutter/portal/admin/academics/assignments/presentation/screens/create_assignment_screen.dart';
+import 'package:maya_flutter/portal/admin/academics/assignments/presentation/screens/assignment_detail_screen.dart';
+import 'package:maya_flutter/portal/admin/academics/grades/presentation/screens/grades_screen.dart';
+import 'package:maya_flutter/portal/admin/academics/grades/presentation/screens/grade_entry_screen.dart';
+import 'package:maya_flutter/portal/admin/academics/grades/presentation/screens/create_assessment_screen.dart';
+import 'package:maya_flutter/portal/admin/academics/grades/presentation/screens/student_grade_detail_screen.dart';
+import 'package:maya_flutter/portal/admin/payment/payments/presentation/screens/payments_screen.dart';
+import 'package:maya_flutter/portal/admin/payment/payments/presentation/screens/create_invoice_screen.dart';
+import 'package:maya_flutter/portal/admin/payment/payments/presentation/screens/payment_detail_screen.dart';
+import 'package:maya_flutter/portal/admin/payment/presentation/screens/salaries_screen.dart';
+import 'package:maya_flutter/portal/admin/service/communication/presentation/screens/communications_screen.dart';
+import 'package:maya_flutter/portal/admin/service/communication/presentation/screens/mobile_chat_screen.dart';
+import 'package:maya_flutter/portal/admin/home/announcements/presentation/screens/announcements_screen.dart';
+import 'package:maya_flutter/portal/admin/home/announcements/presentation/screens/create_announcement_screen.dart';
+import 'package:maya_flutter/portal/admin/home/announcements/presentation/screens/announcement_detail_screen.dart';
+import 'package:maya_flutter/portal/admin/academics/calendar/presentation/screens/calendar_screen.dart';
 import 'package:maya_flutter/portal/admin/reports/presentation/screens/reports_screen.dart';
-import 'package:maya_flutter/shared/features/documents/presentation/screens/documents_screen.dart';
-import 'package:maya_flutter/shared/features/support/presentation/screens/support_screen.dart';
-import 'package:maya_flutter/shared/features/maya_ai/presentation/screens/maya_ai_screen.dart';
-import 'package:maya_flutter/shared/features/notifications/presentation/screens/notifications_screen.dart';
-import 'package:maya_flutter/portal/librarian/presentation/screens/library_dashboard_screen.dart';
-import 'package:maya_flutter/portal/librarian/presentation/screens/circulation_screen.dart';
-import 'package:maya_flutter/portal/librarian/presentation/screens/catalog_screen.dart';
-import 'package:maya_flutter/portal/librarian/presentation/screens/inventory_screen.dart';
-import 'package:maya_flutter/portal/librarian/presentation/screens/acquisitions_screen.dart';
-import 'package:maya_flutter/portal/librarian/presentation/screens/add_book_screen.dart';
-import 'package:maya_flutter/portal/librarian/presentation/screens/book_details_screen.dart';
-import 'package:maya_flutter/portal/operations/hostel/presentation/screens/hostel_dashboard_screen.dart';
-import 'package:maya_flutter/portal/operations/hostel/presentation/screens/hostel_detail_screen.dart';
-import 'package:maya_flutter/portal/teacher/discipline/presentation/screens/discipline_dashboard_screen.dart';
-import 'package:maya_flutter/portal/teacher/exams/presentation/screens/exams_dashboard_screen.dart';
-import 'package:maya_flutter/portal/operations/canteen/presentation/screens/canteen_dashboard_screen.dart';
-import 'package:maya_flutter/portal/operations/visitors/presentation/screens/visitor_dashboard_screen.dart';
-import 'package:maya_flutter/portal/operations/visitors/presentation/screens/visitor_check_in_screen.dart';
+import 'package:maya_flutter/portal/admin/reports/documents/presentation/screens/documents_screen.dart';
+import 'package:maya_flutter/portal/admin/service/support/presentation/screens/support_screen.dart';
+import 'package:maya_flutter/portal/admin/home/maya_ai/presentation/screens/maya_ai_screen.dart';
+import 'package:maya_flutter/portal/admin/home/notifications/presentation/screens/notifications_screen.dart';
+import 'package:maya_flutter/portal/admin/facility/library/presentation/screens/library_dashboard_screen.dart';
+import 'package:maya_flutter/portal/admin/facility/library/presentation/screens/circulation_screen.dart';
+import 'package:maya_flutter/portal/admin/facility/library/presentation/screens/catalog_screen.dart';
+import 'package:maya_flutter/portal/admin/facility/library/presentation/screens/inventory_screen.dart';
+import 'package:maya_flutter/portal/admin/facility/library/presentation/screens/acquisitions_screen.dart';
+import 'package:maya_flutter/portal/admin/facility/library/presentation/screens/add_book_screen.dart';
+import 'package:maya_flutter/portal/admin/facility/library/presentation/screens/book_details_screen.dart';
+import 'package:maya_flutter/portal/admin/facility/hostel/presentation/screens/hostel_dashboard_screen.dart';
+import 'package:maya_flutter/portal/admin/facility/hostel/presentation/screens/hostel_detail_screen.dart';
+import 'package:maya_flutter/portal/admin/service/discipline/presentation/screens/discipline_dashboard_screen.dart';
+import 'package:maya_flutter/portal/admin/academics/exams/presentation/screens/exams_dashboard_screen.dart';
+import 'package:maya_flutter/portal/admin/facility/canteen/presentation/screens/canteen_dashboard_screen.dart';
+import 'package:maya_flutter/portal/admin/people/visitors/presentation/screens/visitor_dashboard_screen.dart';
+import 'package:maya_flutter/portal/admin/people/visitors/presentation/screens/visitor_check_in_screen.dart';
 import 'package:maya_flutter/portal/admin/people/alumni/presentation/screens/alumni_directory_screen.dart';
-import 'package:maya_flutter/portal/operations/inventory/presentation/screens/inventory_screen.dart'
+import 'package:maya_flutter/portal/admin/operations/inventory/presentation/screens/inventory_screen.dart'
     as school_inventory;
-import 'package:maya_flutter/portal/operations/inventory/presentation/screens/maintenance_screen.dart';
-import 'package:maya_flutter/portal/hr/payroll/presentation/screens/payroll_dashboard_screen.dart';
+import 'package:maya_flutter/portal/admin/operations/inventory/presentation/screens/maintenance_screen.dart';
+import 'package:maya_flutter/portal/admin/facility/presentation/screens/laboratories_screen.dart';
+import 'package:maya_flutter/portal/admin/transport/transport_module/presentation/screens/driver_screen.dart';
+import 'package:maya_flutter/portal/admin/operations/presentation/screens/employees_screen.dart';
+import 'package:maya_flutter/portal/admin/payment/payroll/presentation/screens/payroll_dashboard_screen.dart';
 import 'package:maya_flutter/core/presentation/app_shell.dart';
+import 'package:maya_flutter/portal/admin/online_learn/elearning/presentation/screens/teacher_elearning_screen.dart';
+import 'package:maya_flutter/portal/admin/online_learn/elearning/presentation/screens/student_elearning_screen.dart';
+import 'package:maya_flutter/portal/admin/online_learn/elearning/presentation/screens/catalog_elearning_screen.dart';
 
 CustomTransitionPage _buildPageTransition(Widget child) {
   return CustomTransitionPage(
@@ -146,7 +153,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             '/announcements',
             '/library',
             '/documents',
-            '/maya-ai'
+            '/maya-ai',
+            '/elearning'
           ];
           bool allowed = false;
           for (var prefix in allowedPrefixes) {
@@ -192,7 +200,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             '/timetable',
             '/calendar',
             '/announcements',
-            '/library'
+            '/library',
+            '/elearning'
           ];
           bool allowed = false;
           for (var prefix in allowedPrefixes) {
@@ -429,6 +438,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: '/transport',
             pageBuilder: (context, state) =>
                 _buildPageTransition(const TransportScreen()),
+            routes: [
+              GoRoute(
+                path: 'driver',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const DriverScreen()),
+              ),
+            ],
           ),
           GoRoute(
             path: '/hostels',
@@ -588,6 +604,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             ],
           ),
           GoRoute(
+            path: '/finance/salaries',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const SalariesScreen()),
+          ),
+          GoRoute(
             path: '/communications',
             pageBuilder: (context, state) =>
                 _buildPageTransition(const CommunicationsScreen()),
@@ -665,6 +686,37 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                         teacherId: state.pathParameters['id']!)),
               ),
             ],
+          ),
+          GoRoute(
+            path: '/elearning',
+            builder: (context, state) => const Scaffold(body: Center(child: Text('E-Learning'))),
+            routes: [
+              GoRoute(
+                path: 'teacher',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const TeacherElearningScreen()),
+              ),
+              GoRoute(
+                path: 'student',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentElearningScreen()),
+              ),
+              GoRoute(
+                path: 'catalog',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const CatalogElearningScreen()),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/facility/laboratories',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const LaboratoriesScreen()),
+          ),
+          GoRoute(
+            path: '/operations/employees',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const EmployeesScreen()),
           ),
         ],
       ),

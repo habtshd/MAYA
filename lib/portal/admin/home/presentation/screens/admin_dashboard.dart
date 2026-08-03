@@ -5,7 +5,7 @@ import 'package:maya_flutter/portal/admin/home/presentation/providers/dashboard_
 import 'package:maya_flutter/portal/admin/home/data/models/dashboard_model.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
 import 'package:maya_flutter/core/theme/theme_provider.dart';
-import 'package:maya_flutter/shared/features/notifications/presentation/widgets/notification_bell.dart';
+import 'package:maya_flutter/portal/admin/home/notifications/presentation/widgets/notification_bell.dart';
 import 'package:maya_flutter/core/presentation/widgets/admin_profile_dialog.dart';
 import 'package:maya_flutter/shared/widgets/maya_button.dart';
 import 'package:maya_flutter/portal/admin/home/presentation/widgets/dashboard_charts.dart';

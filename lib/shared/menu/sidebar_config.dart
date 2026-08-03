@@ -86,7 +86,7 @@ final Map<String, List<SidebarSection>> portalMenus = {
       title: 'Facility',
       icon: Icons.business_outlined,
       items: [
-        SidebarItem(title: 'Hostel', route: '/hostel', icon: Icons.hotel_outlined),
+        SidebarItem(title: 'Hostel', route: '/hostels', icon: Icons.hotel_outlined),
         SidebarItem(title: 'Canteen', route: '/canteen', icon: Icons.restaurant_outlined),
         SidebarItem(title: 'Library', route: '/library', icon: Icons.local_library_outlined),
         SidebarItem(title: 'Laboratories', route: '/facility/laboratories', icon: Icons.science_outlined),
@@ -106,7 +106,7 @@ final Map<String, List<SidebarSection>> portalMenus = {
       icon: Icons.settings_applications_outlined,
       items: [
         SidebarItem(title: 'Inventories', route: '/inventory', icon: Icons.inventory_2_outlined),
-        SidebarItem(title: 'Maintenances', route: '/inventory/maintenance', icon: Icons.build_outlined),
+        SidebarItem(title: 'Employes', route: '/operations/employees', icon: Icons.badge_outlined),
       ],
     ),
     SidebarSection(
@@ -114,6 +114,7 @@ final Map<String, List<SidebarSection>> portalMenus = {
       icon: Icons.directions_bus_outlined,
       items: [
         SidebarItem(title: 'Transport', route: '/transport', icon: Icons.directions_bus_outlined),
+        SidebarItem(title: 'Driver', route: '/transport/driver', icon: Icons.person_outline),
       ],
     ),
     SidebarSection(
