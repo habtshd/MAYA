@@ -71,8 +71,8 @@ class _ParentsDirectoryScreenState
                   child: parents.isEmpty && filterState.searchQuery.isNotEmpty
                       ? _buildEmptyState(theme)
                       : isMobile
-                          ? _buildMobileCardView(parents, theme)
-                          : _buildDetailedTable(parents, filterState,
+                          ? _buildMobileCardView(parents.take(7).toList(), theme)
+                          : _buildDetailedTable(parents.take(7).toList(), filterState,
                               filterNotifier, theme, isTablet),
                 ),
               ),

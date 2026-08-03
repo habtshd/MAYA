@@ -112,7 +112,7 @@ class AlumniDirectoryScreen extends ConsumerWidget {
                     child: ListView.separated(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      itemCount: alumni.length,
+                      itemCount: alumni.length > 7 ? 7 : alumni.length,
                       separatorBuilder: (context, index) =>
                           const Divider(height: 1),
                       itemBuilder: (context, index) {

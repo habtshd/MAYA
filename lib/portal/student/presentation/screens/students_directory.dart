@@ -93,7 +93,7 @@ class _StudentsDirectoryScreenState
                       const SizedBox(height: 32),
                       _buildFilterBar(theme, isDesktop),
                       const SizedBox(height: 16),
-                      _buildStudentsList(filteredStudents, isDesktop, theme),
+                      _buildStudentsList(filteredStudents.take(7).toList(), isDesktop, theme),
                       const SizedBox(height: 120), // Bottom padding
                     ],
                   ),

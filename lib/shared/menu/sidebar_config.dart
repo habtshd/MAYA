@@ -28,18 +28,43 @@ class SidebarSection {
 
 // Global configuration map for sidebars based on user roles
 final Map<String, List<SidebarSection>> portalMenus = {
-  'admin': const [
-    SidebarSection(
-      title: 'Home',
-      icon: Icons.home_outlined,
-      items: [
-        SidebarItem(title: 'Dashboard', route: '/', icon: Icons.dashboard_outlined),
-        SidebarItem(title: 'MayaAI', route: '/maya-ai', icon: Icons.smart_toy_outlined),
-        SidebarItem(title: 'Announcement', route: '/announcements', icon: Icons.campaign_outlined),
-        SidebarItem(title: 'Notification', route: '/notifications', icon: Icons.notifications_none),
+  'admin': [
+    SidebarSection(title: 'Home', icon: Icons.home_outlined, items: [
+        const SidebarItem(title: 'Dashboard', route: '/', icon: Icons.dashboard_outlined),
+        SidebarItem(
+          title: 'MayaAI', 
+          route: '/maya-ai', 
+          customIcon: Container(
+            width: 28,
+            height: 28,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: Transform.translate(
+                offset: const Offset(0, 3.0),
+                child: Transform.scale(
+                  scale: 2.8,
+                  child: Image.asset(
+                    'assets/images/mayaai_logo.png',
+                    width: 18,
+                    height: 18,
+                    filterQuality: FilterQuality.high,
+                    isAntiAlias: true,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SidebarItem(title: 'Announcement', route: '/announcements', icon: Icons.campaign_outlined),
+        const SidebarItem(title: 'Notification', route: '/notifications', icon: Icons.notifications_none),
       ],
     ),
-    SidebarSection(
+    const SidebarSection(
       title: 'People',
       icon: Icons.people_outline,
       items: [
@@ -51,7 +76,7 @@ final Map<String, List<SidebarSection>> portalMenus = {
         SidebarItem(title: 'Visitors', route: '/visitors', icon: Icons.directions_walk),
       ],
     ),
-    SidebarSection(
+    const SidebarSection(
       title: 'Academics',
       icon: Icons.school_outlined,
       items: [
@@ -64,7 +89,7 @@ final Map<String, List<SidebarSection>> portalMenus = {
         SidebarItem(title: 'Calendar', route: '/calendar', icon: Icons.calendar_month_outlined),
       ],
     ),
-    SidebarSection(
+    const SidebarSection(
       title: 'Online Learning',
       icon: Icons.laptop_chromebook_outlined,
       items: [
@@ -73,7 +98,7 @@ final Map<String, List<SidebarSection>> portalMenus = {
         SidebarItem(title: 'Course Catalog', route: '/elearning/catalog', icon: Icons.menu_book_outlined),
       ],
     ),
-    SidebarSection(
+    const SidebarSection(
       title: 'Finance',
       icon: Icons.account_balance_wallet_outlined,
       items: [
@@ -82,7 +107,7 @@ final Map<String, List<SidebarSection>> portalMenus = {
         SidebarItem(title: 'Payroll', route: '/staff/payroll', icon: Icons.request_quote_outlined),
       ],
     ),
-    SidebarSection(
+    const SidebarSection(
       title: 'Facility',
       icon: Icons.business_outlined,
       items: [
@@ -92,7 +117,7 @@ final Map<String, List<SidebarSection>> portalMenus = {
         SidebarItem(title: 'Laboratories', route: '/facility/laboratories', icon: Icons.science_outlined),
       ],
     ),
-    SidebarSection(
+    const SidebarSection(
       title: 'Service',
       icon: Icons.support_agent_outlined,
       items: [
@@ -101,7 +126,7 @@ final Map<String, List<SidebarSection>> portalMenus = {
         SidebarItem(title: 'Communication', route: '/communications', icon: Icons.chat_bubble_outline),
       ],
     ),
-    SidebarSection(
+    const SidebarSection(
       title: 'Operations',
       icon: Icons.settings_applications_outlined,
       items: [
@@ -109,7 +134,7 @@ final Map<String, List<SidebarSection>> portalMenus = {
         SidebarItem(title: 'Employes', route: '/operations/employees', icon: Icons.badge_outlined),
       ],
     ),
-    SidebarSection(
+    const SidebarSection(
       title: 'Transport',
       icon: Icons.directions_bus_outlined,
       items: [
@@ -117,7 +142,7 @@ final Map<String, List<SidebarSection>> portalMenus = {
         SidebarItem(title: 'Driver', route: '/transport/driver', icon: Icons.person_outline),
       ],
     ),
-    SidebarSection(
+    const SidebarSection(
       title: 'Files',
       icon: Icons.folder_outlined,
       items: [
@@ -125,7 +150,7 @@ final Map<String, List<SidebarSection>> portalMenus = {
         SidebarItem(title: 'Documents', route: '/documents', icon: Icons.folder_open_outlined),
       ],
     ),
-    SidebarSection(
+    const SidebarSection(
       title: 'Settings',
       icon: Icons.tune_outlined,
       items: [
@@ -134,10 +159,7 @@ final Map<String, List<SidebarSection>> portalMenus = {
     ),
   ],
   'teacher': const [
-    SidebarSection(
-      title: 'Home',
-      icon: Icons.home_outlined,
-      items: [
+    SidebarSection(title: 'Home', icon: Icons.home_outlined, items: [
         SidebarItem(title: 'Dashboard', route: '/teacher', icon: Icons.dashboard_outlined),
       ],
     ),
@@ -151,29 +173,98 @@ final Map<String, List<SidebarSection>> portalMenus = {
       ],
     ),
   ],
-  'student': const [
+  'student': [
     SidebarSection(
       title: 'Home',
       icon: Icons.home_outlined,
       items: [
-        SidebarItem(title: 'Dashboard', route: '/student', icon: Icons.dashboard_outlined),
+        const SidebarItem(title: 'Dashboard', route: '/student', icon: Icons.dashboard_outlined),
+        SidebarItem(
+          title: 'Maya AI', 
+          route: '/student/mayaai', 
+          customIcon: Container(
+            width: 28,
+            height: 28,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: Transform.translate(
+                offset: const Offset(0, 3.0),
+                child: Transform.scale(
+                  scale: 2.8,
+                  child: Image.asset(
+                    'assets/images/mayaai_logo.png',
+                    width: 18,
+                    height: 18,
+                    filterQuality: FilterQuality.high,
+                    isAntiAlias: true,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
       ],
     ),
-    SidebarSection(
-      title: 'My Learning',
-      icon: Icons.book_outlined,
+    const SidebarSection(
+      title: 'Academics',
+      icon: Icons.school_outlined,
       items: [
-        SidebarItem(title: 'Courses', route: '/student/courses', icon: Icons.menu_book_outlined),
-        SidebarItem(title: 'Assignments', route: '/student/assignments', icon: Icons.assignment_outlined),
-        SidebarItem(title: 'Grades', route: '/student/grades', icon: Icons.military_tech_outlined),
+        SidebarItem(title: 'My Profile', route: '/student/profile', icon: Icons.person_outline),
+        SidebarItem(title: 'Grade Report', route: '/student/grades', icon: Icons.receipt_long_outlined),
+        SidebarItem(title: 'Exams', route: '/student/exams', icon: Icons.quiz_outlined),
+        SidebarItem(title: 'Assessments', route: '/student/assignments', icon: Icons.assignment_outlined),
+      ],
+    ),
+    const SidebarSection(
+      title: 'Online Learning',
+      icon: Icons.laptop_chromebook_outlined,
+      items: [
+        SidebarItem(title: 'Courses', route: '/student/elearning', icon: Icons.play_lesson_outlined),
+        SidebarItem(title: 'Certificates', route: '/student/certificates', icon: Icons.workspace_premium_outlined),
+      ],
+    ),
+    const SidebarSection(
+      title: 'Services',
+      icon: Icons.room_service_outlined,
+      items: [
+        SidebarItem(title: 'Canteen', route: '/student/canteen', icon: Icons.restaurant_outlined),
+        SidebarItem(title: 'Hostel', route: '/student/hostel', icon: Icons.bed_outlined),
+        SidebarItem(title: 'Library', route: '/student/library', icon: Icons.local_library_outlined),
+        SidebarItem(title: 'Laboratory', route: '/student/laboratory', icon: Icons.science_outlined),
+      ],
+    ),
+    const SidebarSection(
+      title: 'People',
+      icon: Icons.people_outline,
+      items: [
+        SidebarItem(title: 'My Parent', route: '/student/parents', icon: Icons.family_restroom_outlined),
+        SidebarItem(title: 'My Teacher', route: '/student/teachers', icon: Icons.badge_outlined),
+      ],
+    ),
+    const SidebarSection(
+      title: 'Operations',
+      icon: Icons.campaign_outlined,
+      items: [
+        SidebarItem(title: 'Announcements', route: '/student/announcements', icon: Icons.campaign_outlined),
+        SidebarItem(title: 'Message', route: '/student/messages', icon: Icons.message_outlined),
+        SidebarItem(title: 'Clubs', route: '/student/clubs', icon: Icons.groups_outlined),
+      ],
+    ),
+    const SidebarSection(
+      title: 'Settings',
+      icon: Icons.settings_outlined,
+      items: [
+        SidebarItem(title: 'Settings', route: '/student/settings', icon: Icons.settings_outlined),
       ],
     ),
   ],
   'parent': const [
-    SidebarSection(
-      title: 'Home',
-      icon: Icons.home_outlined,
-      items: [
+    SidebarSection(title: 'Home', icon: Icons.home_outlined, items: [
         SidebarItem(title: 'Dashboard', route: '/parent', icon: Icons.dashboard_outlined),
       ],
     ),

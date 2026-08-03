@@ -64,7 +64,8 @@ class _TeachersDirectoryScreenState
             ),
           ),
           teachersAsync.when(
-            data: (teachers) {
+            data: (allTeachers) {
+              final teachers = allTeachers.take(7).toList();
               if (teachers.isEmpty) {
                 return SliverFillRemaining(
                   hasScrollBody: false,

@@ -52,8 +52,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       // Logo or Brand
                       Center(
                         child: Container(
-                          height: 120,
-                          width: 120,
+                          height: 160,
+                          width: 160,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             boxShadow: [
@@ -68,8 +68,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             child: Container(
                               color: Colors.white,
                               child: Image.asset(
-                                'assets/images/logo.jpg',
-                                fit: BoxFit.contain,
+                                'assets/images/logo.png',
+                                fit: BoxFit.cover,
                                 errorBuilder: (context, error, stackTrace) {
                                   // Fallback if image isn't found
                                   return Container(

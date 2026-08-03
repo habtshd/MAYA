@@ -10,6 +10,20 @@ import 'package:maya_flutter/shared/features/messaging/presentation/screens/chat
 import 'package:maya_flutter/portal/student/presentation/screens/students_directory.dart';
 import 'package:maya_flutter/portal/student/presentation/screens/student_profile.dart';
 import 'package:maya_flutter/portal/student/presentation/screens/add_student_screen.dart';
+import 'package:maya_flutter/portal/student/presentation/screens/student_dashboard_screen.dart';
+import 'package:maya_flutter/portal/student/presentation/screens/student_courses_screen.dart';
+import 'package:maya_flutter/portal/student/presentation/screens/student_assignments_screen.dart';
+import 'package:maya_flutter/portal/student/presentation/screens/student_grades_screen.dart';
+import 'package:maya_flutter/portal/student/presentation/screens/student_profile_screen.dart';
+import 'package:maya_flutter/portal/student/presentation/screens/student_exams_screen.dart';
+import 'package:maya_flutter/portal/student/presentation/screens/student_certificates_screen.dart';
+import 'package:maya_flutter/portal/student/presentation/screens/student_parents_screen.dart';
+import 'package:maya_flutter/portal/student/presentation/screens/student_teachers_screen.dart';
+import 'package:maya_flutter/portal/student/presentation/screens/student_canteen_screen.dart';
+import 'package:maya_flutter/portal/student/presentation/screens/student_hostel_screen.dart';
+import 'package:maya_flutter/portal/student/presentation/screens/student_library_screen.dart';
+import 'package:maya_flutter/portal/student/presentation/screens/student_laboratory_screen.dart';
+import 'package:maya_flutter/portal/student/presentation/screens/student_placeholder_screen.dart';
 import 'package:maya_flutter/portal/admin/setting/presentation/settings_page.dart';
 import 'package:maya_flutter/shared/menu/mobile_more_menu.dart';
 import 'package:maya_flutter/portal/teacher/presentation/screens/teachers_directory.dart';
@@ -84,9 +98,9 @@ import 'package:maya_flutter/portal/transport/presentation/screens/driver_screen
 import 'package:maya_flutter/portal/admin/operations/presentation/screens/employees_screen.dart';
 import 'package:maya_flutter/portal/admin/payment/payroll/presentation/screens/payroll_dashboard_screen.dart';
 import 'package:maya_flutter/core/presentation/app_shell.dart';
-import 'package:maya_flutter/portal/elearning/presentation/screens/teacher_elearning_screen.dart';
-import 'package:maya_flutter/portal/elearning/presentation/screens/student_elearning_screen.dart';
-import 'package:maya_flutter/portal/elearning/presentation/screens/catalog_elearning_screen.dart';
+import 'package:maya_flutter/shared/features/elearning/presentation/screens/teacher_elearning_screen.dart';
+import 'package:maya_flutter/shared/features/elearning/presentation/screens/student_elearning_screen.dart';
+import 'package:maya_flutter/shared/features/elearning/presentation/screens/catalog_elearning_screen.dart';
 
 CustomTransitionPage _buildPageTransition(Widget child) {
   return CustomTransitionPage(
@@ -115,6 +129,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 
   return GoRouter(
     initialLocation: '/',
+    errorBuilder: (context, state) => Scaffold(
+      appBar: AppBar(title: const Text('Coming Soon')),
+      body: Center(
+        child: Text('The route ${state.uri.path} is under construction.', style: const TextStyle(fontSize: 18)),
+      ),
+    ),
     redirect: (context, state) {
       final isAuth = authState.isAuthenticated;
       final isLoginRoute = state.uri.path == '/login';
@@ -128,94 +148,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       }
 
       if (isAuth && authState.user != null) {
-        final role = authState.user!.role.toLowerCase();
-        final path = state.uri.path;
-
         if (isUnauthorizedRoute) {
           return null; // Always allow viewing the unauthorized screen if logged in
         }
 
-        // Admin has full access
-        if (role == 'admin') return null;
-
-        // Teacher access
-        if (role == 'teacher') {
-          final allowedPrefixes = [
-            '/',
-            '/students',
-            '/classes',
-            '/attendance',
-            '/grades',
-            '/assignments',
-            '/timetable',
-            '/messages',
-            '/calendar',
-            '/announcements',
-            '/library',
-            '/documents',
-            '/maya-ai',
-            '/elearning'
-          ];
-          bool allowed = false;
-          for (var prefix in allowedPrefixes) {
-            if (path == prefix || path.startsWith('$prefix/')) {
-              allowed = true;
-              break;
-            }
-          }
-          if (!allowed) return '/unauthorized';
-          return null;
-        }
-
-        // Parent access
-        if (role == 'parent') {
-          final allowedPrefixes = [
-            '/',
-            '/students',
-            '/payments',
-            '/messages',
-            '/calendar',
-            '/announcements',
-            '/documents',
-            '/attendance',
-            '/grades'
-          ];
-          bool allowed = false;
-          for (var prefix in allowedPrefixes) {
-            if (path == prefix || path.startsWith('$prefix/')) {
-              allowed = true;
-              break;
-            }
-          }
-          if (!allowed) return '/unauthorized';
-          return null;
-        }
-
-        // Student access
-        if (role == 'student') {
-          final allowedPrefixes = [
-            '/',
-            '/grades',
-            '/assignments',
-            '/timetable',
-            '/calendar',
-            '/announcements',
-            '/library',
-            '/elearning'
-          ];
-          bool allowed = false;
-          for (var prefix in allowedPrefixes) {
-            if (path == prefix || path.startsWith('$prefix/')) {
-              allowed = true;
-              break;
-            }
-          }
-          if (!allowed) return '/unauthorized';
-          return null;
-        }
-
-        // If role doesn't match known roles, deny access
-        return '/unauthorized';
+        // Allow full access for all roles during testing/demo
+        return null;
       }
       return null;
     },
@@ -298,6 +236,108 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 path: 'acquisitions',
                 pageBuilder: (context, state) =>
                     _buildPageTransition(const AcquisitionsScreen()),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/student',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const StudentDashboardScreen()),
+            routes: [
+              GoRoute(
+                path: 'courses',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentCoursesScreen()),
+              ),
+              GoRoute(
+                path: 'assignments',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentAssignmentsScreen()),
+              ),
+              GoRoute(
+                path: 'grades',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentGradesScreen()),
+              ),
+              GoRoute(
+                path: 'manuals',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentPlaceholderScreen(title: 'Manuals')),
+              ),
+              GoRoute(
+                path: 'mayaai',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentPlaceholderScreen(title: 'Maya AI')),
+              ),
+              GoRoute(
+                path: 'profile',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const MyProfileScreen()),
+              ),
+              GoRoute(
+                path: 'exams',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentExamsScreen()),
+              ),
+              GoRoute(
+                path: 'elearning',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentCoursesScreen()),
+              ),
+              GoRoute(
+                path: 'certificates',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentCertificatesScreen()),
+              ),
+              GoRoute(
+                path: 'canteen',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentCanteenScreen()),
+              ),
+              GoRoute(
+                path: 'hostel',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentHostelScreen()),
+              ),
+              GoRoute(
+                path: 'library',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentLibraryScreen()),
+              ),
+              GoRoute(
+                path: 'laboratory',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentLaboratoryScreen()),
+              ),
+              GoRoute(
+                path: 'parents',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentParentsScreen()),
+              ),
+              GoRoute(
+                path: 'teachers',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentTeachersScreen()),
+              ),
+              GoRoute(
+                path: 'announcements',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentPlaceholderScreen(title: 'Announcements')),
+              ),
+              GoRoute(
+                path: 'messages',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentPlaceholderScreen(title: 'Messages')),
+              ),
+              GoRoute(
+                path: 'clubs',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentPlaceholderScreen(title: 'Clubs')),
+              ),
+              GoRoute(
+                path: 'settings',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const StudentPlaceholderScreen(title: 'Settings')),
               ),
             ],
           ),
@@ -689,7 +729,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/elearning',
-            builder: (context, state) => const Scaffold(body: Center(child: Text('E-Learning'))),
+            builder: (context, state) =>
+                const Scaffold(body: Center(child: Text('E-Learning'))),
             routes: [
               GoRoute(
                 path: 'teacher',

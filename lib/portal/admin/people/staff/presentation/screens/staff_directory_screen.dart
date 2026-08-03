@@ -74,8 +74,8 @@ class _StaffDirectoryScreenState extends ConsumerState<StaffDirectoryScreen> {
                       : staffList.isEmpty
                           ? _buildEmptyState(theme, filterNotifier)
                           : isMobile
-                              ? _buildMobileCardView(staffList, theme)
-                              : _buildDetailedTable(staffList, filterState,
+                              ? _buildMobileCardView(staffList.take(7).toList(), theme)
+                              : _buildDetailedTable(staffList.take(7).toList(), filterState,
                                   filterNotifier, theme, isTablet),
                 ),
               ),

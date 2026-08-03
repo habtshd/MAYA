@@ -72,7 +72,7 @@ class _PortalSidebarState extends ConsumerState<PortalSidebar> {
   Widget _buildExpandableSection(
     BuildContext context, {
     required SidebarSection section,
-    required String currentRoute,
+    required String? bestMatchRoute,
   }) {
     final theme = Theme.of(context);
     
@@ -102,11 +102,7 @@ class _PortalSidebarState extends ConsumerState<PortalSidebar> {
           padding: const EdgeInsets.only(left: 12, bottom: 8),
           child: Column(
             children: section.items.map((item) {
-              bool isActive = currentRoute == item.route;
-              if (item.route != '/' && currentRoute.startsWith(item.route)) {
-                 // For nested routes under the item route
-                 isActive = true; 
-              }
+              bool isActive = item.route == bestMatchRoute;
               return _buildNavItem(
                 context,
                 title: item.title,
@@ -132,6 +128,19 @@ class _PortalSidebarState extends ConsumerState<PortalSidebar> {
     final authState = ref.watch(authProvider);
     final userRole = authState.user?.role ?? 'admin'; // default to admin if null
     final menuSections = portalMenus[userRole] ?? portalMenus['admin']!;
+
+    String? globalBestMatchRoute;
+    int maxMatchLength = -1;
+    for (var section in menuSections) {
+      for (var item in section.items) {
+        if (currentRoute == item.route || (item.route != '/' && currentRoute.startsWith('${item.route}/'))) {
+          if (item.route.length > maxMatchLength) {
+            maxMatchLength = item.route.length;
+            globalBestMatchRoute = item.route;
+          }
+        }
+      }
+    }
 
     final theme = Theme.of(context);
 
@@ -196,7 +205,7 @@ class _PortalSidebarState extends ConsumerState<PortalSidebar> {
               padding: EdgeInsets.zero,
               children: [
                 for (final section in menuSections)
-                  _buildExpandableSection(context, section: section, currentRoute: currentRoute),
+                  _buildExpandableSection(context, section: section, bestMatchRoute: globalBestMatchRoute),
                 const SizedBox(height: 20),
               ],
             ),
