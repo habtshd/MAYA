@@ -42,20 +42,14 @@ final Map<String, List<SidebarSection>> portalMenus = {
               color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(6),
-              child: Transform.translate(
-                offset: const Offset(0, 3.0),
-                child: Transform.scale(
-                  scale: 2.8,
-                  child: Image.asset(
-                    'assets/images/mayaai_logo.png',
-                    width: 18,
-                    height: 18,
-                    filterQuality: FilterQuality.high,
-                    isAntiAlias: true,
-                  ),
-                ),
+            child: Center(
+              child: Image.asset(
+                'assets/images/mayaai_logo.png',
+                width: 20,
+                height: 20,
+                fit: BoxFit.contain,
+                filterQuality: FilterQuality.high,
+                isAntiAlias: true,
               ),
             ),
           ),
@@ -190,20 +184,14 @@ final Map<String, List<SidebarSection>> portalMenus = {
               color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(6),
-              child: Transform.translate(
-                offset: const Offset(0, 3.0),
-                child: Transform.scale(
-                  scale: 2.8,
-                  child: Image.asset(
-                    'assets/images/mayaai_logo.png',
-                    width: 18,
-                    height: 18,
-                    filterQuality: FilterQuality.high,
-                    isAntiAlias: true,
-                  ),
-                ),
+            child: Center(
+              child: Image.asset(
+                'assets/images/mayaai_logo.png',
+                width: 20,
+                height: 20,
+                fit: BoxFit.contain,
+                filterQuality: FilterQuality.high,
+                isAntiAlias: true,
               ),
             ),
           ),
@@ -277,20 +265,14 @@ final Map<String, List<SidebarSection>> portalMenus = {
               color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(6),
-              child: Transform.translate(
-                offset: const Offset(0, 3.0),
-                child: Transform.scale(
-                  scale: 2.8,
-                  child: Image.asset(
-                    'assets/images/mayaai_logo.png',
-                    width: 18,
-                    height: 18,
-                    filterQuality: FilterQuality.high,
-                    isAntiAlias: true,
-                  ),
-                ),
+            child: Center(
+              child: Image.asset(
+                'assets/images/mayaai_logo.png',
+                width: 20,
+                height: 20,
+                fit: BoxFit.contain,
+                filterQuality: FilterQuality.high,
+                isAntiAlias: true,
               ),
             ),
           ),
