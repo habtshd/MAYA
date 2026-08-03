@@ -23,7 +23,15 @@ import 'package:maya_flutter/portal/student/presentation/screens/student_canteen
 import 'package:maya_flutter/portal/student/presentation/screens/student_hostel_screen.dart';
 import 'package:maya_flutter/portal/student/presentation/screens/student_library_screen.dart';
 import 'package:maya_flutter/portal/student/presentation/screens/student_laboratory_screen.dart';
+import 'package:maya_flutter/portal/student/presentation/screens/student_announcements_screen.dart';
+import 'package:maya_flutter/portal/student/presentation/screens/student_clubs_screen.dart';
+import 'package:maya_flutter/portal/student/presentation/screens/student_settings_screen.dart';
 import 'package:maya_flutter/portal/student/presentation/screens/student_placeholder_screen.dart';
+import 'package:maya_flutter/portal/teacher/presentation/screens/teacher_dashboard_screen.dart';
+import 'package:maya_flutter/portal/teacher/presentation/screens/teacher_classes_screen.dart';
+import 'package:maya_flutter/portal/teacher/presentation/screens/teacher_assignments_screen.dart';
+import 'package:maya_flutter/portal/teacher/presentation/screens/teacher_attendance_screen.dart';
+import 'package:maya_flutter/portal/parent/presentation/screens/parent_placeholder_screen.dart';
 import 'package:maya_flutter/portal/admin/setting/presentation/settings_page.dart';
 import 'package:maya_flutter/shared/menu/mobile_more_menu.dart';
 import 'package:maya_flutter/portal/teacher/presentation/screens/teachers_directory.dart';
@@ -143,13 +151,29 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       if (!isAuth && !isLoginRoute) {
         return '/login';
       }
-      if (isAuth && isLoginRoute) {
-        return '/';
-      }
 
       if (isAuth && authState.user != null) {
         if (isUnauthorizedRoute) {
           return null; // Always allow viewing the unauthorized screen if logged in
+        }
+
+        final role = authState.user!.role;
+        final isRootRoute = state.uri.path == '/';
+
+        // When logging in, or hitting the admin root route incorrectly
+        if (isLoginRoute || isRootRoute) {
+          if (role == 'student' && !state.uri.path.startsWith('/student')) {
+            return '/student';
+          }
+          if (role == 'teacher' && !state.uri.path.startsWith('/teacher')) {
+            return '/teacher';
+          }
+          if (role == 'parent' && !state.uri.path.startsWith('/parent')) {
+            return '/parent';
+          }
+          if (role == 'admin' && isLoginRoute) {
+            return '/';
+          }
         }
 
         // Allow full access for all roles during testing/demo
@@ -240,6 +264,85 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             ],
           ),
           GoRoute(
+            path: '/parent',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const ParentPlaceholderScreen(title: 'Parent Dashboard')),
+            routes: [
+              GoRoute(
+                path: 'mayaai',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const ParentPlaceholderScreen(title: 'Maya AI')),
+              ),
+              GoRoute(
+                path: 'teachers',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const ParentPlaceholderScreen(title: 'Teachers Directory')),
+              ),
+              GoRoute(
+                path: 'drivers',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const ParentPlaceholderScreen(title: 'Drivers Directory')),
+              ),
+              GoRoute(
+                path: 'children',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const ParentPlaceholderScreen(title: 'My Children')),
+              ),
+              GoRoute(
+                path: 'courses',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const ParentPlaceholderScreen(title: 'Online Courses')),
+              ),
+              GoRoute(
+                path: 'certificates',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const ParentPlaceholderScreen(title: 'Certificates')),
+              ),
+              GoRoute(
+                path: 'announcements',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const ParentPlaceholderScreen(title: 'Announcements')),
+              ),
+              GoRoute(
+                path: 'messages',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const ParentPlaceholderScreen(title: 'Messages')),
+              ),
+              GoRoute(
+                path: 'payments',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const ParentPlaceholderScreen(title: 'Payments & Fees')),
+              ),
+              GoRoute(
+                path: 'settings',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const ParentPlaceholderScreen(title: 'Settings')),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/teacher',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const TeacherDashboardScreen()),
+            routes: [
+              GoRoute(
+                path: 'classes',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const TeacherClassesScreen()),
+              ),
+              GoRoute(
+                path: 'assignments',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const TeacherAssignmentsScreen()),
+              ),
+              GoRoute(
+                path: 'attendance',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const TeacherAttendanceScreen()),
+              ),
+            ],
+          ),
+          GoRoute(
             path: '/student',
             pageBuilder: (context, state) =>
                 _buildPageTransition(const StudentDashboardScreen()),
@@ -322,22 +425,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: 'announcements',
                 pageBuilder: (context, state) =>
-                    _buildPageTransition(const StudentPlaceholderScreen(title: 'Announcements')),
+                    _buildPageTransition(const StudentAnnouncementsScreen()),
               ),
               GoRoute(
                 path: 'messages',
                 pageBuilder: (context, state) =>
-                    _buildPageTransition(const StudentPlaceholderScreen(title: 'Messages')),
+                    _buildPageTransition(const MessagingScreen()),
               ),
               GoRoute(
                 path: 'clubs',
                 pageBuilder: (context, state) =>
-                    _buildPageTransition(const StudentPlaceholderScreen(title: 'Clubs')),
+                    _buildPageTransition(const StudentClubsScreen()),
               ),
               GoRoute(
                 path: 'settings',
                 pageBuilder: (context, state) =>
-                    _buildPageTransition(const StudentPlaceholderScreen(title: 'Settings')),
+                    _buildPageTransition(const StudentSettingsScreen()),
               ),
             ],
           ),

@@ -263,17 +263,77 @@ final Map<String, List<SidebarSection>> portalMenus = {
       ],
     ),
   ],
-  'parent': const [
+  'parent': [
     SidebarSection(title: 'Home', icon: Icons.home_outlined, items: [
-        SidebarItem(title: 'Dashboard', route: '/parent', icon: Icons.dashboard_outlined),
+        const SidebarItem(title: 'Dashboard', route: '/parent', icon: Icons.dashboard_outlined),
+        SidebarItem(
+          title: 'Maya AI', 
+          route: '/parent/mayaai', 
+          customIcon: Container(
+            width: 28,
+            height: 28,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: Transform.translate(
+                offset: const Offset(0, 3.0),
+                child: Transform.scale(
+                  scale: 2.8,
+                  child: Image.asset(
+                    'assets/images/mayaai_logo.png',
+                    width: 18,
+                    height: 18,
+                    filterQuality: FilterQuality.high,
+                    isAntiAlias: true,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
       ],
     ),
-    SidebarSection(
-      title: 'Children',
-      icon: Icons.child_care_outlined,
+    const SidebarSection(
+      title: 'People',
+      icon: Icons.people_outline,
       items: [
-        SidebarItem(title: 'My Children', route: '/parent/children', icon: Icons.child_care_outlined),
-        SidebarItem(title: 'Fees & Payments', route: '/parent/payments', icon: Icons.payments_outlined),
+        SidebarItem(title: 'Teachers', route: '/parent/teachers', icon: Icons.badge_outlined),
+        SidebarItem(title: 'Drivers', route: '/parent/drivers', icon: Icons.directions_bus_outlined),
+        SidebarItem(title: 'My Child', route: '/parent/children', icon: Icons.child_care_outlined),
+      ],
+    ),
+    const SidebarSection(
+      title: 'Online Learning',
+      icon: Icons.laptop_chromebook_outlined,
+      items: [
+        SidebarItem(title: 'Course', route: '/parent/courses', icon: Icons.play_lesson_outlined),
+        SidebarItem(title: 'Certificate', route: '/parent/certificates', icon: Icons.workspace_premium_outlined),
+      ],
+    ),
+    const SidebarSection(
+      title: 'Operations',
+      icon: Icons.campaign_outlined,
+      items: [
+        SidebarItem(title: 'Announcements', route: '/parent/announcements', icon: Icons.campaign_outlined),
+        SidebarItem(title: 'Message', route: '/parent/messages', icon: Icons.message_outlined),
+      ],
+    ),
+    const SidebarSection(
+      title: 'Payments',
+      icon: Icons.payments_outlined,
+      items: [
+        SidebarItem(title: 'Payment', route: '/parent/payments', icon: Icons.payments_outlined),
+      ],
+    ),
+    const SidebarSection(
+      title: 'Settings',
+      icon: Icons.settings_outlined,
+      items: [
+        SidebarItem(title: 'Settings', route: '/parent/settings', icon: Icons.settings_outlined),
       ],
     ),
   ],
