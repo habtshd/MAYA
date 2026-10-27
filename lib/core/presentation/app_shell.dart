@@ -7,6 +7,10 @@ import 'package:maya_flutter/portal/admin/home/notifications/presentation/widget
 import 'package:maya_flutter/core/presentation/widgets/admin_profile_dialog.dart';
 import 'package:maya_flutter/shared/menu/sidebar.dart';
 
+import 'package:maya_flutter/core/tenant/providers/tenant_provider.dart';
+import 'package:maya_flutter/core/tenant/presentation/widgets/tenant_selector_badge.dart';
+import 'package:maya_flutter/core/tenant/presentation/widgets/tenant_ai_logo.dart';
+
 class AppShell extends ConsumerWidget {
   final Widget child;
 
@@ -48,14 +52,17 @@ class AppShell extends ConsumerWidget {
     final themeMode = ref.watch(themeProvider);
     final isDark = themeMode == ThemeMode.dark ||
         (themeMode == ThemeMode.system && theme.brightness == Brightness.dark);
+    final tenant = ref.watch(tenantProvider);
 
     return Scaffold(
       appBar: isDesktop
           ? null
           : AppBar(
-              title: const Text('Maya',
-                  style: TextStyle(fontWeight: FontWeight.bold)),
+              title: Text(tenant.name,
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
               actions: [
+                const TenantSelectorBadge(compact: true),
+                const SizedBox(width: 4),
                 IconButton(
                   onPressed: () =>
                       ref.read(themeProvider.notifier).toggleTheme(),
@@ -128,9 +135,12 @@ class AppShell extends ConsumerWidget {
               type: BottomNavigationBarType.fixed,
               backgroundColor: theme.cardColor,
             ),
-      floatingActionButton: PremiumAiFloatingButton(
-        onTap: () => _showMayaAiGlobalPopup(context),
-      ),
+      floatingActionButton: tenant.branding.showAiButtonInHeader
+          ? PremiumAiFloatingButton(
+              tenant: tenant,
+              onTap: () => _showMayaAiGlobalPopup(context, ref),
+            )
+          : null,
       body: isDesktop
           ? Row(
               children: [
@@ -142,7 +152,8 @@ class AppShell extends ConsumerWidget {
     );
   }
 
-  void _showMayaAiGlobalPopup(BuildContext context) {
+  void _showMayaAiGlobalPopup(BuildContext context, WidgetRef ref) {
+    final tenant = ref.read(tenantProvider);
     showDialog(
       context: context,
       builder: (ctx) {
@@ -160,37 +171,19 @@ class AppShell extends ConsumerWidget {
                 children: [
                   Row(
                     children: [
-                      Container(
-                        width: 44,
-                        height: 44,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color:
-                              const Color(0xFF3B82F6).withValues(alpha: 0.15),
-                          shape: BoxShape.circle,
-                        ),
-                        child: ClipOval(
-                          child: Transform.translate(
-                            offset: const Offset(0, 5.0),
-                            child: Transform.scale(
-                              scale: 2.8,
-                              child: Image.asset(
-                                'assets/images/mayaai_logo.png',
-                                width: 28,
-                                height: 28,
-                                filterQuality: FilterQuality.high,
-                                isAntiAlias: true,
-                              ),
-                            ),
-                          ),
-                        ),
+                      TenantAiLogo(
+                        logoPath: tenant.branding.logo,
+                        primaryColor: tenant.branding.primaryColor,
+                        accentColor: tenant.branding.accentColor,
+                        size: 44,
+                        showBadge: true,
                       ),
                       const SizedBox(width: 14),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('MayaAI System Assistant',
+                            Text('${tenant.name} AI Assistant',
                                 style: TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,

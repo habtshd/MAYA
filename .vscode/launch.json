@@ -1,0 +1,25 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "MAYA (Edge)",
+            "request": "launch",
+            "type": "dart",
+            "deviceId": "edge",
+            "preLaunchTask": "clean-flutter-assets"
+        },
+        {
+            "name": "MAYA (Chrome)",
+            "request": "launch",
+            "type": "dart",
+            "deviceId": "chrome",
+            "preLaunchTask": "clean-flutter-assets"
+        },
+        {
+            "name": "MAYA (Windows Desktop)",
+            "request": "launch",
+            "type": "dart",
+            "deviceId": "windows"
+        }
+    ]
+}

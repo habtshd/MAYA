@@ -68,6 +68,15 @@ class AppTheme {
       brightness: Brightness.light,
       surface: const Color(0xFFFAFAF9),
     ),
+    cardTheme: CardThemeData(
+      color: const Color(0xFFFFFFFF),
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: Color(0xFFE5E7EB), width: 1),
+      ),
+      margin: EdgeInsets.zero,
+    ),
     textSelectionTheme: const TextSelectionThemeData(
       cursorColor: textSelection,
       selectionColor: Color(0x66E58D52), // 40% opacity
@@ -93,6 +102,15 @@ class AppTheme {
       seedColor: primaryColor,
       brightness: Brightness.dark,
       surface: const Color(0xFF1A161E),
+    ),
+    cardTheme: CardThemeData(
+      color: const Color(0xFF241E29),
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: Colors.white.withValues(alpha: 0.08), width: 1),
+      ),
+      margin: EdgeInsets.zero,
     ),
     textSelectionTheme: const TextSelectionThemeData(
       cursorColor: textSelection,

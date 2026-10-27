@@ -11,6 +11,8 @@ import 'package:maya_flutter/portal/admin/home/maya_ai/presentation/widgets/ai_s
 import 'package:maya_flutter/portal/admin/home/maya_ai/presentation/widgets/ai_status_panel.dart';
 import 'package:maya_flutter/portal/admin/home/maya_ai/presentation/providers/maya_ai_chat_provider.dart';
 import 'package:maya_flutter/portal/admin/home/maya_ai/presentation/providers/maya_ai_status_provider.dart';
+import 'package:maya_flutter/core/tenant/providers/tenant_provider.dart';
+import 'package:maya_flutter/core/tenant/presentation/widgets/tenant_ai_logo.dart';
 
 enum MayaAiSection {
   chat,
@@ -84,6 +86,7 @@ class _MayaAiScreenState extends ConsumerState<MayaAiScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final tenant = ref.watch(tenantProvider);
     final theme = Theme.of(context);
     final width = MediaQuery.of(context).size.width;
     final isDesktop = width >= 900;
@@ -148,29 +151,12 @@ class _MayaAiScreenState extends ConsumerState<MayaAiScreen> {
                           tooltip: 'Navigation Menu',
                         ),
                         const SizedBox(width: 8),
-                        Container(
-                          width: 28,
-                          height: 28,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
-                            shape: BoxShape.circle,
-                          ),
-                          child: ClipOval(
-                            child: Transform.translate(
-                              offset: const Offset(0, 4.0),
-                              child: Transform.scale(
-                                scale: 2.8,
-                                child: Image.asset(
-                                  'assets/images/mayaai_logo.png',
-                                  width: 18,
-                                  height: 18,
-                                  filterQuality: FilterQuality.high,
-                                  isAntiAlias: true,
-                                ),
-                              ),
-                            ),
-                          ),
+                        TenantAiLogo(
+                          logoPath: tenant.branding.logo,
+                          primaryColor: tenant.branding.primaryColor,
+                          accentColor: tenant.branding.accentColor,
+                          size: 28,
+                          showBadge: true,
                         ),
                         const SizedBox(width: 8),
                         Text(
@@ -260,6 +246,7 @@ class _MayaAiScreenState extends ConsumerState<MayaAiScreen> {
   }
 
   Widget _buildNavigationSidebar(ThemeData theme, {bool isMobileDrawer = false}) {
+    final tenant = ref.watch(tenantProvider);
     final statusState = ref.watch(mayaAiStatusProvider);
     final isOnline = statusState.status?.engineStatus.type == AiEngineStatusType.connected;
 
@@ -272,30 +259,12 @@ class _MayaAiScreenState extends ConsumerState<MayaAiScreen> {
             padding: const EdgeInsets.all(20),
             child: Row(
               children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: Transform.translate(
-                      offset: const Offset(0, 5.0),
-                      child: Transform.scale(
-                        scale: 2.8,
-                        child: Image.asset(
-                          'assets/images/mayaai_logo.png',
-                          width: 28,
-                          height: 28,
-                          filterQuality: FilterQuality.high,
-                          isAntiAlias: true,
-                        ),
-                      ),
-                    ),
-                  ),
+                TenantAiLogo(
+                  logoPath: tenant.branding.logo,
+                  primaryColor: tenant.branding.primaryColor,
+                  accentColor: tenant.branding.accentColor,
+                  size: 40,
+                  showBadge: true,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -303,7 +272,7 @@ class _MayaAiScreenState extends ConsumerState<MayaAiScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'MayaAI',
+                        '${tenant.name} AI',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,

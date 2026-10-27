@@ -44,6 +44,7 @@ class PayrollDashboardScreen extends ConsumerWidget {
                                 child: _buildSummaryCard(
                                     'Total Paid',
                                     '\$${totalPaid.toStringAsFixed(2)}',
+                                    Icons.check_circle_outline,
                                     Colors.green,
                                     theme)),
                             const SizedBox(width: 16),
@@ -51,6 +52,7 @@ class PayrollDashboardScreen extends ConsumerWidget {
                                 child: _buildSummaryCard(
                                     'Total Pending',
                                     '\$${totalPending.toStringAsFixed(2)}',
+                                    Icons.pending_actions,
                                     Colors.orange,
                                     theme)),
                           ],
@@ -160,23 +162,69 @@ class PayrollDashboardScreen extends ConsumerWidget {
   }
 
   Widget _buildSummaryCard(
-      String title, String value, Color color, ThemeData theme) {
+      String title, String value, IconData icon, Color color, ThemeData theme) {
+    final isDark = theme.brightness == Brightness.dark;
+    final displayIconColor = isDark ? Color.lerp(color, Colors.white, 0.4)! : color;
+    final displayTint = isDark ? displayIconColor.withValues(alpha: 0.15) : color.withValues(alpha: 0.1);
+
     return Container(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
       decoration: BoxDecoration(
         color: theme.cardColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: theme.dividerColor.withAlpha(25)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: isDark ? Colors.white.withValues(alpha: 0.08) : const Color(0xFFE5E7EB),
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Text(title,
-              style: theme.textTheme.titleMedium?.copyWith(color: Colors.grey)),
-          const SizedBox(height: 8),
-          Text(value,
-              style: theme.textTheme.headlineMedium
-                  ?.copyWith(fontWeight: FontWeight.bold, color: color)),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: displayTint,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Icon(icon, color: displayIconColor, size: 26),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: isDark ? Colors.grey[400] : const Color(0xFF6B7280),
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: theme.textTheme.titleLarge?.color ?? (isDark ? Colors.white : const Color(0xFF111827)),
+                    letterSpacing: -0.5,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

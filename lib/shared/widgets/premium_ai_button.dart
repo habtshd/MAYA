@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:maya_flutter/core/tenant/models/organization_model.dart';
+import 'package:maya_flutter/core/tenant/presentation/widgets/tenant_ai_logo.dart';
 
 class PremiumAiFloatingButton extends StatefulWidget {
   final VoidCallback onTap;
+  final Organization? tenant;
 
-  const PremiumAiFloatingButton({super.key, required this.onTap});
+  const PremiumAiFloatingButton({
+    super.key,
+    required this.onTap,
+    this.tenant,
+  });
 
   @override
   State<PremiumAiFloatingButton> createState() => _PremiumAiFloatingButtonState();
@@ -14,7 +21,7 @@ class _PremiumAiFloatingButtonState extends State<PremiumAiFloatingButton> with 
   double _dragOffsetY = 0.0;
 
   // Button size
-  static const double _buttonSize = 140.0;
+  static const double _buttonSize = 70.0;
 
   // Extra padding so the button doesn't sit right against the boundary
   static const double _edgePadding = 8.0;
@@ -76,12 +83,12 @@ class _PremiumAiFloatingButtonState extends State<PremiumAiFloatingButton> with 
             offset: Offset(0, (-6 * _controller.value) + clampedDy), // float + clamped drag
             child: Transform.scale(
               scale: 1.0 + (0.03 * _controller.value), // Gentle pulse
-              child: Image.asset(
-                'assets/images/mayaai_logo.png',
-                width: _buttonSize,
-                height: _buttonSize,
-                filterQuality: FilterQuality.high,
-                isAntiAlias: true,
+              child: TenantAiLogo(
+                logoPath: widget.tenant?.branding.logo,
+                primaryColor: widget.tenant?.branding.primaryColor,
+                accentColor: widget.tenant?.branding.accentColor,
+                size: _buttonSize,
+                showBadge: true,
               ),
             ),
           ),

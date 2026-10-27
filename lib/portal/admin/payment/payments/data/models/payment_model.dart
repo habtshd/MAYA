@@ -11,6 +11,7 @@ class PaymentTransaction {
   final DateTime paymentDate;
   final DateTime dueDate;
   final String status; // Paid, Pending, Failed, Overdue, Partially Paid, Refunded, Cancelled
+  final String organizationId;
 
   const PaymentTransaction({
     required this.id,
@@ -25,6 +26,7 @@ class PaymentTransaction {
     required this.paymentDate,
     required this.dueDate,
     required this.status,
+    this.organizationId = 'org-maya-default',
   });
 
   PaymentTransaction copyWith({
@@ -40,6 +42,7 @@ class PaymentTransaction {
     DateTime? paymentDate,
     DateTime? dueDate,
     String? status,
+    String? organizationId,
   }) {
     return PaymentTransaction(
       id: id ?? this.id,
@@ -54,6 +57,7 @@ class PaymentTransaction {
       paymentDate: paymentDate ?? this.paymentDate,
       dueDate: dueDate ?? this.dueDate,
       status: status ?? this.status,
+      organizationId: organizationId ?? this.organizationId,
     );
   }
 }

@@ -368,6 +368,7 @@ class Student {
   final String address;
   final String previousSchool;
   final String homeLanguage;
+  final String organizationId;
 
   Student({
     required this.id,
@@ -399,6 +400,7 @@ class Student {
     required this.address,
     required this.previousSchool,
     this.homeLanguage = '',
+    this.organizationId = 'org-maya-default',
   });
 
   factory Student.fromJson(Map<String, dynamic> json) {
@@ -435,6 +437,8 @@ class Student {
       email: json['email'] as String? ?? '',
       address: json['address'] as String? ?? '',
       previousSchool: json['previousSchool'] as String? ?? '',
+      homeLanguage: json['homeLanguage'] as String? ?? '',
+      organizationId: json['organizationId'] as String? ?? 'org-maya-default',
     );
   }
 
@@ -468,6 +472,7 @@ class Student {
     String? address,
     String? previousSchool,
     String? homeLanguage,
+    String? organizationId,
   }) {
     return Student(
       id: id ?? this.id,
@@ -499,6 +504,7 @@ class Student {
       address: address ?? this.address,
       previousSchool: previousSchool ?? this.previousSchool,
       homeLanguage: homeLanguage ?? this.homeLanguage,
+      organizationId: organizationId ?? this.organizationId,
     );
   }
 }

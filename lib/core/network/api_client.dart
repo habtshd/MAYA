@@ -35,7 +35,9 @@ final apiClientProvider = Provider<Dio>((ref) {
       if (token != null) {
         options.headers['Authorization'] = 'Bearer $token';
       }
-      logger.i('=> ${options.method} ${options.uri}');
+      final tenantId = await storage.readTenantId() ?? 'org-maya-default';
+      options.headers['X-Tenant-ID'] = tenantId;
+      logger.i('=> [Tenant: $tenantId] ${options.method} ${options.uri}');
 
       // Mock backend interceptor to satisfy "Use existing backend" while avoiding 404 crashes
       if (options.path.contains('login') ||

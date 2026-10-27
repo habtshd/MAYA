@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:maya_flutter/core/routing/app_router.dart';
-import 'package:maya_flutter/core/theme/app_theme.dart';
 import 'package:maya_flutter/core/theme/theme_provider.dart';
+import 'package:maya_flutter/core/tenant/providers/tenant_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,11 +29,14 @@ class MayaApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
     final themeMode = ref.watch(themeProvider);
+    final tenant = ref.watch(tenantProvider);
+    final lightTheme = ref.watch(dynamicLightTheme);
+    final darkTheme = ref.watch(dynamicDarkTheme);
 
     return MaterialApp.router(
-      title: 'Maya',
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
+      title: tenant.name,
+      theme: lightTheme,
+      darkTheme: darkTheme,
       themeMode: themeMode,
       routerConfig: router,
     );

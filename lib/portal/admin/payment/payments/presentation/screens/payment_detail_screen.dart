@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
 import 'package:maya_flutter/portal/admin/payment/payments/presentation/providers/payments_provider.dart';
+import 'package:maya_flutter/core/tenant/providers/tenant_provider.dart';
 
 class PaymentDetailScreen extends ConsumerStatefulWidget {
   final String transactionId;
@@ -57,11 +58,11 @@ class _PaymentDetailScreenState extends ConsumerState<PaymentDetailScreen> {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Maya International School',
+                              Text(ref.watch(tenantProvider).name,
                                   style: theme.textTheme.titleLarge
                                       ?.copyWith(fontWeight: FontWeight.bold)),
-                              const Text('123 Education Lane, Addis Ababa',
-                                  style: TextStyle(color: Colors.grey)),
+                              Text(ref.watch(tenantProvider).address,
+                                  style: const TextStyle(color: Colors.grey)),
                             ],
                           ),
                           Text(transaction.invoiceNumber,

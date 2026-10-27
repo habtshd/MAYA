@@ -132,10 +132,10 @@ class _ClassesDirectoryScreenState
         classes.fold<int>(0, (sum, c) => sum + c.studentCount);
 
     final cards = [
-      _buildSummaryMetric('Total Classes', totalClasses.toString(), theme),
-      _buildSummaryMetric('Academic Years', academicYears.toString(), theme),
-      _buildSummaryMetric('Grade Levels', gradeLevels.toString(), theme),
-      _buildSummaryMetric('Enrolled Students', totalStudents.toString(), theme),
+      _buildSummaryMetric('Total Classes', totalClasses.toString(), Icons.class_outlined, AppTheme.primaryColor, theme),
+      _buildSummaryMetric('Academic Years', academicYears.toString(), Icons.calendar_month_outlined, Colors.purple, theme),
+      _buildSummaryMetric('Grade Levels', gradeLevels.toString(), Icons.layers_outlined, Colors.blue, theme),
+      _buildSummaryMetric('Enrolled Students', totalStudents.toString(), Icons.groups_outlined, Colors.green, theme),
     ];
 
     if (isMobile) {
@@ -165,23 +165,69 @@ class _ClassesDirectoryScreenState
     );
   }
 
-  Widget _buildSummaryMetric(String title, String value, ThemeData theme) {
+  Widget _buildSummaryMetric(String title, String value, IconData icon, Color color, ThemeData theme) {
+    final isDark = theme.brightness == Brightness.dark;
+    final displayIconColor = isDark ? Color.lerp(color, Colors.white, 0.4)! : color;
+    final displayTint = isDark ? displayIconColor.withValues(alpha: 0.15) : color.withValues(alpha: 0.1);
+
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
       decoration: BoxDecoration(
         color: theme.cardColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: theme.dividerColor.withAlpha(25)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: isDark ? Colors.white.withValues(alpha: 0.08) : const Color(0xFFE5E7EB),
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Text(value,
-              style: theme.textTheme.headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.bold)),
-          const SizedBox(height: 4),
-          Text(title,
-              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey)),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: displayTint,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Icon(icon, color: displayIconColor, size: 26),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: isDark ? Colors.grey[400] : const Color(0xFF6B7280),
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: theme.textTheme.titleLarge?.color ?? (isDark ? Colors.white : const Color(0xFF111827)),
+                    letterSpacing: -0.5,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

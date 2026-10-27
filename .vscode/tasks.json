@@ -1,0 +1,11 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "clean-flutter-assets",
+            "type": "shell",
+            "command": "attrib -r \"build\" *>$null; attrib -r \"build\\*\" /s /d *>$null; if (Test-Path \"build\\flutter_assets\") { Remove-Item -Recurse -Force \"build\\flutter_assets\" -ErrorAction SilentlyContinue }",
+            "problemMatcher": []
+        }
+    ]
+}

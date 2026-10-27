@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
 import 'package:maya_flutter/portal/librarian/presentation/providers/library_provider.dart';
 import 'package:maya_flutter/portal/librarian/presentation/providers/reservation_provider.dart';
+import 'package:maya_flutter/core/tenant/providers/tenant_provider.dart';
+import 'package:maya_flutter/core/tenant/presentation/widgets/tenant_ai_logo.dart';
 
 class CatalogScreen extends ConsumerStatefulWidget {
   const CatalogScreen({super.key});
@@ -16,6 +18,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final tenant = ref.watch(tenantProvider);
     final theme = Theme.of(context);
     final booksAsync = ref.watch(libraryBooksProvider);
 
@@ -56,23 +59,17 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
             ),
             child: Row(
               children: [
-                Transform.translate(
-                  offset: const Offset(0, 4.0),
-                  child: Transform.scale(
-                    scale: 3.5,
-                    child: Image.asset(
-                      'assets/images/mayaai_logo.png',
-                      width: 28,
-                      height: 28,
-                      filterQuality: FilterQuality.high,
-                      isAntiAlias: true,
-                    ),
-                  ),
+                TenantAiLogo(
+                  logoPath: tenant.branding.logo,
+                  primaryColor: tenant.branding.primaryColor,
+                  accentColor: tenant.branding.accentColor,
+                  size: 28,
+                  showBadge: true,
                 ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Text(
-                    'Maya AI: "Recommend science books for Grade 7..."',
+                    '${tenant.name} AI: "Recommend science books for Grade 7..."',
                     style: TextStyle(
                         color: theme.textTheme.bodyLarge?.color
                             ?.withValues(alpha: 0.7)),

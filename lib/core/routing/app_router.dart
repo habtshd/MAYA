@@ -4,6 +4,11 @@ import 'package:go_router/go_router.dart';
 import 'package:maya_flutter/shared/features/auth/presentation/providers/auth_provider.dart';
 import 'package:maya_flutter/shared/features/auth/presentation/screens/login_screen.dart';
 import 'package:maya_flutter/shared/features/auth/presentation/screens/unauthorized_screen.dart';
+import 'package:maya_flutter/core/tenant/providers/tenant_provider.dart';
+import 'package:maya_flutter/core/tenant/services/feature_service.dart';
+import 'package:maya_flutter/core/tenant/presentation/screens/tenant_management_screen.dart';
+import 'package:maya_flutter/core/tenant/presentation/screens/tenant_wizard_screen.dart';
+import 'package:maya_flutter/core/tenant/presentation/screens/module_disabled_screen.dart';
 import 'package:maya_flutter/portal/admin/home/presentation/screens/admin_dashboard.dart';
 import 'package:maya_flutter/shared/features/messaging/presentation/screens/messaging_screen.dart';
 import 'package:maya_flutter/shared/features/messaging/presentation/screens/chat_room_screen.dart';
@@ -134,6 +139,8 @@ CustomTransitionPage _buildPageTransition(Widget child) {
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final authState = ref.watch(authProvider);
+  final tenant = ref.watch(tenantProvider);
+  final featureService = ref.watch(featureServiceProvider);
 
   return GoRouter(
     initialLocation: '/',
@@ -155,6 +162,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       if (isAuth && authState.user != null) {
         if (isUnauthorizedRoute) {
           return null; // Always allow viewing the unauthorized screen if logged in
+        }
+
+        // Multi-tenant module access enforcement:
+        final isModuleDisabledRoute = state.uri.path == '/module-disabled';
+        if (!isModuleDisabledRoute &&
+            !state.uri.path.startsWith('/tenants') &&
+            !state.uri.path.startsWith('/settings') &&
+            state.uri.path != '/') {
+          if (!featureService.isRouteAllowed(tenant.features, state.uri.path)) {
+            final modKey = featureService.getModuleKeyForRoute(state.uri.path) ?? 'feature';
+            return '/module-disabled?module=$modKey';
+          }
         }
 
         final role = authState.user!.role;
@@ -861,6 +880,26 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: '/operations/employees',
             pageBuilder: (context, state) =>
                 _buildPageTransition(const EmployeesScreen()),
+          ),
+          GoRoute(
+            path: '/tenants',
+            pageBuilder: (context, state) =>
+                _buildPageTransition(const TenantManagementScreen()),
+            routes: [
+              GoRoute(
+                path: 'create',
+                pageBuilder: (context, state) =>
+                    _buildPageTransition(const TenantWizardScreen()),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/module-disabled',
+            pageBuilder: (context, state) => _buildPageTransition(
+              ModuleDisabledScreen(
+                moduleName: state.uri.queryParameters['module'] ?? 'Requested Feature',
+              ),
+            ),
           ),
         ],
       ),

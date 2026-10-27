@@ -43,12 +43,19 @@ class AuthNotifier extends StateNotifier<AuthState> {
     state = state.copyWith(isLoading: true);
     final token = await _storage.readToken();
     final role = await _storage.readRole();
+    final tenantId = await _storage.readTenantId() ?? 'org-maya-default';
     if (token != null && role != null) {
       // Create a dummy user from stored data to satisfy session until a /me endpoint is hit
       state = state.copyWith(
         isLoading: false,
         isAuthenticated: true,
-        user: UserModel(id: '', email: '', role: role, name: 'Restored User'),
+        user: UserModel(
+          id: '',
+          email: '',
+          role: role,
+          name: 'Restored User',
+          organizationId: tenantId,
+        ),
       );
     } else {
       state = state.copyWith(isLoading: false, isAuthenticated: false);
@@ -62,6 +69,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
       
       await _storage.writeToken(result.token);
       await _storage.writeRole(result.user.role);
+      await _storage.writeTenantId(result.user.organizationId);
       
       state = state.copyWith(
         isLoading: false,

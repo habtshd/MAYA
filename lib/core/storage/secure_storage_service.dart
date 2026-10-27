@@ -33,4 +33,16 @@ class SecureStorageService {
   Future<void> deleteRole() async {
     await _storage.delete(key: 'user_role');
   }
+
+  Future<void> writeTenantId(String tenantId) async {
+    await _storage.write(key: 'tenant_id', value: tenantId);
+  }
+
+  Future<String?> readTenantId() async {
+    return await _storage.read(key: 'tenant_id');
+  }
+
+  Future<void> deleteTenantId() async {
+    await _storage.delete(key: 'tenant_id');
+  }
 }

@@ -178,35 +178,80 @@ class _StaffDirectoryScreenState extends ConsumerState<StaffDirectoryScreen> {
       spacing: 16,
       runSpacing: 16,
       children: [
-        _summaryCard('Total Staff', '$totalStaff', theme, isMobile),
-        _summaryCard('Active Employees', '$active', theme, isMobile),
-        _summaryCard('Full-time', '$fullTime', theme, isMobile),
-        _summaryCard('Departments', '$departments', theme, isMobile),
+        _summaryCard('Total Staff', '$totalStaff', Icons.badge_outlined, AppTheme.primaryColor, theme, isMobile),
+        _summaryCard('Active Employees', '$active', Icons.check_circle_outline, Colors.green, theme, isMobile),
+        _summaryCard('Full-time', '$fullTime', Icons.work_outline, Colors.blue, theme, isMobile),
+        _summaryCard('Departments', '$departments', Icons.apartment, Colors.purple, theme, isMobile),
       ],
     );
   }
 
   Widget _summaryCard(
-      String title, String value, ThemeData theme, bool isMobile) {
-    final width = isMobile ? 160.0 : 200.0;
+      String title, String value, IconData icon, Color color, ThemeData theme, bool isMobile) {
+    final width = isMobile ? 180.0 : 220.0;
+    final isDark = theme.brightness == Brightness.dark;
+    final displayIconColor = isDark ? Color.lerp(color, Colors.white, 0.4)! : color;
+    final displayTint = isDark ? displayIconColor.withValues(alpha: 0.15) : color.withValues(alpha: 0.1);
+
     return Container(
       width: width,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
       decoration: BoxDecoration(
         color: theme.cardColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: theme.dividerColor.withAlpha(25)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: isDark ? Colors.white.withValues(alpha: 0.08) : const Color(0xFFE5E7EB),
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Text(value,
-              style: theme.textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.bold, color: AppTheme.primaryColor)),
-          const SizedBox(height: 8),
-          Text(title,
-              style: theme.textTheme.bodySmall
-                  ?.copyWith(fontWeight: FontWeight.w500)),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: displayTint,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Icon(icon, color: displayIconColor, size: 26),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: isDark ? Colors.grey[400] : const Color(0xFF6B7280),
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: theme.textTheme.titleLarge?.color ?? (isDark ? Colors.white : const Color(0xFF111827)),
+                    letterSpacing: -0.5,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

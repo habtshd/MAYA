@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:maya_flutter/portal/admin/home/maya_ai/data/models/ai_conversation_model.dart';
+import 'package:maya_flutter/core/tenant/providers/tenant_provider.dart';
+import 'package:maya_flutter/core/tenant/presentation/widgets/tenant_ai_logo.dart';
 
-class AiMessageBubble extends StatefulWidget {
+class AiMessageBubble extends ConsumerStatefulWidget {
   final AiMessage message;
   final VoidCallback? onRetry;
   final Function(int rating)? onFeedback;
@@ -16,10 +19,10 @@ class AiMessageBubble extends StatefulWidget {
   });
 
   @override
-  State<AiMessageBubble> createState() => _AiMessageBubbleState();
+  ConsumerState<AiMessageBubble> createState() => _AiMessageBubbleState();
 }
 
-class _AiMessageBubbleState extends State<AiMessageBubble> with SingleTickerProviderStateMixin {
+class _AiMessageBubbleState extends ConsumerState<AiMessageBubble> with SingleTickerProviderStateMixin {
   late AnimationController _fadeController;
   late Animation<double> _fadeAnimation;
   bool _copied = false;
@@ -50,6 +53,7 @@ class _AiMessageBubbleState extends State<AiMessageBubble> with SingleTickerProv
 
   @override
   Widget build(BuildContext context) {
+    final tenant = ref.watch(tenantProvider);
     final theme = Theme.of(context);
     final isUser = widget.message.role == AiMessageRole.user;
     final isSystem = widget.message.role == AiMessageRole.system;
@@ -87,29 +91,12 @@ class _AiMessageBubbleState extends State<AiMessageBubble> with SingleTickerProv
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (!isUser) ...[
-              Container(
-                width: 34,
-                height: 34,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
-                  border: Border.all(color: const Color(0xFF3B82F6).withValues(alpha: 0.4)),
-                ),
-                child: ClipOval(
-                  child: Transform.translate(
-                    offset: const Offset(0, 4.0),
-                    child: Transform.scale(
-                      scale: 2.8,
-                      child: Image.asset(
-                        'assets/images/mayaai_logo.png',
-                        width: 20,
-                        height: 20,
-                        filterQuality: FilterQuality.high,
-                        isAntiAlias: true,
-                      ),
-                    ),
-                  ),
-                ),
+              TenantAiLogo(
+                logoPath: tenant.branding.logo,
+                primaryColor: tenant.branding.primaryColor,
+                accentColor: tenant.branding.accentColor,
+                size: 34,
+                showBadge: false,
               ),
               const SizedBox(width: 12),
             ],

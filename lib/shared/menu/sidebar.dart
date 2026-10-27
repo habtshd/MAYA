@@ -3,6 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:maya_flutter/shared/features/auth/presentation/providers/auth_provider.dart';
 import 'package:maya_flutter/shared/menu/sidebar_config.dart';
+import 'package:maya_flutter/core/tenant/providers/tenant_provider.dart';
+import 'package:maya_flutter/core/tenant/services/feature_service.dart';
+import 'package:maya_flutter/core/tenant/presentation/widgets/tenant_branding_logo.dart';
+import 'package:maya_flutter/core/tenant/presentation/widgets/tenant_ai_logo.dart';
+import 'package:maya_flutter/core/tenant/models/organization_model.dart';
 
 class PortalSidebar extends ConsumerStatefulWidget {
   const PortalSidebar({super.key});
@@ -19,12 +24,11 @@ class _PortalSidebarState extends ConsumerState<PortalSidebar> {
     required String title,
     required String route,
     required bool isActive,
+    required Color primaryColor,
+    required Color secondaryColor,
   }) {
-    final theme = Theme.of(context);
-    const activeColor = Color(0xFFDB8750);
-    final color = isActive
-        ? activeColor
-        : theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.85);
+    final activeColor = secondaryColor;
+    final color = isActive ? activeColor : secondaryColor.withValues(alpha: 0.75);
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
@@ -32,9 +36,9 @@ class _PortalSidebarState extends ConsumerState<PortalSidebar> {
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
       decoration: isActive
           ? BoxDecoration(
-              color: activeColor.withValues(alpha: 0.15),
+              color: secondaryColor.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: activeColor.withValues(alpha: 0.3)),
+              border: Border.all(color: secondaryColor.withValues(alpha: 0.22)),
             )
           : BoxDecoration(
               color: Colors.transparent,
@@ -50,7 +54,7 @@ class _PortalSidebarState extends ConsumerState<PortalSidebar> {
             style: TextStyle(
               color: color,
               fontSize: 13,
-              fontWeight: isActive ? FontWeight.bold : FontWeight.w500,
+              fontWeight: isActive ? FontWeight.bold : FontWeight.w600,
             ),
             child: Text(title),
           ),
@@ -73,9 +77,10 @@ class _PortalSidebarState extends ConsumerState<PortalSidebar> {
     BuildContext context, {
     required SidebarSection section,
     required String? bestMatchRoute,
+    required Color primaryColor,
+    required Color secondaryColor,
+    required Organization tenant,
   }) {
-    final theme = Theme.of(context);
-    
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -83,7 +88,7 @@ class _PortalSidebarState extends ConsumerState<PortalSidebar> {
           padding: const EdgeInsets.only(left: 20, right: 20, top: 16, bottom: 8),
           child: Row(
             children: [
-              Icon(section.icon, size: 20, color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7)),
+              Icon(section.icon, size: 20, color: secondaryColor.withValues(alpha: 0.8)),
               const SizedBox(width: 16),
               Expanded(
                 child: Text(
@@ -91,7 +96,7 @@ class _PortalSidebarState extends ConsumerState<PortalSidebar> {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
-                    color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.9),
+                    color: secondaryColor,
                   ),
                 ),
               ),
@@ -103,13 +108,25 @@ class _PortalSidebarState extends ConsumerState<PortalSidebar> {
           child: Column(
             children: section.items.map((item) {
               bool isActive = item.route == bestMatchRoute;
+              Widget? effectiveIcon = item.customIcon;
+              if (item.route == '/maya-ai') {
+                effectiveIcon = TenantAiLogo(
+                  logoPath: tenant.branding.logo,
+                  primaryColor: primaryColor,
+                  accentColor: tenant.branding.accentColor,
+                  size: 20,
+                  showBadge: false,
+                );
+              }
               return _buildNavItem(
                 context,
-                title: item.title,
+                title: item.route == '/maya-ai' ? '${tenant.name} AI' : item.title,
                 route: item.route,
                 icon: item.icon ?? Icons.circle_outlined,
-                customIcon: item.customIcon,
+                customIcon: effectiveIcon,
                 isActive: isActive,
+                primaryColor: primaryColor,
+                secondaryColor: secondaryColor,
               );
             }).toList(),
           ),
@@ -126,8 +143,46 @@ class _PortalSidebarState extends ConsumerState<PortalSidebar> {
     } catch (_) {}
 
     final authState = ref.watch(authProvider);
-    final userRole = authState.user?.role ?? 'admin'; // default to admin if null
-    final menuSections = portalMenus[userRole] ?? portalMenus['admin']!;
+    final userRole = authState.user?.role ?? 'admin';
+    final tenant = ref.watch(tenantProvider);
+    final featureService = ref.watch(featureServiceProvider);
+
+    final rawSections = portalMenus[userRole] ?? portalMenus['admin']!;
+
+    // Dynamic Module Filtering: filter items and sections based on tenant feature config
+    final List<SidebarSection> menuSections = [];
+    for (final sec in rawSections) {
+      final allowedItems = sec.items.where((item) {
+        return featureService.isRouteAllowed(tenant.features, item.route);
+      }).toList();
+
+      if (allowedItems.isNotEmpty) {
+        menuSections.add(
+          SidebarSection(
+            title: sec.title,
+            icon: sec.icon,
+            items: allowedItems,
+          ),
+        );
+      }
+    }
+
+    // Platform school administration for admin/super_admin roles
+    if (userRole == 'admin' || userRole == 'super_admin') {
+      menuSections.add(
+        const SidebarSection(
+          title: 'Platform Administration',
+          icon: Icons.hub_outlined,
+          items: [
+            SidebarItem(
+              title: 'Schools & Tenants',
+              route: '/tenants',
+              icon: Icons.domain,
+            ),
+          ],
+        ),
+      );
+    }
 
     String? globalBestMatchRoute;
     int maxMatchLength = -1;
@@ -142,57 +197,84 @@ class _PortalSidebarState extends ConsumerState<PortalSidebar> {
       }
     }
 
-    final theme = Theme.of(context);
+    final primary = tenant.branding.primaryColor;
+    final secondary = tenant.branding.secondaryColor;
+
+    Color sidebarBg = const Color(0xFFE4F0EE); // Default Maya soft sage green
+    Color borderColor = const Color(0xFFD2E3E0);
+
+    if (tenant.branding.sidebarBackgroundColor.isNotEmpty) {
+      try {
+        String clean = tenant.branding.sidebarBackgroundColor.replaceAll('#', '').trim();
+        if (clean.length == 6) clean = 'ff$clean';
+        sidebarBg = Color(int.parse(clean, radix: 16));
+      } catch (_) {}
+    } else {
+      switch (tenant.branding.sidebarStyle) {
+        case 'brand_tinted':
+          sidebarBg = primary.withValues(alpha: 0.08);
+          borderColor = primary.withValues(alpha: 0.18);
+          break;
+        case 'dark_contrast':
+          sidebarBg = const Color(0xFF1E293B);
+          borderColor = const Color(0xFF334155);
+          break;
+        case 'pure_white':
+          sidebarBg = Colors.white;
+          borderColor = const Color(0xFFE2E8F0);
+          break;
+        case 'sage':
+        default:
+          sidebarBg = const Color(0xFFE4F0EE);
+          borderColor = const Color(0xFFD2E3E0);
+          break;
+      }
+    }
 
     return Container(
-      color: theme.cardColor,
       width: 260,
+      decoration: BoxDecoration(
+        color: sidebarBg,
+        border: Border(
+          right: BorderSide(
+            color: borderColor,
+            width: 1,
+          ),
+        ),
+      ),
       child: Column(
         children: [
-          // Header
+          // Header: Dynamic Institution Logo and Name
           Padding(
             padding: const EdgeInsets.only(left: 20, top: 32, bottom: 20, right: 20),
             child: Row(
               children: [
-                Container(
-                  height: 36,
-                  width: 36,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.1),
-                        blurRadius: 4,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
-                  ),
-                  child: ClipOval(
-                    child: Image.asset(
-                      'assets/images/logo.png',
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Icon(Icons.school, color: theme.primaryColor, size: 20);
-                      },
-                    ),
-                  ),
-                ),
+                TenantBrandingLogo(tenant: tenant, size: 38),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Maya',
-                          style: TextStyle(
-                              color: theme.textTheme.bodyLarge?.color,
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold)),
-                      Text('${userRole.toUpperCase()} PORTAL',
-                          style: TextStyle(
-                              color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6),
-                              fontSize: 9,
-                              letterSpacing: 0.5)),
+                      Text(
+                        tenant.name,
+                        style: TextStyle(
+                          color: secondary,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: -0.3,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text(
+                        '${userRole.toUpperCase()} PORTAL',
+                        style: TextStyle(
+                          color: secondary.withValues(alpha: 0.8),
+                          fontSize: 9,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.6,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -205,38 +287,61 @@ class _PortalSidebarState extends ConsumerState<PortalSidebar> {
               padding: EdgeInsets.zero,
               children: [
                 for (final section in menuSections)
-                  _buildExpandableSection(context, section: section, bestMatchRoute: globalBestMatchRoute),
+                  _buildExpandableSection(
+                    context,
+                    section: section,
+                    bestMatchRoute: globalBestMatchRoute,
+                    primaryColor: primary,
+                    secondaryColor: secondary,
+                    tenant: tenant,
+                  ),
                 const SizedBox(height: 20),
               ],
             ),
           ),
 
-          // Footer
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-            decoration: BoxDecoration(
-              border: Border(
+          // Footer (Configurable)
+          if (tenant.branding.showAcademicYearFooter)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              decoration: BoxDecoration(
+                border: Border(
                   top: BorderSide(
-                      color: theme.dividerColor.withValues(alpha: 0.2))),
-            ),
-            child: Row(
-              children: [
-                Text('Academic year ',
-                    style: TextStyle(
-                        color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6),
-                        fontSize: 11)),
-                Text('2025 / 26',
-                    style: TextStyle(
-                        color: theme.textTheme.bodyMedium?.color,
+                    color: borderColor,
+                  ),
+                ),
+              ),
+              child: const FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Row(
+                  children: [
+                    Text(
+                      'Academic year ',
+                      style: TextStyle(
+                        color: Color(0xFF52796F),
                         fontSize: 11,
-                        fontWeight: FontWeight.bold)),
-                Text(' • Term 2',
-                    style: TextStyle(
-                        color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6),
-                        fontSize: 11)),
-              ],
+                      ),
+                    ),
+                    Text(
+                      '2025 / 26',
+                      style: TextStyle(
+                        color: Color(0xFF1B4332),
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      ' • Term 2',
+                      style: TextStyle(
+                        color: Color(0xFF52796F),
+                        fontSize: 11,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
-          ),
         ],
       ),
     );

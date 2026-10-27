@@ -227,6 +227,7 @@ class Teacher {
   final List<String> gradeLevels;
   final int teachingLoadHours;
   final int assignedClassesCount;
+  final String organizationId;
 
   Teacher({
     required this.id,
@@ -249,6 +250,7 @@ class Teacher {
     required this.gradeLevels,
     required this.teachingLoadHours,
     required this.assignedClassesCount,
+    this.organizationId = 'org-maya-default',
   });
 
   factory Teacher.fromJson(Map<String, dynamic> json) {
@@ -277,6 +279,7 @@ class Teacher {
       gradeLevels: (json['gradeLevels'] as List?)?.map((e) => e.toString()).toList() ?? [],
       teachingLoadHours: json['teachingLoadHours'] as int? ?? 0,
       assignedClassesCount: json['assignedClassesCount'] as int? ?? 0,
+      organizationId: json['organizationId'] as String? ?? 'org-maya-default',
     );
   }
 }

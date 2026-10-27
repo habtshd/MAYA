@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:maya_flutter/shared/features/auth/presentation/providers/auth_provider.dart';
+import 'package:maya_flutter/core/tenant/providers/tenant_provider.dart';
+import 'package:maya_flutter/core/tenant/presentation/widgets/tenant_ai_logo.dart';
 
 class MobileMoreMenuScreen extends ConsumerWidget {
   const MobileMoreMenuScreen({super.key});
@@ -37,6 +39,7 @@ class MobileMoreMenuScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final tenant = ref.watch(tenantProvider);
     final theme = Theme.of(context);
 
     return Scaffold(
@@ -69,8 +72,19 @@ class MobileMoreMenuScreen extends ConsumerWidget {
           _buildMenuItem(context, icon: Icons.settings_outlined, title: 'Settings', route: '/settings'),
 
           const Divider(height: 1),
-          _buildSectionHeader(context, 'MAYAAI'),
-          _buildMenuItem(context, customIcon: Transform.translate(offset: const Offset(0, 5.0), child: SizedBox(width: 24, height: 24, child: Transform.scale(scale: 2.8, child: Image.asset('assets/images/mayaai_logo.png', filterQuality: FilterQuality.high, isAntiAlias: true)))), title: 'MayaAI', route: '/maya-ai'),
+          _buildSectionHeader(context, '${tenant.name.toUpperCase()} AI'),
+          _buildMenuItem(
+            context,
+            customIcon: TenantAiLogo(
+              logoPath: tenant.branding.logo,
+              primaryColor: tenant.branding.primaryColor,
+              accentColor: tenant.branding.accentColor,
+              size: 24,
+              showBadge: false,
+            ),
+            title: '${tenant.name} AI',
+            route: '/maya-ai',
+          ),
           
           const Divider(height: 1),
           const SizedBox(height: 16),

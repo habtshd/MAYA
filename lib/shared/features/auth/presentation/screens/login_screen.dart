@@ -3,6 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/shared/features/auth/presentation/providers/auth_provider.dart';
 import 'package:maya_flutter/shared/widgets/maya_button.dart';
 
+import 'package:maya_flutter/core/tenant/providers/tenant_provider.dart';
+import 'package:maya_flutter/core/tenant/presentation/widgets/tenant_branding_logo.dart';
+import 'package:maya_flutter/core/tenant/presentation/widgets/tenant_selector_badge.dart';
+
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
@@ -24,6 +28,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final authState = ref.watch(authProvider);
+    final tenant = ref.watch(tenantProvider);
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
@@ -34,7 +39,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
+              constraints: const BoxConstraints(maxWidth: 440),
               child: Card(
                 elevation: isDark ? 0 : 8,
                 shadowColor: Colors.black.withValues(alpha: 0.08),
@@ -44,53 +49,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
                 color: theme.cardColor,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 48),
+                  padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 44),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      // Logo or Brand
+                      // Configurable Dynamic Institution Logo
                       Center(
-                        child: Container(
-                          height: 160,
-                          width: 160,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.1),
-                                blurRadius: 16,
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
-                          ),
-                          child: ClipOval(
-                            child: Container(
-                              color: Colors.white,
-                              child: Image.asset(
-                                'assets/images/logo.png',
-                                fit: BoxFit.cover,
-                                errorBuilder: (context, error, stackTrace) {
-                                  // Fallback if image isn't found
-                                  return Container(
-                                    color: theme.primaryColor.withValues(alpha: 0.1),
-                                    child: Icon(
-                                      Icons.image_not_supported_outlined, 
-                                      size: 40, 
-                                      color: theme.primaryColor,
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-                          ),
-                        ),
+                        child: TenantBrandingLogo(tenant: tenant, size: 120),
                       ),
-                      const SizedBox(height: 32),
+                      const SizedBox(height: 28),
                       
                       Text(
-                        'Welcome to Maya', 
-                        style: theme.textTheme.headlineMedium?.copyWith(
+                        'Welcome to ${tenant.name}', 
+                        style: theme.textTheme.headlineSmall?.copyWith(
                           fontWeight: FontWeight.bold,
                           letterSpacing: -0.5,
                         ),
@@ -104,7 +76,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ),
                         textAlign: TextAlign.center,
                       ),
-                      const SizedBox(height: 40),
+                      const SizedBox(height: 16),
+
+                      // Institution Context Indicator / Switcher
+                      const Center(
+                        child: TenantSelectorBadge(compact: true),
+                      ),
+                      const SizedBox(height: 28),
                       
                       if (authState.error != null) ...[
                         Container(

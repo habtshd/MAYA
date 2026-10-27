@@ -10,6 +10,9 @@ import 'package:maya_flutter/core/presentation/widgets/admin_profile_dialog.dart
 import 'package:maya_flutter/shared/widgets/maya_button.dart';
 import 'package:maya_flutter/portal/admin/home/presentation/widgets/dashboard_charts.dart';
 import 'package:maya_flutter/portal/admin/home/presentation/widgets/dashboard_pulse_sections.dart';
+import 'package:maya_flutter/core/tenant/providers/tenant_provider.dart';
+import 'package:maya_flutter/core/tenant/presentation/widgets/tenant_selector_badge.dart';
+import 'package:maya_flutter/core/tenant/presentation/widgets/tenant_ai_logo.dart';
 
 class AdminDashboardScreen extends ConsumerStatefulWidget {
   final int initialTab;
@@ -124,6 +127,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     final isDark = themeMode == ThemeMode.dark ||
         (themeMode == ThemeMode.system && theme.brightness == Brightness.dark);
     final isDesktop = MediaQuery.of(context).size.width >= 900;
+    final tenant = ref.watch(tenantProvider);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -145,7 +149,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'International School OS · Dashboard Overview',
+                    '${tenant.name} · Dashboard Overview',
                     style: TextStyle(
                       fontSize: 12,
                       color: theme.textTheme.bodySmall?.color
@@ -161,6 +165,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  const TenantSelectorBadge(),
+                  const SizedBox(width: 10),
                   // 1. Light/Dark Mode Icon
                   IconButton(
                     onPressed: () =>
@@ -390,11 +396,11 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
   // --- Section 2: MayaAI Assistant Banner ---
   Widget _buildMayaAiBanner(BuildContext context, ThemeData theme,
       MayaColors colors, DashboardData data) {
+    final tenant = ref.watch(tenantProvider);
+    final primary = tenant.branding.primaryColor;
     final isDark = theme.brightness == Brightness.dark;
     final aiCardBg = isDark ? const Color(0xFF1E2430) : const Color(0xFFF0F5FF);
-    final aiBorder = isDark
-        ? AppTheme.primaryColor.withValues(alpha: 0.3)
-        : AppTheme.primaryColor.withValues(alpha: 0.3);
+    final aiBorder = primary.withValues(alpha: 0.3);
 
     final selectedRec = data.mayaAiRecommendations.firstWhere(
       (r) => r.query == _selectedAiQuery,
@@ -414,7 +420,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
               border: Border.all(color: aiBorder, width: 1.5),
               boxShadow: [
                 BoxShadow(
-                  color: AppTheme.primaryColor.withValues(alpha: 0.08),
+                  color: primary.withValues(alpha: 0.08),
                   blurRadius: 20,
                   offset: const Offset(0, 8),
                 ),
@@ -426,26 +432,28 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                 Row(
                   children: [
                     _MayaAnimatedLogo(
-                      child: Image.asset('assets/images/mayaai_logo.png',
-                          width: 120,
-                          height: 120,
-                          filterQuality: FilterQuality.high,
-                          isAntiAlias: true),
+                      child: TenantAiLogo(
+                        logoPath: tenant.branding.logo,
+                        primaryColor: tenant.branding.primaryColor,
+                        accentColor: tenant.branding.accentColor,
+                        size: 88,
+                        showBadge: true,
+                      ),
                     ),
                     const SizedBox(width: 16),
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'MayaAI Assistant — Real-Time School Intelligence',
+                            '${tenant.name} AI Assistant — Real-Time School Intelligence',
                             style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 18,
-                                color: AppTheme.primaryColor),
+                                color: primary),
                           ),
-                          SizedBox(height: 4),
-                          Text(
+                          const SizedBox(height: 4),
+                          const Text(
                             'Select a query below to instantly analyze real database metrics.',
                             style: TextStyle(fontSize: 13, color: Colors.grey),
                           ),
@@ -1737,7 +1745,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                       : 2, // 2 side-by-side when collapsed to minimize space!
                   crossAxisSpacing: 12,
                   mainAxisSpacing: 12,
-                  mainAxisExtent: 84,
+                  mainAxisExtent: 96,
                 ),
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -1767,7 +1775,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
             crossAxisCount: crossAxisCount,
             crossAxisSpacing: 14,
             mainAxisSpacing: 14,
-            mainAxisExtent: 84, // Compact, minimized card height
+            mainAxisExtent: 96,
           ),
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -3111,10 +3119,10 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-            maxCrossAxisExtent: 320,
-            crossAxisSpacing: 16,
-            mainAxisSpacing: 16,
-            childAspectRatio: 1.6,
+            maxCrossAxisExtent: 250,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+            mainAxisExtent: 108,
           ),
           itemCount: features.length,
           itemBuilder: (context, index) {
@@ -3122,41 +3130,51 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
             final color = f['color'] as Color;
             return Card(
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16)),
+                  borderRadius: BorderRadius.circular(14)),
               elevation: 0,
               color: theme.cardColor,
               child: InkWell(
                 onTap: () => context.go(f['route'] as String),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(14),
                 child: Container(
                   decoration: BoxDecoration(
-                    border: Border.all(color: color.withValues(alpha: 0.2)),
-                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: color.withValues(alpha: 0.18)),
+                    borderRadius: BorderRadius.circular(14),
                   ),
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Container(
-                        padding: const EdgeInsets.all(10),
+                        padding: const EdgeInsets.all(7),
                         decoration: BoxDecoration(
                           color: color.withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                         ),
                         child:
-                            Icon(f['icon'] as IconData, color: color, size: 26),
+                            Icon(f['icon'] as IconData, color: color, size: 20),
                       ),
-                      const Spacer(),
-                      Text(f['title'] as String,
-                          style: const TextStyle(
-                              fontWeight: FontWeight.bold, fontSize: 16)),
-                      const SizedBox(height: 4),
-                      Text(f['desc'] as String,
-                          style:
-                              const TextStyle(fontSize: 12, color: Colors.grey),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis),
+                      const SizedBox(height: 8),
+                      Text(
+                        f['title'] as String,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13.5,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        f['desc'] as String,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: Colors.grey,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ],
                   ),
                 ),
@@ -3266,28 +3284,30 @@ class _KpiCard extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: theme.cardColor,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isDark
-                ? Colors.white.withValues(alpha: 0.06)
-                : Colors.black.withValues(alpha: 0.05),
+                ? Colors.white.withValues(alpha: 0.08)
+                : const Color(0xFFE5E7EB),
           ),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.02),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
             ),
           ],
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
           children: [
             Container(
-              padding: const EdgeInsets.all(10),
+              padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                  color: displayTint, borderRadius: BorderRadius.circular(10)),
-              child: Icon(icon, color: displayIconColor, size: 20),
+                color: displayTint,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(icon, color: displayIconColor, size: 26),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -3295,41 +3315,47 @@ class _KpiCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                      color: isDark ? Colors.grey[400] : const Color(0xFF6B7280),
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 3),
                   Row(
-                    crossAxisAlignment: CrossAxisAlignment.baseline,
-                    textBaseline: TextBaseline.alphabetic,
                     children: [
                       MayaAnimatedNumber(
                         value: numericValue,
                         format: formatValue,
                         style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: theme.textTheme.bodyLarge?.color),
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          title,
-                          style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: theme.textTheme.bodyMedium?.color),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                          color: theme.textTheme.titleLarge?.color ??
+                              (isDark ? Colors.white : const Color(0xFF111827)),
+                          letterSpacing: -0.5,
                         ),
                       ),
+                      if (hint.isNotEmpty) ...[
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            hint,
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: isDark
+                                  ? Colors.grey[500]
+                                  : const Color(0xFF9CA3AF),
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
                     ],
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    hint,
-                    style: TextStyle(
-                        fontSize: 10,
-                        color: theme.textTheme.bodySmall?.color
-                            ?.withValues(alpha: 0.7)),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),

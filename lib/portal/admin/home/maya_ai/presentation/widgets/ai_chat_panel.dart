@@ -4,6 +4,8 @@ import 'package:maya_flutter/portal/admin/home/maya_ai/data/models/ai_history_mo
 import 'package:maya_flutter/portal/admin/home/maya_ai/presentation/providers/maya_ai_chat_provider.dart';
 import 'package:maya_flutter/portal/admin/home/maya_ai/presentation/providers/maya_ai_status_provider.dart';
 import 'package:maya_flutter/portal/admin/home/maya_ai/presentation/widgets/ai_message_bubble.dart';
+import 'package:maya_flutter/core/tenant/providers/tenant_provider.dart';
+import 'package:maya_flutter/core/tenant/presentation/widgets/tenant_ai_logo.dart';
 
 class AiChatPanel extends ConsumerStatefulWidget {
   final VoidCallback? onOpenSidebar;
@@ -50,6 +52,7 @@ class _AiChatPanelState extends ConsumerState<AiChatPanel> {
 
   @override
   Widget build(BuildContext context) {
+    final tenant = ref.watch(tenantProvider);
     final chatState = ref.watch(mayaAiChatProvider);
     final statusState = ref.watch(mayaAiStatusProvider);
     final theme = Theme.of(context);
@@ -88,29 +91,12 @@ class _AiChatPanelState extends ConsumerState<AiChatPanel> {
                     ),
                     const SizedBox(width: 8),
                   ],
-                  Container(
-                    width: 34,
-                    height: 34,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
-                      shape: BoxShape.circle,
-                    ),
-                    child: ClipOval(
-                      child: Transform.translate(
-                        offset: const Offset(0, 4.0),
-                        child: Transform.scale(
-                          scale: 2.8,
-                          child: Image.asset(
-                            'assets/images/mayaai_logo.png',
-                            width: 20,
-                            height: 20,
-                            filterQuality: FilterQuality.high,
-                            isAntiAlias: true,
-                          ),
-                        ),
-                      ),
-                    ),
+                  TenantAiLogo(
+                    logoPath: tenant.branding.logo,
+                    primaryColor: tenant.branding.primaryColor,
+                    accentColor: tenant.branding.accentColor,
+                    size: 34,
+                    showBadge: true,
                   ),
                   const SizedBox(width: 12),
                   Column(
@@ -214,14 +200,14 @@ class _AiChatPanelState extends ConsumerState<AiChatPanel> {
           child: chatState.isLoadingMessages
               ? const Center(child: CircularProgressIndicator())
               : chatState.messages.isEmpty
-                  ? _buildEmptyState(context, theme)
+                  ? _buildEmptyState(context, theme, tenant)
                   : ListView.builder(
                       controller: _scrollController,
                       padding: const EdgeInsets.all(20),
                       itemCount: chatState.messages.length + (chatState.isTyping ? 1 : 0),
                       itemBuilder: (ctx, index) {
                         if (index == chatState.messages.length) {
-                          return _buildTypingIndicator(theme);
+                          return _buildTypingIndicator(theme, tenant);
                         }
                         final msg = chatState.messages[index];
                         return AiMessageBubble(
@@ -322,33 +308,17 @@ class _AiChatPanelState extends ConsumerState<AiChatPanel> {
     );
   }
 
-  Widget _buildTypingIndicator(ThemeData theme) {
+  Widget _buildTypingIndicator(ThemeData theme, dynamic tenant) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
       child: Row(
         children: [
-          Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(
-              color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
-              shape: BoxShape.circle,
-            ),
-            child: ClipOval(
-              child: Transform.translate(
-                offset: const Offset(0, 4.0),
-                child: Transform.scale(
-                  scale: 2.8,
-                  child: Image.asset(
-                    'assets/images/mayaai_logo.png',
-                    width: 20,
-                    height: 20,
-                    filterQuality: FilterQuality.high,
-                    isAntiAlias: true,
-                  ),
-                ),
-              ),
-            ),
+          TenantAiLogo(
+            logoPath: tenant.branding.logo,
+            primaryColor: tenant.branding.primaryColor,
+            accentColor: tenant.branding.accentColor,
+            size: 34,
+            showBadge: false,
           ),
           const SizedBox(width: 12),
           Container(
@@ -383,7 +353,7 @@ class _AiChatPanelState extends ConsumerState<AiChatPanel> {
     );
   }
 
-  Widget _buildEmptyState(BuildContext context, ThemeData theme) {
+  Widget _buildEmptyState(BuildContext context, ThemeData theme, dynamic tenant) {
     final quickQueries = [
       'Summarize Grade 6 Mathematics performance shift this term.',
       'Which students have attendance below 85% in the last 14 days?',
@@ -401,33 +371,16 @@ class _AiChatPanelState extends ConsumerState<AiChatPanel> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(
-                width: 88,
-                height: 88,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF3B82F6).withValues(alpha: 0.12),
-                  shape: BoxShape.circle,
-                ),
-                child: ClipOval(
-                  child: Transform.translate(
-                    offset: const Offset(0, 8.0),
-                    child: Transform.scale(
-                      scale: 2.5,
-                      child: Image.asset(
-                        'assets/images/mayaai_logo.png',
-                        width: 56,
-                        height: 56,
-                        filterQuality: FilterQuality.high,
-                        isAntiAlias: true,
-                      ),
-                    ),
-                  ),
-                ),
+              TenantAiLogo(
+                logoPath: tenant.branding.logo,
+                primaryColor: tenant.branding.primaryColor,
+                accentColor: tenant.branding.accentColor,
+                size: 76,
+                showBadge: true,
               ),
               const SizedBox(height: 20),
               Text(
-                'Welcome to MayaAI Workspace',
+                'Welcome to ${tenant.name} AI Workspace',
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,

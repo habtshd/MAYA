@@ -20,15 +20,34 @@ class AuthRepository {
       
       // Determine role from email for testing
       String role = 'admin';
-      if (email.contains('teacher')) role = 'teacher';
-      if (email.contains('parent')) role = 'parent';
-      if (email.contains('student')) role = 'student';
+      if (email.contains('superadmin')) {
+        role = 'super_admin';
+      } else if (email.contains('principal')) {
+        role = 'principal';
+      } else if (email.contains('teacher')) {
+        role = 'teacher';
+      } else if (email.contains('parent')) {
+        role = 'parent';
+      } else if (email.contains('student')) {
+        role = 'student';
+      } else if (email.contains('accountant')) {
+        role = 'accountant';
+      }
+
+      // Detect tenant from email domain if specified (e.g. admin@brightside.edu)
+      String organizationId = 'org-maya-default';
+      if (email.contains('brightside')) {
+        organizationId = 'org-brightside-002';
+      } else if (email.contains('oakwood')) {
+        organizationId = 'org-oakwood-003';
+      }
 
       final user = UserModel(
         id: 'u_${DateTime.now().millisecondsSinceEpoch}',
         name: email.split('@')[0].replaceAll('.', ' '),
         email: email,
         role: role,
+        organizationId: organizationId,
       );
 
       final token = 'mock_jwt_token_${DateTime.now().millisecondsSinceEpoch}';

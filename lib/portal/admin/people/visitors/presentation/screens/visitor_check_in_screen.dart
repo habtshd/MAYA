@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
 import 'package:maya_flutter/portal/admin/people/visitors/presentation/providers/visitor_provider.dart';
 import 'package:maya_flutter/portal/admin/people/visitors/data/models/visitor_model.dart';
+import 'package:maya_flutter/core/tenant/providers/tenant_provider.dart';
 
 class VisitorCheckInScreen extends ConsumerStatefulWidget {
   const VisitorCheckInScreen({super.key});
@@ -75,11 +76,11 @@ class _VisitorCheckInScreenState extends ConsumerState<VisitorCheckInScreen> {
                     const Icon(Icons.touch_app,
                         size: 64, color: AppTheme.primaryColor),
                     const SizedBox(height: 16),
-                    const Text(
-                      'Welcome to Maya International',
+                    Text(
+                      'Welcome to ${ref.watch(tenantProvider).name}',
                       textAlign: TextAlign.center,
                       style:
-                          TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                          const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 8),
                     const Text(

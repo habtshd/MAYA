@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maya_flutter/core/theme/app_theme.dart';
 import 'package:maya_flutter/portal/teacher/academics/presentation/providers/academics_provider.dart';
+import 'package:maya_flutter/core/tenant/providers/tenant_provider.dart';
+import 'package:maya_flutter/core/tenant/presentation/widgets/tenant_ai_logo.dart';
 
 class AcademicsPerformanceTab extends ConsumerWidget {
   const AcademicsPerformanceTab({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final tenant = ref.watch(tenantProvider);
     final theme = Theme.of(context);
     final performanceAsync = ref.watch(performanceProvider);
 
@@ -52,27 +55,23 @@ class AcademicsPerformanceTab extends ConsumerWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Transform.translate(
-                  offset: const Offset(0, 5.0),
-                  child: Transform.scale(
-                    scale: 2.5,
-                    child: Image.asset('assets/images/mayaai_logo.png',
-                        width: 80,
-                        height: 80,
-                        filterQuality: FilterQuality.high,
-                        isAntiAlias: true),
-                  ),
+                TenantAiLogo(
+                  logoPath: tenant.branding.logo,
+                  primaryColor: tenant.branding.primaryColor,
+                  accentColor: tenant.branding.accentColor,
+                  size: 64,
+                  showBadge: true,
                 ),
                 const SizedBox(width: 24),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('MayaAI Analysis',
+                      Text('${tenant.name} AI Analysis',
                           style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 20,
-                              color: AppTheme.primaryColor)),
+                              color: tenant.branding.primaryColor)),
                       const SizedBox(height: 12),
                       const Text(
                           '• Grade 5 Mathematics shows an 8% improvement from the previous term.\n• General Science in Grade 7 is declining; 4 students require academic intervention.\n• Assessment completion rate across Middle School is at 98%.',

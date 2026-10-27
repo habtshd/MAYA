@@ -1,0 +1,6 @@
+@echo off
+echo [MAYA] Ensuring build directory permissions and unlocking assets...
+powershell -NoProfile -ExecutionPolicy Bypass -Command "attrib -r 'build' *>$null; attrib -r 'build\*' /s /d *>$null; if (Test-Path 'build\flutter_assets') { Remove-Item -Recurse -Force 'build\flutter_assets' -ErrorAction SilentlyContinue }"
+echo [MAYA] Launching Flutter on Edge...
+call flutter run -d edge %*
+pause
